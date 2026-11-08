@@ -10,7 +10,7 @@ export const searchKey = (text: string): string => {
   let out = text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   for (const [pattern, replacement] of LIGATURES) out = out.replace(pattern, replacement);
   return out
-    .replace(/[^a-z0-9֐-׿]+/g, " ")
+    .replace(/[^a-z0-9֐-׿Ѐ-ӿ]+/g, " ")
     .replace(/([a-z])\1+/g, "$1")
     .trim();
 };

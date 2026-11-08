@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Box, Dialog, IconButton, Typography } from "@mui/material";
 import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
@@ -22,6 +23,8 @@ export const PhotoCarousel = ({
   height?: number;
   note?: string;
 }) => {
+  const t = useTranslations("resorts.photos");
+  const rtl = useLocale() === "he";
   const strip = useRef<HTMLDivElement | null>(null);
   const [index, setIndex] = useState(0);
   const [full, setFull] = useState<number | null>(null);
@@ -31,7 +34,7 @@ export const PhotoCarousel = ({
     if (!node) return;
     const onScroll = () => {
       const width = node.clientWidth || 1;
-      setIndex(Math.round(node.scrollLeft / width));
+      setIndex(Math.round(Math.abs(node.scrollLeft) / width));
     };
     node.addEventListener("scroll", onScroll, { passive: true });
     return () => node.removeEventListener("scroll", onScroll);
@@ -43,7 +46,7 @@ export const PhotoCarousel = ({
     const node = strip.current;
     if (!node) return;
     const clamped = Math.max(0, Math.min(photos.length - 1, next));
-    node.scrollTo({ left: clamped * node.clientWidth, behavior: "smooth" });
+    node.scrollTo({ left: (rtl ? -clamped : clamped) * node.clientWidth, behavior: "smooth" });
   };
 
   return (
@@ -67,7 +70,7 @@ export const PhotoCarousel = ({
               component="button"
               type="button"
               onClick={() => setFull(i)}
-              aria-label={`Open photo ${i + 1} of ${photos.length} full screen`}
+              aria-label={t("openFull", { index: i + 1, total: photos.length })}
               sx={{
                 flex: "0 0 100%",
                 width: "100%",
@@ -82,7 +85,7 @@ export const PhotoCarousel = ({
               <Box
                 component="img"
                 src={buildPhotoUrl(photo, HOTEL_PHOTO_WIDTH_PX)}
-                alt={photo.caption ?? "Photo"}
+                alt={photo.caption ?? t("alt")}
                 loading={i === 0 ? "eager" : "lazy"}
                 sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
               />
@@ -92,8 +95,8 @@ export const PhotoCarousel = ({
 
         {photos.length > 1 && (
           <>
-            <Arrow side="left" onClick={() => scrollTo(index - 1)} disabled={index === 0} />
-            <Arrow side="right" onClick={() => scrollTo(index + 1)} disabled={index === photos.length - 1} />
+            <Arrow side="left" onClick={() => scrollTo(index - 1)} disabled={index === 0} label={t("previous")} rtl={rtl} />
+            <Arrow side="right" onClick={() => scrollTo(index + 1)} disabled={index === photos.length - 1} label={t("next")} rtl={rtl} />
             <Box sx={{ position: "absolute", bottom: 8, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 0.7 }}>
               {photos.map((photo, i) => (
                 <Box
@@ -119,16 +122,20 @@ export const PhotoCarousel = ({
           {photos[index] && (
             <>
               {photos[index].author && photos[index].author !== "Unknown" ? `${photos[index].author} · ` : ""}
-              <Box
-                component="a"
-                href={photoSourceUrl(photos[index])}
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{ color: COLORS.brand, textDecoration: "none" }}
-              >
-                {photos[index].licence}
-              </Box>{" "}
-              via Wikimedia Commons
+              {t.rich("credit", {
+                licence: photos[index].licence,
+                link: (chunks) => (
+                  <Box
+                    component="a"
+                    href={photoSourceUrl(photos[index])}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    sx={{ color: COLORS.brand, textDecoration: "none" }}
+                  >
+                    {chunks}
+                  </Box>
+                ),
+              })}
             </>
           )}
         </Typography>
@@ -139,12 +146,24 @@ export const PhotoCarousel = ({
   );
 };
 
-const Arrow = ({ side, onClick, disabled }: { side: "left" | "right"; onClick: () => void; disabled: boolean }) => {
+const Arrow = ({
+  side,
+  onClick,
+  disabled,
+  label,
+  rtl,
+}: {
+  side: "left" | "right";
+  onClick: () => void;
+  disabled: boolean;
+  label: string;
+  rtl: boolean;
+}) => {
   return (
     <IconButton
       onClick={onClick}
       disabled={disabled}
-      aria-label={side === "left" ? "Previous photo" : "Next photo"}
+      aria-label={label}
       sx={{
         position: "absolute",
         top: "50%",
@@ -159,7 +178,11 @@ const Arrow = ({ side, onClick, disabled }: { side: "left" | "right"; onClick: (
         "&:hover": { bgcolor: "rgba(4,12,20,0.7)" },
       }}
     >
-      {side === "left" ? <ChevronLeftRoundedIcon sx={{ fontSize: 20 }} /> : <ChevronRightRoundedIcon sx={{ fontSize: 20 }} />}
+      {side === "left" ? (
+        <ChevronLeftRoundedIcon sx={{ fontSize: 20, ...(rtl && { transform: "scaleX(-1)" }) }} />
+      ) : (
+        <ChevronRightRoundedIcon sx={{ fontSize: 20, ...(rtl && { transform: "scaleX(-1)" }) }} />
+      )}
     </IconButton>
   );
 };
@@ -175,15 +198,19 @@ const FullScreen = ({
   onClose: () => void;
   onMove: (next: number) => void;
 }) => {
+  const t = useTranslations("resorts");
+  const rtl = useLocale() === "he";
   useEffect(() => {
     if (at === null) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") onMove(Math.min(photos.length - 1, at + 1));
-      if (event.key === "ArrowLeft") onMove(Math.max(0, at - 1));
+      const forward = rtl ? "ArrowLeft" : "ArrowRight";
+      const backward = rtl ? "ArrowRight" : "ArrowLeft";
+      if (event.key === forward) onMove(Math.min(photos.length - 1, at + 1));
+      if (event.key === backward) onMove(Math.max(0, at - 1));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [at, photos.length, onMove]);
+  }, [at, photos.length, onMove, rtl]);
 
   if (at === null) return null;
   const photo = photos[at];
@@ -199,13 +226,13 @@ const FullScreen = ({
         <Box
           component="img"
           src={buildPhotoUrl(photo, 2000)}
-          alt={photo.caption ?? "Photo"}
+          alt={photo.caption ?? t("photos.alt")}
           sx={{ maxWidth: "100%", maxHeight: "100dvh", objectFit: "contain" }}
         />
 
         <IconButton
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("close")}
           sx={{ position: "absolute", top: 12, right: 12, color: "#F2F8FC", bgcolor: "rgba(4,12,20,0.5)" }}
         >
           <CloseRoundedIcon />
@@ -216,18 +243,18 @@ const FullScreen = ({
             <IconButton
               onClick={() => onMove(Math.max(0, at - 1))}
               disabled={at === 0}
-              aria-label="Previous photo"
+              aria-label={t("photos.previous")}
               sx={{ position: "absolute", left: 8, color: "#F2F8FC", bgcolor: "rgba(4,12,20,0.5)", opacity: at === 0 ? 0.25 : 1 }}
             >
-              <ChevronLeftRoundedIcon />
+              <ChevronLeftRoundedIcon sx={rtl ? { transform: "scaleX(-1)" } : undefined} />
             </IconButton>
             <IconButton
               onClick={() => onMove(Math.min(photos.length - 1, at + 1))}
               disabled={at === photos.length - 1}
-              aria-label="Next photo"
+              aria-label={t("photos.next")}
               sx={{ position: "absolute", right: 8, color: "#F2F8FC", bgcolor: "rgba(4,12,20,0.5)", opacity: at === photos.length - 1 ? 0.25 : 1 }}
             >
-              <ChevronRightRoundedIcon />
+              <ChevronRightRoundedIcon sx={rtl ? { transform: "scaleX(-1)" } : undefined} />
             </IconButton>
           </>
         )}
@@ -248,7 +275,7 @@ const FullScreen = ({
           {at + 1} / {photos.length}
           {photo.caption ? ` · ${photo.caption}` : ""} ·{" "}
           {photo.author && photo.author !== "Unknown" ? `${photo.author} · ` : ""}
-          {photo.licence} via Wikimedia Commons
+          {t("photos.creditPlain", { licence: photo.licence })}
         </Typography>
       </Box>
     </Dialog>

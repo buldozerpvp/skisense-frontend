@@ -1,11 +1,13 @@
 "use client";
 
 import { Box, Stack, Typography } from "@mui/material";
+import { useLocale, useTranslations } from "next-intl";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
 import { PROPERTY_TYPE_ICON } from "@/features/offers/lib/hotelLabels";
 import { shortDeparture, type Offer } from "@/features/offers/lib/offerModel";
 import { useResortCard } from "@/features/resorts/hooks/useResortCard";
-import { BOARD_ICON, BOARD_LABEL, roomShort } from "@/features/offers/inclusions/lib/board";
+import { BOARD_ICON, boardLabel, roomShortName } from "@/features/offers/inclusions/lib/board";
+import { eur, ltr } from "@/shared/format/formatters";
 
 export const changeColor = (pct: number | null): string => {
   if (pct === null || Math.abs(pct) < 0.05) return COLORS.inkMuted;
@@ -15,7 +17,7 @@ export const changeColor = (pct: number | null): string => {
 export const changeLabel = (pct: number | null): string => {
   if (pct === null) return "—";
   if (Math.abs(pct) < 0.05) return "0.0%";
-  return `${pct > 0 ? "+" : "−"}${Math.abs(pct).toFixed(1)}%`;
+  return ltr(`${pct > 0 ? "+" : "−"}${Math.abs(pct).toFixed(1)}%`);
 };
 
 export const OfferRow = ({
@@ -29,7 +31,9 @@ export const OfferRow = ({
   onOpen: (offer: Offer) => void;
   showBrand?: boolean;
 }) => {
-  const nights = offer.nights ? `${offer.nights}n` : "—";
+  const t = useTranslations("offers");
+  const locale = useLocale();
+  const nights = offer.nights ? t("units.nightsShort", { count: offer.nights }) : "—";
   const property =
     offer.hotel && offer.hotel !== offer.brandName
       ? showBrand
@@ -68,7 +72,7 @@ export const OfferRow = ({
           component="span"
           role="button"
           tabIndex={0}
-          aria-label={`About ${offer.resort}`}
+          aria-label={t("row.aboutResort", { resort: offer.resort })}
           onClick={(event: React.MouseEvent) => {
             event.stopPropagation();
             useResortCard.getState().open(offer.resortKey, offer.resort);
@@ -104,7 +108,7 @@ export const OfferRow = ({
             lineHeight: 1.15,
           }}
         >
-          €{offer.total.toLocaleString("en-GB")}
+          {eur(offer.total)}
         </Typography>
         <Typography sx={{ fontSize: 11, fontWeight: 600, color: changeColor(offer.pct) }}>
           {changeLabel(offer.pct)}
@@ -113,8 +117,8 @@ export const OfferRow = ({
 
       <Typography noWrap sx={{ fontSize: 11.5, color: COLORS.inkMuted, minWidth: 0 }}>
         {PROPERTY_TYPE_ICON[offer.propertyType]} {property} · {shortDeparture(offer.departure)} · {nights} ·{" "}
-        {offer.board === "unknown" ? "meals ?" : `${BOARD_ICON[offer.board]} ${BOARD_LABEL[offer.board].toLowerCase()}`} ·{" "}
-        {roomShort(offer.pax)}
+        {offer.board === "unknown" ? t("board.unknownShort") : `${BOARD_ICON[offer.board]} ${boardLabel(t, offer.board).toLocaleLowerCase(locale)}`} ·{" "}
+        {roomShortName(t, offer.pax)}
       </Typography>
     </Box>
   );

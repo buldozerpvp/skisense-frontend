@@ -1,0 +1,160 @@
+{
+  "board": {
+    "label": {
+      "room-only": "לינה בלבד",
+      "breakfast": "לינה וארוחת בוקר",
+      "half-board": "חצי פנסיון",
+      "full-board": "פנסיון מלא",
+      "all-inclusive": "הכל כלול",
+      "unknown": "בסיס לא צוין"
+    },
+    "detail": {
+      "room-only": "ללא ארוחות — אוכלים בחוץ או מבשלים.",
+      "breakfast": "ארוחת בוקר בכל יום. צהריים וערב על חשבונכם.",
+      "half-board": "ארוחות בוקר וערב. ארוחת צהריים על ההר בתשלום נוסף.",
+      "full-board": "ארוחות בוקר, צהריים וערב.",
+      "all-inclusive": "כל הארוחות ומשקאות לאורך כל היום.",
+      "unknown": "המפעיל לא מציין אילו ארוחות כלולות במחיר."
+    },
+    "unknownShort": "ארוחות ?",
+    "notStated": "המפעיל לא מציין את בסיס האירוח בהצעה זו."
+  },
+  "room": {
+    "label": "{pax, plural, =1 {חדר יחיד} =2 {חדר זוגי} other {חדר ל־#}}",
+    "short": "{pax, plural, =1 {יחיד} =2 {זוגי} other {ל־# אנשים}}"
+  },
+  "flight": {
+    "included": "טיסה כלולה",
+    "land-only": "לינה בלבד",
+    "unknown": "לא צוין"
+  },
+  "inclusions": {
+    "item": {
+      "flights": "טיסות",
+      "flightsFrom": "טיסות מ{place}",
+      "transfers": "העברות משדה התעופה",
+      "liftPass": "סקי פס"
+    },
+    "state": {
+      "yes": "כלול",
+      "no": "לא כלול",
+      "varies": "משתנה"
+    },
+    "note": {
+      "issta": "טיסות מתל אביב, העברות וסקי פס כלולים במחיר.",
+      "clubmed": "הכל כלול: טיסות מתל אביב, העברות, סקי פס ל־6 ימים, ארוחות, משקאות ושיעורים. השכרת ציוד בתשלום נוסף.",
+      "pingwin": "טיסה והעברות כלולות. חלק מהיציאות הן מחיפה, והסקי פס לא כלול בכל חבילה.",
+      "skideal": "טיסה והעברות כלולות — המפעיל לא מציין מאיזה שדה תעופה יוצאים.",
+      "ofir-tours": "העברות כלולות. טיסות רק בחבילות המלאות — ייתכן שהמחיר הוא לקרקע בלבד.",
+      "belambra": "לינה בלבד — מוצר צרפתי מקומי, ללא טיסות והעברות. בחלק מבסיסי האירוח נוסף סקי פס.",
+      "unknown": "עדיין לא בדקנו מה כלול במחיר הזה."
+    },
+    "evidence": {
+      "issta": "שאלות נפוצות ב־issta.co.il/ski, ו־DepartureCode=TLV בכל אפשרות ב־API שלהם",
+      "clubmed": "לוח המחירים של clubmed.co.il, עם ובלי departureCity=TLV",
+      "pingwin": "דפי החבילות ב־pingwin.co.il, מדור ״המחיר כולל״",
+      "skideal": "רשימת ״הרכב החבילה״ ב־skideal.co.il בכל דף /site/ ו־/hotel/",
+      "ofir-tours": "תגיות הרשימות וניסוח השאלות הנפוצות על סקי ב־ophirtours.co.il",
+      "belambra": "מקרא רשימת הסקי וקודי בסיס האירוח ב־belambra.com",
+      "offerPage": "הדף של ההצעה עצמה באתר המפעיל"
+    },
+    "airport": {
+      "TLV": "תל אביב",
+      "HFA": "חיפה"
+    },
+    "either": "{first} או {second}",
+    "withCode": "{city} ({code})"
+  },
+  "propertyType": {
+    "hotel": "מלון",
+    "club": "מועדון",
+    "apartment": "דירה",
+    "chalet": "צ׳אלט"
+  },
+  "sort": {
+    "cheapest": "הזול ביותר",
+    "dearest": "היקר ביותר",
+    "drop": "הירידה הגדולה",
+    "soonest": "הקרוב ביותר"
+  },
+  "status": {
+    "green": "המחיר הטוב",
+    "orange": "מקומות אחרונים",
+    "default": "רגיל"
+  },
+  "units": {
+    "nights": "{count, plural, one {לילה אחד} two {2 לילות} other {# לילות}}",
+    "nightsShort": "{count} ל׳",
+    "people": "{count, plural, one {אדם אחד} two {2 אנשים} other {# אנשים}}"
+  },
+  "table": {
+    "column": {
+      "brand": "מפעיל",
+      "resort": "אתר",
+      "hotel": "מלון",
+      "country": "מדינה",
+      "dates": "תאריכים",
+      "nights": "לילות",
+      "type": "סוג",
+      "pax": "נוסעים",
+      "total": "סה״כ",
+      "each": "לאדם",
+      "eachFor": "לאדם (÷{party})",
+      "change": "מאז הופעה ראשונה",
+      "board": "ארוחות",
+      "flights": "חבילה",
+      "status": "סטטוס"
+    },
+    "forPax": "ל־{count}",
+    "each": "לאדם",
+    "watched": "{count, plural, one {נצפה לילה אחד} two {נצפה 2 לילות} other {נצפה # לילות}}",
+    "notWatched": "עדיין לא נראה בלילה קודם.",
+    "openTitle": "פתיחת ההצעה באתר המפעיל",
+    "openAria": "פתיחת {name} באתר המפעיל",
+    "rowAria": "פתיחת {name}, יציאה ב־{date}",
+    "filterPlaceholder": "סינון",
+    "endlessScroll": "גלילה רציפה",
+    "pages": "עמודים",
+    "travelling": "נוסעים",
+    "anySize": "כל הרכב ({count})",
+    "partyOption": "{people} ({count})",
+    "noPartySize": "אף מפעיל לא מוכר כרגע חבילה ל{party, plural, one {אדם אחד} two {־2 אנשים} other {־# אנשים}} — נסו הרכב אחר.",
+    "noMatches": "אין הצעות שמתאימות לסינון — נסו לנקות אותו או להרחיב את טווח התאריכים.",
+    "searchPlaceholder": "חיפוש אתר, מלון, מדינה…",
+    "filters": "סינון"
+  },
+  "sparkline": {
+    "label": "{count, plural, one {נצפה לילה אחד} two {נצפה 2 לילות} other {נצפה # לילות}}, אחרון {price}"
+  },
+  "screen": {
+    "searchPlaceholder": "חיפוש אתר או מלון",
+    "sortedFirst": "מיון: {sort}",
+    "countOf": "{visible} מתוך {total}",
+    "offerCount": "{count, plural, one {הצעה אחת} two {2 הצעות} other {# הצעות}}",
+    "loadError": "לא הצלחנו לטעון את נתוני המחירים. משכו למטה לרענון, או בדקו שהאיסוף הועלה הלילה.",
+    "noMatchQuery": "אין תוצאות ל״{query}״ עם הסינון הזה.",
+    "noMatch": "אין תוצאות עם הסינון הזה.",
+    "hiddenMatches": "{count, plural, one {עוד תוצאה אחת} two {עוד 2 תוצאות} other {עוד # תוצאות}} ל״{query}״",
+    "hiddenExplain": "הסינון מסתיר אותן. נקו את הסינון כדי לראות את כל התוצאות, או ערכו אותו כדי להחזיר חלק מהן.",
+    "searchAll": "חיפוש בכל {count}",
+    "editFilters": "עריכת סינון",
+    "showMore": "עוד {count}"
+  },
+  "chips": {
+    "resorts": "{count, plural, one {אתר אחד} two {2 אתרים} other {# אתרים}}",
+    "hotels": "{count, plural, one {מלון אחד} two {2 מלונות} other {# מלונות}}",
+    "countries": "{count, plural, one {מדינה אחת} two {2 מדינות} other {# מדינות}}",
+    "operators": "{count, plural, one {מפעיל אחד} two {2 מפעילים} other {# מפעילים}}",
+    "noType": "ללא סוג",
+    "from": "מ־{date}",
+    "to": "עד {date}",
+    "upTo": "עד {price}",
+    "eachUpTo": "≤ {price} לאדם",
+    "dropped": "ירד",
+    "rose": "עלה",
+    "newToday": "חדש היום"
+  },
+  "row": {
+    "aboutResort": "על {resort}"
+  }
+}

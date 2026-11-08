@@ -1,0 +1,54 @@
+{
+  "logoAlt": "Logo {name}",
+  "taglines": {
+    "clubmed": "Villages ski tout compris dans les Alpes",
+    "skideal": "Forfaits ski au départ d’Israël — durées variées",
+    "pingwin": "Séjours au ski au départ d’Israël — prix « à partir de » par personne",
+    "issta": "Forfaits ski vol + hôtel au départ de Tel-Aviv",
+    "belambra": "Clubs de montagne en France — semaines du samedi au samedi",
+    "ofir-tours": "Sélection d’offres ski au départ d’Israël"
+  },
+  "liveData": "Données en direct",
+  "comingSoon": "Bientôt",
+  "pageTitle": "Voyagistes",
+  "pageSubtitle": "Choisissez un voyagiste pour voir ses propres prix.",
+  "stats": {
+    "pricedDates": "{count, plural, one {date tarifée} other {dates tarifées}}",
+    "properties": "{count, plural, one {établissement} other {établissements}}",
+    "average": "en moyenne",
+    "nights": "nuits",
+    "lastUpdated": "mis à jour"
+  },
+  "noPricesTitle": "Aucun prix collecté pour l’instant",
+  "noPricesBody": "Le collecteur de {name} est en place, mais il n’a encore enregistré aucun relevé. Ses offres, graphiques et historique apparaîtront ici dès le premier — la collecte nocturne a lieu à 02:00.",
+  "offersTitle": "Offres {name}",
+  "offersSubtitle": "Mêmes filtres et vues enregistrées que le tableau principal. Chaque ligne renvoie vers la page du voyagiste.",
+  "comingSoonBody": "Nous connectons encore les prix de {name}. Dès le premier relevé, ses offres apparaîtront ici et dans le tableau combiné.",
+  "backToAll": "Retour à tous les voyagistes",
+  "screen": {
+    "back": "Retour aux voyagistes",
+    "offers": "Offres",
+    "resorts": "{count, plural, one {# station} other {# stations}}",
+    "cheapest": "Le moins cher",
+    "overnight": "En 24 h",
+    "median": "médiane",
+    "search": "Rechercher dans les offres {name}",
+    "cheapestFirst": "Moins chers d’abord",
+    "countOf": "{shown, number} sur {total, number}",
+    "empty": "Aucun prix collecté pour {name} pour l’instant.",
+    "noMatch": "{name} propose {count, plural, one {# offre} other {# offres}}, mais aucune ne correspond à votre recherche et à vos filtres.",
+    "showMore": "Afficher {count, number} de plus"
+  },
+  "list": {
+    "subtitle": "{count, plural, one {# voyagiste} other {# voyagistes}}, collecte chaque nuit à 02:00.",
+    "search": "Rechercher voyagistes, stations ou hôtels",
+    "matching": "{matching, number} voyagistes sur {total, number} correspondent",
+    "allOperators": "Tous les voyagistes",
+    "offers": "{count, plural, one {# offre} other {# offres}}",
+    "loading": "Chargement…",
+    "noMatch": "Aucune offre ne correspond",
+    "countMatch": "{count, number} sur {total, number} correspondent",
+    "fromPrice": "dès {price}",
+    "median": "médiane {value}"
+  }
+}

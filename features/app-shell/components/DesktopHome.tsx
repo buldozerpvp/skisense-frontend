@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Box, Container, Stack } from "@mui/material";
 import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
 import TableRowsRoundedIcon from "@mui/icons-material/TableRowsRounded";
@@ -9,6 +10,7 @@ import { BrandTileGrid } from "@/features/brands/components/BrandTileGrid";
 import { OffersTable } from "@/features/offers/components/OffersTable";
 
 export const DesktopHome = () => {
+  const t = useTranslations("shell");
   return (
     <>
       <Hero />
@@ -17,8 +19,8 @@ export const DesktopHome = () => {
           <Box component="section">
             <SectionHeading
               icon={<StorefrontRoundedIcon fontSize="small" />}
-              title="Brands"
-              subtitle="Pick an operator to see its own prices, or browse everything below."
+              title={t("home.brandsTitle")}
+              subtitle={t("home.brandsSubtitle")}
             />
             <BrandTileGrid />
           </Box>
@@ -26,8 +28,8 @@ export const DesktopHome = () => {
           <Box component="section">
             <SectionHeading
               icon={<TableRowsRoundedIcon fontSize="small" />}
-              title="All offers"
-              subtitle="Every tracked departure, with a link out to each operator's own page. Filter by resort, hotel, country, stay length or date — and save the view."
+              title={t("home.offersTitle")}
+              subtitle={t("home.offersSubtitle")}
             />
             <OffersTable />
           </Box>

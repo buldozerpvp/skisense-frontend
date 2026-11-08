@@ -1,3 +1,5 @@
+import type { OffersT } from "@/features/offers/lib/offersTranslator";
+
 export type BoardBasis =
   | "room-only"
   | "breakfast"
@@ -5,24 +7,6 @@ export type BoardBasis =
   | "full-board"
   | "all-inclusive"
   | "unknown";
-
-export const BOARD_LABEL: Record<BoardBasis, string> = {
-  "room-only": "Room only",
-  breakfast: "Breakfast",
-  "half-board": "Half board",
-  "full-board": "Full board",
-  "all-inclusive": "All inclusive",
-  unknown: "Board not stated",
-};
-
-export const BOARD_DETAIL: Record<BoardBasis, string> = {
-  "room-only": "No meals — you eat out or cook.",
-  breakfast: "Breakfast each morning. Lunch and dinner are on you.",
-  "half-board": "Breakfast and dinner. Lunch on the mountain is extra.",
-  "full-board": "Breakfast, lunch and dinner.",
-  "all-inclusive": "All meals plus drinks through the day.",
-  unknown: "The operator doesn't say which meals are in this price.",
-};
 
 export const BOARD_ICON: Record<BoardBasis, string> = {
   "room-only": "🛏",
@@ -78,12 +62,19 @@ export const boardFor = (source: string, raw: string | undefined): BoardBasis =>
   return SOURCE_DEFAULT[source] ?? "unknown";
 };
 
-export const roomLabel = (pax: number): string => {
-  if (pax === 1) return "Single";
-  if (pax === 2) return "Double";
-  return `Room for ${pax}`;
+export const boardLabel = (t: OffersT, board: BoardBasis): string => {
+  return t(`board.label.${board}`);
 };
 
-export const roomShort = (pax: number): string => {
-  return pax === 2 ? "double" : pax === 1 ? "single" : `${pax}-bed`;
+export const boardDetail = (t: OffersT, board: BoardBasis): string => {
+  return t(`board.detail.${board}`);
 };
+
+export const roomName = (t: OffersT, pax: number): string => {
+  return t("room.label", { pax });
+};
+
+export const roomShortName = (t: OffersT, pax: number): string => {
+  return t("room.short", { pax });
+};
+

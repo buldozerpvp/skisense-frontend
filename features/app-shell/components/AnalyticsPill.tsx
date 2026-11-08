@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Box, Typography } from "@mui/material";
 import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
 import { COLORS } from "@/shared/design/tokens";
 import { ANALYTICS_PILL_LABEL_PX } from "@/features/app-shell/constants";
 
 export const AnalyticsPill = () => {
+  const t = useTranslations("shell");
   const pathname = usePathname();
   const active = pathname === "/analytics";
 
@@ -15,7 +17,7 @@ export const AnalyticsPill = () => {
     <Box
       component={Link}
       href="/analytics"
-      aria-label="Price analytics"
+      aria-label={t("analyticsAria")}
       aria-current={active ? "page" : undefined}
       sx={{
         display: "inline-flex",
@@ -55,7 +57,7 @@ export const AnalyticsPill = () => {
     >
       <InsightsRoundedIcon className="ss-pill-icon" sx={{ fontSize: 18 }} />
       <Typography className="ss-pill-label" component="span">
-        Analytics
+        {t("analytics")}
       </Typography>
     </Box>
   );

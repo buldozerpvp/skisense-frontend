@@ -1,0 +1,160 @@
+{
+  "board": {
+    "label": {
+      "room-only": "Només allotjament",
+      "breakfast": "Esmorzar",
+      "half-board": "Mitja pensió",
+      "full-board": "Pensió completa",
+      "all-inclusive": "Tot inclòs",
+      "unknown": "Règim no indicat"
+    },
+    "detail": {
+      "room-only": "Sense àpats: menges fora o cuines.",
+      "breakfast": "Esmorzar cada matí. El dinar i el sopar van a part.",
+      "half-board": "Esmorzar i sopar. El dinar a pistes és a part.",
+      "full-board": "Esmorzar, dinar i sopar.",
+      "all-inclusive": "Tots els àpats i begudes durant tot el dia.",
+      "unknown": "L’operador no indica quins àpats inclou aquest preu."
+    },
+    "unknownShort": "àpats ?",
+    "notStated": "L’operador no indica el règim d’aquesta oferta."
+  },
+  "room": {
+    "label": "{pax, plural, =1 {Individual} =2 {Doble} other {Habitació per a #}}",
+    "short": "{pax, plural, =1 {individual} =2 {doble} other {# pers.}}"
+  },
+  "flight": {
+    "included": "Vols inclosos",
+    "land-only": "Només allotjament",
+    "unknown": "No s’indica"
+  },
+  "inclusions": {
+    "item": {
+      "flights": "Vols",
+      "flightsFrom": "Vols des de {place}",
+      "transfers": "Trasllats a l’aeroport",
+      "liftPass": "Forfet"
+    },
+    "state": {
+      "yes": "Inclòs",
+      "no": "No inclòs",
+      "varies": "Varia"
+    },
+    "note": {
+      "issta": "El preu inclou vols des de Tel Aviv, trasllats i forfet.",
+      "clubmed": "Tot inclòs: vols des de Tel Aviv, trasllats, forfet de 6 dies, àpats, begudes i classes. El lloguer de material és a part.",
+      "pingwin": "Vol i trasllats inclosos. Algunes sortides surten de Haifa, i el forfet no és a tots els paquets.",
+      "skideal": "Vol i trasllats inclosos; l’operador no indica mai de quin aeroport surt.",
+      "ofir-tours": "Trasllats inclosos. Vols només en els paquets complets; aquest preu pot ser només d’allotjament.",
+      "belambra": "Només allotjament: producte del mercat francès, sense vols ni trasllats. Alguns règims afegeixen el forfet.",
+      "unknown": "No hem pogut determinar què inclou aquest preu."
+    },
+    "evidence": {
+      "issta": "FAQ d’issta.co.il/ski i DepartureCode=TLV a totes les opcions de la seva pròpia API",
+      "clubmed": "calendari de clubmed.co.il consultat amb departureCity=TLV i sense",
+      "pingwin": "pàgines de paquets de pingwin.co.il, secció «המחיר כולל»",
+      "skideal": "llista «הרכב החבילה» de cada pàgina /site/ i /hotel/ de skideal.co.il",
+      "ofir-tours": "etiquetes dels llistats d’ophirtours.co.il i text de les FAQ d’esquí",
+      "belambra": "llegenda dels llistats d’esquí i codis de règim de belambra.com",
+      "offerPage": "la pàgina d’aquesta oferta al web de l’operador"
+    },
+    "airport": {
+      "TLV": "Tel Aviv",
+      "HFA": "Haifa"
+    },
+    "either": "{first} o {second}",
+    "withCode": "{city} ({code})"
+  },
+  "propertyType": {
+    "hotel": "Hotel",
+    "club": "Club",
+    "apartment": "Apartament",
+    "chalet": "Xalet"
+  },
+  "sort": {
+    "cheapest": "Més barat",
+    "dearest": "Més car",
+    "drop": "Major baixada",
+    "soonest": "Més aviat"
+  },
+  "status": {
+    "green": "Millor preu",
+    "orange": "Limitat",
+    "default": "Estàndard"
+  },
+  "units": {
+    "nights": "{count, plural, one {# nit} other {# nits}}",
+    "nightsShort": "{count} n.",
+    "people": "{count, plural, one {# persona} other {# persones}}"
+  },
+  "table": {
+    "column": {
+      "brand": "Operador",
+      "resort": "Estació",
+      "hotel": "Hotel",
+      "country": "País",
+      "dates": "Dates",
+      "nights": "Nits",
+      "type": "Tipus",
+      "pax": "Pers.",
+      "total": "Total",
+      "each": "Per pers.",
+      "eachFor": "Per pers. (÷{party})",
+      "change": "Des de l’inici",
+      "board": "Àpats",
+      "flights": "Paquet",
+      "status": "Estat"
+    },
+    "forPax": "per a {count}",
+    "each": "per pers.",
+    "watched": "{count, plural, one {# nit seguida} other {# nits seguides}}",
+    "notWatched": "Encara no s’ha vist en cap nit anterior.",
+    "openTitle": "Obre aquesta oferta al web de l’operador",
+    "openAria": "Obre {name} al web de l’operador",
+    "rowAria": "Obre {name}, sortida el {date}",
+    "filterPlaceholder": "Filtra",
+    "endlessScroll": "Desplaçament continu",
+    "pages": "Pàgines",
+    "travelling": "Viatgers",
+    "anySize": "Qualsevol mida ({count})",
+    "partyOption": "{people} ({count})",
+    "noPartySize": "Ara mateix cap operador no ven un paquet per a {party, plural, one {# persona} other {# persones}}; prova una altra mida de grup.",
+    "noMatches": "Cap oferta coincideix amb aquests filtres; prova d’esborrar-los o d’ampliar l’interval de dates.",
+    "searchPlaceholder": "Cerca estació, hotel, país…",
+    "filters": "Filtres"
+  },
+  "sparkline": {
+    "label": "{count, plural, one {# nit seguida} other {# nits seguides}}, darrer preu {price}"
+  },
+  "screen": {
+    "searchPlaceholder": "Cerca estació o hotel",
+    "sortedFirst": "{sort} primer",
+    "countOf": "{visible} de {total}",
+    "offerCount": "{count, plural, one {# oferta} other {# ofertes}}",
+    "loadError": "No s’han pogut obtenir les dades de preus. Llisca cap avall per tornar-ho a provar, o comprova que el recol·lector hagi pujat les dades d’aquesta nit.",
+    "noMatchQuery": "Res no coincideix amb «{query}» amb aquests filtres.",
+    "noMatch": "Res no coincideix amb aquests filtres.",
+    "hiddenMatches": "{count, plural, one {# coincidència més amb} other {# coincidències més amb}} «{query}»",
+    "hiddenExplain": "Els filtres les amaguen. Esborra els filtres per veure totes les coincidències, o edita’ls perquè en tornin a aparèixer algunes.",
+    "searchAll": "Cerca a totes ({count})",
+    "editFilters": "Edita els filtres",
+    "showMore": "Mostra’n {count} més"
+  },
+  "chips": {
+    "resorts": "{count, plural, one {# estació} other {# estacions}}",
+    "hotels": "{count, plural, one {# hotel} other {# hotels}}",
+    "countries": "{count, plural, one {# país} other {# països}}",
+    "operators": "{count, plural, one {# operador} other {# operadors}}",
+    "noType": "Sense tipus",
+    "from": "des del {date}",
+    "to": "fins al {date}",
+    "upTo": "fins a {price}",
+    "eachUpTo": "≤ {price} per pers.",
+    "dropped": "Ha baixat",
+    "rose": "Ha pujat",
+    "newToday": "Nou avui"
+  },
+  "row": {
+    "aboutResort": "Sobre {resort}"
+  }
+}

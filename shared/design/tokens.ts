@@ -1,9 +1,9 @@
 
 export const FONT_SANS =
-  '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  '"Inter", "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 export const FONT_DISPLAY = `"Plus Jakarta Sans", ${FONT_SANS}`;
 export const FONT_STYLESHEET_HREF =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap";
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Heebo:wght@400;500;600;700;800&display=swap";
 
 export interface Palette {
   ink: string;

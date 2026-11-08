@@ -25,11 +25,13 @@ export const ChartTooltip = ({
   return (
     <Box
       role="tooltip"
-      sx={{
-        position: "absolute",
+      style={{
         left: tooltip.x,
         top: tooltip.y,
         transform: flip ? "translate(-100%, -50%) translateX(-12px)" : "translate(0, -50%) translateX(12px)",
+      }}
+      sx={{
+        position: "absolute",
         pointerEvents: "none",
         zIndex: 5,
         bgcolor: `color-mix(in srgb, ${colors.surface} 97%, transparent)`,

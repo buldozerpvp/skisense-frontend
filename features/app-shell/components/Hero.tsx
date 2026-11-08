@@ -3,10 +3,13 @@
 import { useMemo } from "react";
 import { Box, Container, Stack, Typography, Skeleton } from "@mui/material";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { useLatestOffers } from "@/features/prices/hooks/usePrices";
 import { BRANDS } from "@/features/brands/constants";
 import { COLORS, DURATION, EASING, RADIUS } from "@/shared/design/tokens";
 import { TodayStamp } from "@/features/app-shell/components/TodayStamp";
+import { APP_NAME } from "@/features/app-shell/constants";
+import { count, eur } from "@/shared/format/formatters";
 
 const useHeroStats = () => {
   const { data, isLoading } = useLatestOffers();
@@ -26,13 +29,14 @@ const useHeroStats = () => {
 };
 
 export const Hero = () => {
+  const t = useTranslations("shell");
   const { offers, resorts, operators, cheapest, isLoading } = useHeroStats();
 
   const items = [
-    { label: "Offers tracked", value: offers.toLocaleString() },
-    { label: "Resorts", value: String(resorts) },
-    { label: "Operators live", value: `${operators} of ${BRANDS.length}` },
-    { label: "Cheapest week", value: cheapest ? `€${cheapest.toLocaleString()}` : "—", accent: true },
+    { label: t("hero.offersTracked"), value: count(offers) },
+    { label: t("hero.resorts"), value: count(resorts) },
+    { label: t("hero.operatorsLive"), value: t("hero.operatorsValue", { live: operators, total: BRANDS.length }) },
+    { label: t("hero.cheapestWeek"), value: cheapest ? eur(cheapest) : "—", accent: true },
   ];
 
   return (
@@ -70,7 +74,7 @@ export const Hero = () => {
             sx={{ mb: 1 }}
           >
             <Typography variant="overline" sx={{ color: COLORS.sky }}>
-              Alpine price intelligence
+              {t("hero.overline")}
             </Typography>
             <TodayStamp />
           </Stack>
@@ -78,19 +82,20 @@ export const Hero = () => {
             variant="h2"
             sx={{ fontSize: { xs: 32, sm: 42, md: 50 }, maxWidth: 760, lineHeight: 1.1 }}
           >
-            Every ski week,{" "}
-            <Box component="span" sx={{ color: COLORS.sky }}>
-              one price list
-            </Box>
-            .
+            {t.rich("hero.title", {
+              accent: (chunks) => (
+                <Box component="span" sx={{ color: COLORS.sky }}>
+                  {chunks}
+                </Box>
+              ),
+            })}
           </Typography>
           <Typography
             variant="body1"
             color="text.secondary"
             sx={{ mt: 2, maxWidth: 560, fontSize: { xs: 15, md: 17 } }}
           >
-            SkiSense snapshots operator pricing every night, so you can see what a holiday
-            actually costs — and which weeks are getting cheaper.
+            {t("hero.lead", { name: APP_NAME })}
           </Typography>
         </motion.div>
 

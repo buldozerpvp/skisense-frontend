@@ -8,6 +8,8 @@ import { matchesWords, queryWords, searchHaystack } from "@/features/offers/lib/
 import { flightStatus, type FlightStatus, type StatedInclusions } from "@/features/offers/inclusions/lib/packageInclusions";
 import { boardFor, type BoardBasis } from "@/features/offers/inclusions/lib/board";
 import { DEFAULT_FILTERS, FILTERS_COUNTED_AS_ACTIVE } from "@/features/offers/constants";
+import type { OffersT } from "@/features/offers/lib/offersTranslator";
+import { shortDate } from "@/shared/format/formatters";
 
 export interface Offer {
   key: string;
@@ -103,7 +105,7 @@ const computeOffers = (latest: SourceOffers[] | undefined, history: SourceOfferH
           ...(row.liftPassDays !== undefined ? { liftPassDays: row.liftPassDays } : {}),
           ...(row.liftPass !== undefined ? { liftPass: row.liftPass } : {}),
         },
-        haystack: searchHaystack(row.resort, hotel, brand?.name ?? entry.source, badge.name),
+        haystack: searchHaystack(row.resort, hotel, brand?.name ?? entry.source, badge.english, badge.name),
       });
     }
   }
@@ -126,6 +128,10 @@ export const buildOffers = (latest: SourceOffers[] | undefined, history: SourceO
 };
 
 export type OfferSort = "cheapest" | "dearest" | "drop" | "soonest";
+
+export const sortLabel = (t: OffersT, sort: OfferSort): string => {
+  return t(`sort.${sort}`);
+};
 
 export interface OfferFilters {
   query: string;
@@ -161,18 +167,17 @@ export const activeFilterCount = (filters: OfferFilters): number => {
 };
 
 export const shortDeparture = (iso: string): string => {
-  const date = new Date(`${iso}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  if (Number.isNaN(Date.parse(`${iso}T00:00:00Z`))) return iso;
+  return shortDate(iso);
 };
 
-export const stayRange = (iso: string, nights: number | undefined): string => {
+export const stayRange = (iso: string, nights: number | undefined, arrow = "→"): string => {
   const start = shortDeparture(iso);
   if (!nights) return start;
   const departure = Date.parse(`${iso}T00:00:00Z`);
   if (Number.isNaN(departure)) return start;
   const end = new Date(departure + nights * 86_400_000).toISOString().slice(0, 10);
-  return `${start} → ${shortDeparture(end)}`;
+  return `${start} ${arrow} ${shortDeparture(end)}`;
 };
 
 export const filterOffers = (offers: Offer[], filters: OfferFilters): Offer[] => {

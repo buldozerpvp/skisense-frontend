@@ -5,13 +5,14 @@ import { Box } from "@mui/material";
 import { scaleBand, scaleLinear } from "d3-scale";
 import { extent } from "d3-array";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { AxisBottom, AxisLeftBand } from "@/shared/charts/components/Axes";
 import { ChartCard, type TableColumn } from "@/shared/charts/components/ChartCard";
 import { ChartTooltip, type TooltipState } from "@/shared/charts/components/ChartTooltip";
 import { useChartDimensions } from "@/shared/charts/hooks/useChartDimensions";
 import { useChartMotion } from "@/shared/charts/hooks/useChartMotion";
 import { useChartColors } from "@/shared/charts/lib/palette";
-import { bidi, eur, shortDate } from "@/shared/format/formatters";
+import { bidi, count, eur, shortDate } from "@/shared/format/formatters";
 import { getBrand } from "@/features/brands/constants";
 import type { ResortSpread } from "@/features/analytics/lib/brandModel";
 
@@ -30,6 +31,7 @@ export const BrandResortSpread = ({
   isFetching: boolean;
   snapshotDay?: string | null;
 }) => {
+  const t = useTranslations("analytics.spread");
   const colors = useChartColors();
   const { ref, width } = useChartDimensions(DEFAULT_WIDTH);
   const { move, stagger } = useChartMotion();
@@ -77,15 +79,20 @@ export const BrandResortSpread = ({
   );
 
   const tableColumns: TableColumn<ResortSpread>[] = [
-    { header: "Resort", render: (s) => s.resort },
-    { header: "Country", render: (s) => s.country },
-    { header: "Departures", numeric: true, render: (s) => s.count },
-    { header: "Cheapest /night", numeric: true, render: (s) => eur(s.min) },
-    { header: "Typical /night", numeric: true, render: (s) => eur(s.median) },
-    { header: "Priciest /night", numeric: true, render: (s) => eur(s.max) },
+    { header: t("colResort"), render: (s) => s.resort },
+    { header: t("colCountry"), render: (s) => s.country },
+    { header: t("colDepartures"), numeric: true, render: (s) => count(s.count) },
+    { header: t("colCheapest"), numeric: true, render: (s) => eur(s.min) },
+    { header: t("colTypical"), numeric: true, render: (s) => eur(s.median) },
+    { header: t("colPriciest"), numeric: true, render: (s) => eur(s.max) },
     {
-      header: "Cheapest week",
-      render: (s) => `${shortDate(s.cheapest.date)} · ${eur(s.cheapest.priceEur)} / ${s.cheapestNights}n`,
+      header: t("colCheapestWeek"),
+      render: (s) =>
+        t("cheapestWeekCell", {
+          date: shortDate(s.cheapest.date),
+          price: eur(s.cheapest.priceEur),
+          nights: s.cheapestNights,
+        }),
     },
   ];
 
@@ -93,14 +100,12 @@ export const BrandResortSpread = ({
 
   return (
     <ChartCard
-      title={`Where ${operator} is affordable`}
-      subtitle={`One line per resort, from its cheapest departure to its priciest; the dot is the typical week. Priced per person per night across ${departures} departures${
-        snapshotDay ? ` on ${shortDate(snapshotDay)}` : ""
-      }, so short breaks and full weeks compare. Cheapest resort at the top.${
-        singles > 0 ? " A hollow dot means we only have one departure priced there, so there's no range yet." : ""
-      }`}
+      title={t("title", { operator })}
+      subtitle={`${
+        snapshotDay ? t("subtitleOn", { departures, date: shortDate(snapshotDay) }) : t("subtitle", { departures })
+      }${singles > 0 ? ` ${t("singlesNote")}` : ""}`}
       isEmpty={spreads.length === 0}
-      emptyMessage={`No priced departures for ${operator} with a stay length we can compare.`}
+      emptyMessage={t("empty", { operator })}
       isFetching={isFetching}
       tableRows={spreads}
       tableColumns={tableColumns}
@@ -113,7 +118,7 @@ export const BrandResortSpread = ({
           preserveAspectRatio="xMidYMid meet"
           style={{ display: "block", width: "100%", maxWidth: 1040, height: "auto", margin: "0 auto" }}
           role="img"
-          aria-label={`Price per night by resort for ${operator}, ${spreads.length} resorts`}
+          aria-label={t("aria", { operator, count: spreads.length })}
         >
           <g transform={`translate(${MARGIN.left}, ${MARGIN.top})`}>
             <AxisLeftBand scale={yScale} labels={rowLabels} maxChars={28} />
@@ -147,16 +152,21 @@ export const BrandResortSpread = ({
                         <>
                           <strong>{bidi(spread.resort)}</strong>
                           <br />
-                          {bidi(spread.country)} · {spread.count}{" "}
-                          {spread.count === 1 ? "departure" : "departures"}
+                          {t("tipDepartures", { country: bidi(spread.country), count: spread.count })}
                           <br />
-                          <strong>{eur(spread.median)}</strong>/night typical
+                          {t.rich("tipTypical", {
+                            price: eur(spread.median),
+                            b: (chunks) => <strong>{chunks}</strong>,
+                          })}
                           <br />
-                          {eur(spread.min)} – {eur(spread.max)} per night
+                          {t("tipRange", { min: eur(spread.min), max: eur(spread.max) })}
                           <br />
                           <span style={{ color: colors.inkSecondary }}>
-                            Cheapest: {shortDate(spread.cheapest.date)} ·{" "}
-                            {eur(spread.cheapest.priceEur)} for {spread.cheapestNights} nights
+                            {t("tipCheapest", {
+                              date: shortDate(spread.cheapest.date),
+                              price: eur(spread.cheapest.priceEur),
+                              nights: spread.cheapestNights,
+                            })}
                           </span>
                         </>
                       ),
@@ -235,10 +245,10 @@ export const BrandResortSpread = ({
               y={innerHeight}
               tickCount={6}
               format={((v: number) => eur(v)) as never}
-              label="Price per person per night"
+              label={t("axis")}
             />
             <text x={xScale(typical)} y={-1} textAnchor="middle" fontSize={11} fill={colors.muted}>
-              typical resort {eur(typical)}
+              {t("typicalMarker", { price: eur(typical) })}
             </text>
           </g>
         </svg>

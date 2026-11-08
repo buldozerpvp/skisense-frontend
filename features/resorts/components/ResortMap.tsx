@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 import { Box } from "@mui/material";
 import "leaflet/dist/leaflet.css";
 import { COLORS, RADIUS } from "@/shared/design/tokens";
@@ -26,6 +27,7 @@ export const ResortMap = ({
   zoom?: number;
   interactive?: boolean;
 }) => {
+  const t = useTranslations("resorts");
   const holder = useRef<HTMLDivElement | null>(null);
   const { mode } = useThemeMode();
 
@@ -80,7 +82,7 @@ export const ResortMap = ({
     <Box
       ref={holder}
       role="img"
-      aria-label={`Map showing the location of ${name}`}
+      aria-label={t("mapLabel", { name })}
       sx={{
         height,
         width: "100%",

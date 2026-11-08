@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Box, Dialog, Drawer, IconButton, Stack, Typography } from "@mui/material";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
@@ -8,15 +9,17 @@ import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
 import { buildSeriesIndex, offerKey } from "@/features/analytics/lib/deriveSeries";
 import { useAllOffers } from "@/features/prices/hooks/usePrices";
-import { PROPERTY_TYPE_ICON, PROPERTY_TYPE_LABEL } from "@/features/offers/lib/hotelLabels";
-import { shortDeparture, stayRange, type Offer } from "@/features/offers/lib/offerModel";
+import { PROPERTY_TYPE_ICON } from "@/features/offers/lib/hotelLabels";
+import { useOfferLabels } from "@/features/offers/hooks/useOfferLabels";
+import { stayRange, type Offer } from "@/features/offers/lib/offerModel";
+import { eur, shortDate } from "@/shared/format/formatters";
 import { useResortCard } from "@/features/resorts/hooks/useResortCard";
 import { resortInfo } from "@/features/resorts/lib/resortCatalogue";
 import { hotelPhotos } from "@/features/resorts/hotels/lib/hotelPhotos";
 import { PhotoCarousel, type CarouselPhoto } from "@/features/resorts/hotels/components/PhotoCarousel";
 import { hotelPlace } from "@/features/resorts/hotels/lib/hotelPlaces";
 import { offerInclusions, type Inclusion } from "@/features/offers/inclusions/lib/packageInclusions";
-import { BOARD_DETAIL, BOARD_ICON, BOARD_LABEL, roomLabel } from "@/features/offers/inclusions/lib/board";
+import { BOARD_ICON } from "@/features/offers/inclusions/lib/board";
 import { HotelMap } from "@/features/resorts/hotels/components/HotelMap";
 import { changeColor, changeLabel } from "@/features/offers/components/OfferRow";
 import { OfferPriceHistory } from "@/features/offers/offer-detail/components/OfferPriceHistory";
@@ -37,6 +40,9 @@ export const OfferPanel = ({
   onPick: (offer: Offer) => void;
   surface?: OfferPanelSurface;
 }) => {
+  const t = useTranslations("offerDetail");
+  const rtl = useLocale() === "he";
+  const labels = useOfferLabels();
   const history = useAllOffers();
 
   const points = useMemo(() => {
@@ -82,10 +88,10 @@ export const OfferPanel = ({
         >
           <IconButton
             onClick={onClose}
-            aria-label={drawer ? "Close this offer" : "Back to the list"}
+            aria-label={drawer ? t("closeOffer") : t("backToList")}
             sx={{ color: COLORS.ink }}
           >
-            {drawer ? <CloseRoundedIcon sx={{ fontSize: 20 }} /> : <ArrowBackRoundedIcon sx={{ fontSize: 20 }} />}
+            {drawer ? <CloseRoundedIcon sx={{ fontSize: 20 }} /> : <ArrowBackRoundedIcon sx={{ fontSize: 20, ...(rtl && { transform: "scaleX(-1)" }) }} />}
           </IconButton>
           <Box
             component="button"
@@ -107,7 +113,7 @@ export const OfferPanel = ({
           >
             {offer.resort} {offer.flag}{" "}
             <Box component="span" sx={{ fontSize: 11, color: COLORS.brand, fontWeight: 600 }}>
-              About
+              {t("about")}
             </Box>
           </Box>
         </Stack>
@@ -122,20 +128,20 @@ export const OfferPanel = ({
 
           <Box sx={{ px: 2, pt: 2, pb: 1.5 }}>
             <Typography sx={{ fontSize: 13, color: COLORS.inkMuted }}>
-              {offer.hotel ?? "Unnamed property"} · {PROPERTY_TYPE_ICON[offer.propertyType]}{" "}
-              {PROPERTY_TYPE_LABEL[offer.propertyType]}
+              {offer.hotel ?? t("unnamedProperty")} · {PROPERTY_TYPE_ICON[offer.propertyType]}{" "}
+              {labels.propertyType(offer.propertyType)}
             </Typography>
             <Stack direction="row" spacing={1.25} alignItems="baseline" sx={{ mt: 0.6 }}>
               <Typography
                 sx={{ fontFamily: FONT_DISPLAY, fontSize: 33, fontWeight: 800, color: COLORS.ink, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}
               >
-                €{offer.total.toLocaleString("en-GB")}
+                {eur(offer.total)}
               </Typography>
-              <Typography sx={{ fontSize: 13, color: COLORS.inkMuted }}>total for {offer.pax}</Typography>
+              <Typography sx={{ fontSize: 13, color: COLORS.inkMuted }}>{t("totalFor", { pax: offer.pax })}</Typography>
             </Stack>
             <Stack direction="row" spacing={1.1} alignItems="center" sx={{ mt: 0.5 }}>
               <Typography sx={{ fontSize: 13, color: COLORS.inkMuted }}>
-                €{offer.perPerson.toLocaleString("en-GB")} each
+                {t("each", { price: eur(offer.perPerson) })}
               </Typography>
               {offer.pct !== null && (
                 <Box
@@ -151,15 +157,15 @@ export const OfferPanel = ({
                     fontWeight: 600,
                   }}
                 >
-                  {changeLabel(offer.pct)} overnight
+                  {t("overnight", { change: changeLabel(offer.pct) })}
                 </Box>
               )}
             </Stack>
           </Box>
 
           <Box sx={{ px: 2, mt: 1.6, mb: 1, display: "flex", flexWrap: "wrap", gap: 0.9 }}>
-            <Fact>{stayRange(offer.departure, offer.nights)}</Fact>
-            {offer.nights && <Fact>{offer.nights} nights</Fact>}
+            <Fact>{stayRange(offer.departure, offer.nights, rtl ? "←" : "→")}</Fact>
+            {offer.nights && <Fact>{t("nights", { count: offer.nights })}</Fact>}
             <Fact>👥 {offer.pax}</Fact>
             <Fact>{offer.countryName}</Fact>
             <Fact>{offer.brandName}</Fact>
@@ -168,10 +174,10 @@ export const OfferPanel = ({
           <Card>
             <Stack direction="row" alignItems="baseline" justifyContent="space-between">
               <Typography sx={{ fontSize: 12, fontWeight: 600, color: COLORS.ink }}>
-                What this offer has cost
+                {t("historyTitle")}
               </Typography>
               <Typography sx={{ fontSize: 11, color: COLORS.inkMuted }}>
-                {points.length || "…"} {points.length === 1 ? "night" : "nights"} watched
+                {points.length ? t("nightsWatched", { count: points.length }) : t("nightsWatchedPending")}
               </Typography>
             </Stack>
             <OfferPriceHistory points={points} isLoading={history.isLoading} />
@@ -180,20 +186,20 @@ export const OfferPanel = ({
           {included && (
             <Box sx={{ mx: 2, mt: 2.2, p: 2, bgcolor: COLORS.surface, border: `1px solid ${COLORS.border}`, borderRadius: `${RADIUS.lg}px` }}>
               <Typography sx={{ mb: 1.1, fontSize: 11, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: COLORS.inkMuted }}>
-                In the price
+                {t("inThePrice")}
               </Typography>
               <Stack spacing={0.7}>
                 <Line
                   state={included.flights}
-                  label={included.departsFrom ? `Flights from ${included.departsFrom}` : "Flights"}
+                  label={labels.flightsLine(included)}
                 />
-                <Line state={included.transfers} label="Airport transfers" />
+                <Line state={included.transfers} label={t("transfers")} />
                 <Line
                   state={included.liftPass}
                   label={
                     offer.stated.liftPassDays
-                      ? `Lift pass — ${offer.stated.liftPassDays} ${offer.stated.liftPassDays === 1 ? "day" : "days"}`
-                      : "Lift pass"
+                      ? t("liftPassDays", { count: offer.stated.liftPassDays })
+                      : t("liftPass")
                   }
                 />
                 <Line
@@ -201,39 +207,37 @@ export const OfferPanel = ({
                   suffix={false}
                   label={
                     offer.board === "unknown"
-                      ? "Meals — not stated"
-                      : `${BOARD_ICON[offer.board]} ${BOARD_LABEL[offer.board]}`
+                      ? t("mealsNotStated")
+                      : `${BOARD_ICON[offer.board]} ${labels.board(offer.board)}`
                   }
                 />
               </Stack>
 
               {(offer.stated.airline || offer.stated.baggageKg !== undefined) && (
                 <Typography sx={{ mt: 1, fontSize: 11.5, color: COLORS.inkMuted, lineHeight: 1.55 }}>
-                  {offer.stated.airline ? `Flown by ${offer.stated.airline}. ` : ""}
+                  {offer.stated.airline ? `${t("flownBy", { airline: offer.stated.airline })} ` : ""}
                   {offer.stated.baggageKg !== undefined
-                    ? `${offer.stated.baggageKg} kg checked in${
-                        offer.stated.cabinKg !== undefined ? `, ${offer.stated.cabinKg} kg cabin` : ""
-                      }, per person.`
+                    ? offer.stated.cabinKg !== undefined
+                      ? t("baggageWithCabin", { checked: offer.stated.baggageKg, cabin: offer.stated.cabinKg })
+                      : t("baggage", { checked: offer.stated.baggageKg })
                     : ""}
                 </Typography>
               )}
 
               <Typography sx={{ mt: 1, fontSize: 11.5, color: COLORS.inkMuted, lineHeight: 1.55 }}>
-                {BOARD_DETAIL[offer.board]}
-                {offer.boardRaw && offer.board !== "unknown" ? ` The operator calls it “${offer.boardRaw}”.` : ""}
+                {labels.boardDetail(offer.board)}
+                {offer.boardRaw && offer.board !== "unknown" ? ` ${t("operatorCalls", { name: offer.boardRaw })}` : ""}
               </Typography>
 
               <Typography sx={{ mt: 0.5, fontSize: 11.5, color: COLORS.inkMuted, lineHeight: 1.55 }}>
-                Priced for a {roomLabel(offer.pax).toLowerCase()} — {offer.pax}{" "}
-                {offer.pax === 1 ? "person" : "people"} sharing. An offer sold for a different party size is a
-                different price, not this one divided.
+                {t("pricedFor", { room: labels.room(offer.pax).toLocaleLowerCase(), pax: offer.pax })}
               </Typography>
               <Typography sx={{ mt: 1.2, fontSize: 11, color: COLORS.inkMuted, lineHeight: 1.55 }}>
-                {included.note}
+                {labels.note(offer.source)}
               </Typography>
               {included.confidence !== "high" && (
                 <Typography sx={{ mt: 0.6, fontSize: 10.5, color: COLORS.inkFaint, lineHeight: 1.5 }}>
-                  From {included.evidence} — check the operator&apos;s own page before booking.
+                  {t("evidence", { evidence: labels.evidence(offer.source, included) })}
                 </Typography>
               )}
             </Box>
@@ -241,15 +245,14 @@ export const OfferPanel = ({
 
           {others.length === 0 && (
             <Typography sx={{ px: 2, mt: 2.2, fontSize: 11.5, color: COLORS.inkFaint, lineHeight: 1.55 }}>
-              No other operator we track sells this property on this date, so there is nothing to compare it
-              against.
+              {t("noComparison")}
             </Typography>
           )}
 
           {others.length > 0 && (
             <Box sx={{ px: 2, mt: 2.2 }}>
               <Typography sx={{ mb: 1.1, fontSize: 11, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: COLORS.inkMuted }}>
-                Same hotel, other operators
+                {t("otherOperators")}
               </Typography>
               <Box sx={{ border: `1px solid ${COLORS.border}`, borderRadius: `${RADIUS.lg}px`, overflow: "hidden", bgcolor: COLORS.surface }}>
                 {others.map((other, index) => {
@@ -280,17 +283,17 @@ export const OfferPanel = ({
                           {other.brandName}
                         </Typography>
                         <Typography sx={{ fontSize: 11, color: COLORS.inkMuted }}>
-                          {shortDeparture(other.departure)}
-                          {other.nights ? ` · ${other.nights}n` : ""} · 👥{other.pax}
+                          {shortDate(other.departure)}
+                          {other.nights ? ` · ${t("nightsShort", { count: other.nights })}` : ""} · 👥{other.pax}
                         </Typography>
                       </Box>
                       <Box sx={{ textAlign: "right" }}>
                         <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: 15, fontWeight: 700, color: COLORS.ink, fontVariantNumeric: "tabular-nums" }}>
-                          €{other.total.toLocaleString("en-GB")}
+                          {eur(other.total)}
                         </Typography>
                         {diff !== 0 && (
                           <Typography sx={{ fontSize: 11, fontWeight: 600, color: diff < 0 ? COLORS.positive : COLORS.negative }}>
-                            €{Math.abs(diff).toLocaleString("en-GB")} {diff < 0 ? "cheaper" : "dearer"}
+                            {t(diff < 0 ? "cheaper" : "dearer", { amount: eur(Math.abs(diff)) })}
                           </Typography>
                         )}
                       </Box>
@@ -338,7 +341,7 @@ export const OfferPanel = ({
               cursor: offer.url ? "pointer" : "default",
             }}
           >
-            {offer.url ? `Open on ${offer.brandName}` : "No link from this operator"}
+            {offer.url ? t("openOn", { brand: offer.brandName }) : t("noLink")}
             {offer.url && <OpenInNewRoundedIcon sx={{ fontSize: 17 }} />}
           </Box>
         </Box>
@@ -388,6 +391,7 @@ const DrawerShell = ({ children, onClose }: { children: React.ReactNode; onClose
 };
 
 const Line = ({ state, label, suffix = true }: { state: Inclusion; label: string; suffix?: boolean }) => {
+  const t = useTranslations("offerDetail");
   const mark = state === "yes" ? "✓" : state === "no" ? "✕" : "?";
   const colour = state === "yes" ? COLORS.positive : state === "no" ? COLORS.negative : COLORS.inkMuted;
   return (
@@ -411,8 +415,7 @@ const Line = ({ state, label, suffix = true }: { state: Inclusion; label: string
         {mark}
       </Box>
       <Typography sx={{ fontSize: 12.5, color: state === "no" ? COLORS.inkMuted : COLORS.ink }}>
-        {label}
-        {state === "varies" && suffix ? " — on some packages" : ""}
+        {state === "varies" && suffix ? t("onSomePackages", { label }) : label}
       </Typography>
     </Stack>
   );

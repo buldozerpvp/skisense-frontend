@@ -5,6 +5,7 @@ import { Alert, Box, Paper, Stack, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { useAllOffers, useLatestOffers } from "@/features/prices/hooks/usePrices";
 import { buildHomeModel, operatorSeasons } from "@/features/analytics/lib/homeModel";
 import {
@@ -14,7 +15,7 @@ import {
   brandSeriesIndex,
   resortSpreads,
 } from "@/features/analytics/lib/brandModel";
-import { eur, offerLabel, pct, shortDate, trendGlyph } from "@/shared/format/formatters";
+import { count, eur, offerLabel, pct, shortDate, trendGlyph } from "@/shared/format/formatters";
 import { useChartColors, changeColor } from "@/shared/charts/lib/palette";
 import { useChartMotion } from "@/shared/charts/hooks/useChartMotion";
 import { getBrand } from "@/features/brands/constants";
@@ -25,7 +26,7 @@ import { BrandResortSpread } from "@/features/analytics/charts/components/BrandR
 import { OperatorSeasonLines } from "@/features/analytics/charts/components/OperatorSeasonLines";
 
 const asEur = (value: number) => eur(value);
-const asCount = (value: number) => String(Math.round(value));
+const asCount = (value: number) => count(Math.round(value));
 const asPct = (value: number) => pct(value, 1);
 
 export interface BrandAnalyticsProps {
@@ -34,6 +35,7 @@ export interface BrandAnalyticsProps {
 }
 
 export const BrandAnalytics = ({ slug, showHeading = true }: BrandAnalyticsProps) => {
+  const t = useTranslations("analytics.brand");
   const colors = useChartColors();
   const { data: latest, isFetching: fetchingLatest } = useLatestOffers();
   const { data: history, isFetching: fetchingHistory } = useAllOffers();
@@ -61,10 +63,8 @@ export const BrandAnalytics = ({ slug, showHeading = true }: BrandAnalyticsProps
       {showHeading && (
         <SectionHeading
           icon={<InsightsRoundedIcon fontSize="small" />}
-          title={`${operator} in numbers`}
-          subtitle={`What this operator costs, where it sells, and how its prices have moved${
-            snapshotDay ? ` · last checked ${shortDate(snapshotDay)}` : ""
-          }.`}
+          title={t("title", { operator })}
+          subtitle={snapshotDay ? t("subtitleChecked", { date: shortDate(snapshotDay) }) : t("subtitle")}
         />
       )}
 
@@ -73,16 +73,17 @@ export const BrandAnalytics = ({ slug, showHeading = true }: BrandAnalyticsProps
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Tile
               index={0}
-              label="Cheapest booking right now"
+              label={t("cheapestLabel")}
               value={headline.cheapest ? totalPrice(headline.cheapest) : null}
               format={asEur}
               accent={colors.drop}
               detail={
                 headline.cheapest
-                  ? `${offerLabel(headline.cheapest.resort, headline.cheapest.date)} · total for ${paxOf(
-                      headline.cheapest
-                    )}${headline.cheapestPerNight ? ` · ${eur(headline.cheapestPerNight)}/person/night` : ""}`
-                  : `No ${operator} departures on sale`
+                  ? `${t("cheapestDetail", {
+                      offer: offerLabel(headline.cheapest.resort, headline.cheapest.date),
+                      pax: paxOf(headline.cheapest),
+                    })}${headline.cheapestPerNight ? ` · ${t("perPersonNight", { price: eur(headline.cheapestPerNight) })}` : ""}`
+                  : t("noDepartures", { operator })
               }
             />
           </Grid>
@@ -90,14 +91,14 @@ export const BrandAnalytics = ({ slug, showHeading = true }: BrandAnalyticsProps
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Tile
               index={1}
-              label="Typical price per night"
+              label={t("typicalLabel")}
               value={headline.medianPerNight}
               format={asEur}
               accent={colors.brand}
               detail={
                 headline.medianPerNight !== null
-                  ? `Median of ${headline.comparableCount} departures, per person per night`
-                  : "No stay lengths we can compare yet"
+                  ? t("typicalDetail", { count: headline.comparableCount })
+                  : t("noComparable")
               }
             />
           </Grid>
@@ -105,29 +106,30 @@ export const BrandAnalytics = ({ slug, showHeading = true }: BrandAnalyticsProps
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Tile
               index={2}
-              label="Resorts covered"
+              label={t("resortsLabel")}
               value={headline.resortCount}
               format={asCount}
               duration={0.5}
               accent={brand?.color ?? colors.brand}
-              detail={`${headline.departureCount} priced departures across ${headline.countryCount} ${
-                headline.countryCount === 1 ? "country" : "countries"
-              }`}
+              detail={t("resortsDetail", {
+                departures: headline.departureCount,
+                countries: headline.countryCount,
+              })}
             />
           </Grid>
 
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Tile
               index={3}
-              label="Since the last check"
+              label={t("changeLabel")}
               value={headline.lastNightPct}
               format={asPct}
               accent={changeColor(headline.lastNightPct, colors)}
               glyph={headline.lastNightPct != null ? trendGlyph(headline.lastNightPct) : undefined}
               detail={
                 headline.lastNightPct != null
-                  ? `${headline.dropCount} cheaper, ${headline.riseCount} pricier · weeks on sale both nights`
-                  : "Trends start after tonight's check"
+                  ? t("changeDetail", { drops: headline.dropCount, rises: headline.riseCount })
+                  : t("noTrend")
               }
             />
           </Grid>
@@ -145,9 +147,9 @@ export const BrandAnalytics = ({ slug, showHeading = true }: BrandAnalyticsProps
         {hasHistory ? null : (
           <Alert severity="info" variant="outlined" icon={false} sx={{ borderRadius: 2 }}>
             <Typography variant="body2">
-              We&apos;ve checked {operator} once so far
-              {snapshotDay ? `, on ${shortDate(snapshotDay)}` : ""}. The prices above are today&apos;s
-              levels — trends start after tonight&apos;s check.
+              {snapshotDay
+                ? t("checkedOnceOn", { operator, date: shortDate(snapshotDay) })
+                : t("checkedOnce", { operator })}
             </Typography>
           </Alert>
         )}

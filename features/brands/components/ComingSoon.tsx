@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { Box, Typography, Button, Stack } from "@mui/material";
 import AcUnitRoundedIcon from "@mui/icons-material/AcUnitRounded";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
@@ -9,6 +10,8 @@ import type { Brand } from "@/features/brands/constants";
 import { COLORS, RADIUS } from "@/shared/design/tokens";
 
 export const ComingSoon = ({ brand }: { brand: Brand }) => {
+  const t = useTranslations("brands");
+  const rtl = useLocale() === "he";
   return (
     <Stack
       spacing={2}
@@ -42,7 +45,7 @@ export const ComingSoon = ({ brand }: { brand: Brand }) => {
         }}
       >
         {brand.logoSrc ? (
-          <Image src={brand.logoSrc} alt={`${brand.name} logo`} fill sizes="76px" className="object-cover" />
+          <Image src={brand.logoSrc} alt={t("logoAlt", { name: brand.name })} fill sizes="76px" className="object-cover" />
         ) : (
           brand.initials
         )}
@@ -54,12 +57,11 @@ export const ComingSoon = ({ brand }: { brand: Brand }) => {
       </Stack>
 
       <Typography color="text.secondary" sx={{ maxWidth: 440 }}>
-        We&apos;re still wiring up {brand.name}&apos;s prices. As soon as the first snapshot lands,
-        its offers appear here and in the combined table.
+        {t("comingSoonBody", { name: brand.name })}
       </Typography>
 
-      <Button component={Link} href="/" variant="contained" startIcon={<ArrowBackRoundedIcon />} sx={{ mt: 1 }}>
-        Back to all brands
+      <Button component={Link} href="/" variant="contained" startIcon={<ArrowBackRoundedIcon sx={rtl ? { transform: "scaleX(-1)" } : undefined} />} sx={{ mt: 1 }}>
+        {t("backToAll")}
       </Button>
     </Stack>
   );

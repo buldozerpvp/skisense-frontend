@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Box, Dialog, IconButton, Stack, Typography } from "@mui/material";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import OpenInFullRoundedIcon from "@mui/icons-material/OpenInFullRounded";
@@ -21,6 +22,7 @@ export const HotelMap = ({
   resort: string;
   height?: number;
 }) => {
+  const t = useTranslations("resorts.hotelMap");
   const [full, setFull] = useState(false);
   const label = place.exact ? hotel ?? resort : resort;
 
@@ -31,7 +33,7 @@ export const HotelMap = ({
           component="button"
           type="button"
           onClick={() => setFull(true)}
-          aria-label={`Open the map of ${label} full screen`}
+          aria-label={t("openFull", { label })}
           sx={{
             display: "block",
             width: "100%",
@@ -69,14 +71,14 @@ export const HotelMap = ({
           }}
         >
           <OpenInFullRoundedIcon sx={{ fontSize: 13 }} />
-          <Typography sx={{ fontSize: 11, fontWeight: 700 }}>Tap to enlarge</Typography>
+          <Typography sx={{ fontSize: 11, fontWeight: 700 }}>{t("tapToEnlarge")}</Typography>
         </Stack>
       </Box>
 
       <Typography sx={{ px: 2, pt: 0.8, fontSize: 10.5, color: COLORS.inkFaint, lineHeight: 1.5 }}>
         {place.exact
-          ? "No photos of this property yet — this is where it stands."
-          : `No photos of this property yet, and no exact address — the pin is the centre of ${resort}.`}
+          ? t("noPhotoExact")
+          : t("noPhotoApproximate", { resort })}
       </Typography>
 
       <Dialog
@@ -98,10 +100,10 @@ export const HotelMap = ({
                 {label}
               </Typography>
               <Typography sx={{ fontSize: 11, color: COLORS.inkMuted }}>
-                {place.exact ? "Exact location" : `Approximate — centre of ${resort}`}
+                {place.exact ? t("exact") : t("approximate", { resort })}
               </Typography>
             </Box>
-            <IconButton onClick={() => setFull(false)} aria-label="Close the map" sx={{ color: COLORS.ink }}>
+            <IconButton onClick={() => setFull(false)} aria-label={t("close")} sx={{ color: COLORS.ink }}>
               <CloseRoundedIcon />
             </IconButton>
           </Stack>

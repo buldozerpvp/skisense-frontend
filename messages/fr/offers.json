@@ -1,0 +1,160 @@
+{
+  "board": {
+    "label": {
+      "room-only": "Logement seul",
+      "breakfast": "Petit-déjeuner",
+      "half-board": "Demi-pension",
+      "full-board": "Pension complète",
+      "all-inclusive": "Tout compris",
+      "unknown": "Formule non précisée"
+    },
+    "detail": {
+      "room-only": "Aucun repas — vous mangez dehors ou cuisinez.",
+      "breakfast": "Petit-déjeuner chaque matin. Déjeuner et dîner à votre charge.",
+      "half-board": "Petit-déjeuner et dîner. Le déjeuner sur les pistes est en supplément.",
+      "full-board": "Petit-déjeuner, déjeuner et dîner.",
+      "all-inclusive": "Tous les repas et les boissons toute la journée.",
+      "unknown": "Le voyagiste ne précise pas quels repas sont inclus dans ce prix."
+    },
+    "unknownShort": "repas ?",
+    "notStated": "Le voyagiste ne précise pas la formule de cette offre."
+  },
+  "room": {
+    "label": "{pax, plural, =1 {Individuelle} =2 {Double} other {Chambre pour #}}",
+    "short": "{pax, plural, =1 {individuelle} =2 {double} other {# pers.}}"
+  },
+  "flight": {
+    "included": "Vols inclus",
+    "land-only": "Hébergement seul",
+    "unknown": "Non précisé"
+  },
+  "inclusions": {
+    "item": {
+      "flights": "Vols",
+      "flightsFrom": "Vols au départ de {place}",
+      "transfers": "Transferts aéroport",
+      "liftPass": "Forfait de ski"
+    },
+    "state": {
+      "yes": "Inclus",
+      "no": "Non inclus",
+      "varies": "Variable"
+    },
+    "note": {
+      "issta": "Vols au départ de Tel-Aviv, transferts et forfait de ski inclus dans le prix.",
+      "clubmed": "Tout compris : vols au départ de Tel-Aviv, transferts, forfait 6 jours, repas, boissons et cours. Location du matériel en supplément.",
+      "pingwin": "Vol et transferts inclus. Certains départs se font depuis Haïfa, et le forfait n'est pas inclus dans toutes les formules.",
+      "skideal": "Vol et transferts inclus — le voyagiste n'indique jamais l'aéroport de départ.",
+      "ofir-tours": "Transferts inclus. Vols uniquement dans les formules complètes — ce prix peut être sans vol.",
+      "belambra": "Hébergement seul — un produit français, sans vols ni transferts. Certaines formules incluent le forfait.",
+      "unknown": "Nous n'avons pas encore établi ce que comprend ce prix."
+    },
+    "evidence": {
+      "issta": "FAQ issta.co.il/ski, et DepartureCode=TLV sur chaque option de leur propre API",
+      "clubmed": "calendrier de prix clubmed.co.il avec et sans departureCity=TLV",
+      "pingwin": "pages de forfaits pingwin.co.il, rubrique « המחיר כולל »",
+      "skideal": "liste « הרכב החבילה » sur chaque page /site/ et /hotel/ de skideal.co.il",
+      "ofir-tours": "étiquettes des annonces et formulation de la FAQ ski d'ophirtours.co.il",
+      "belambra": "légende du catalogue ski et codes de formule de belambra.com",
+      "offerPage": "la page de cette offre sur le site du voyagiste"
+    },
+    "airport": {
+      "TLV": "Tel-Aviv",
+      "HFA": "Haïfa"
+    },
+    "either": "{first} ou {second}",
+    "withCode": "{city} ({code})"
+  },
+  "propertyType": {
+    "hotel": "Hôtel",
+    "club": "Club",
+    "apartment": "Appartement",
+    "chalet": "Chalet"
+  },
+  "sort": {
+    "cheapest": "Moins cher",
+    "dearest": "Plus cher",
+    "drop": "Plus forte baisse",
+    "soonest": "Plus proche"
+  },
+  "status": {
+    "green": "Meilleur prix",
+    "orange": "Places limitées",
+    "default": "Standard"
+  },
+  "units": {
+    "nights": "{count, plural, one {# nuit} other {# nuits}}",
+    "nightsShort": "{count} n.",
+    "people": "{count, plural, one {# personne} other {# personnes}}"
+  },
+  "table": {
+    "column": {
+      "brand": "Voyagiste",
+      "resort": "Station",
+      "hotel": "Hôtel",
+      "country": "Pays",
+      "dates": "Dates",
+      "nights": "Nuits",
+      "type": "Type",
+      "pax": "Pers.",
+      "total": "Total",
+      "each": "Par pers.",
+      "eachFor": "Par pers. (÷{party})",
+      "change": "Évolution",
+      "board": "Repas",
+      "flights": "Formule",
+      "status": "Statut"
+    },
+    "forPax": "pour {count}",
+    "each": "par pers.",
+    "watched": "{count, plural, one {# nuit suivie} other {# nuits suivies}}",
+    "notWatched": "Pas encore vu lors d'une nuit précédente.",
+    "openTitle": "Ouvrir cette offre sur le site du voyagiste",
+    "openAria": "Ouvrir {name} sur le site du voyagiste",
+    "rowAria": "Ouvrir {name}, départ le {date}",
+    "filterPlaceholder": "Filtrer",
+    "endlessScroll": "Défilement continu",
+    "pages": "Pages",
+    "travelling": "Voyageurs",
+    "anySize": "Tous ({count})",
+    "partyOption": "{people} ({count})",
+    "noPartySize": "Aucun voyagiste ne vend de formule pour {party, plural, one {# personne} other {# personnes}} en ce moment — essayez un autre nombre.",
+    "noMatches": "Aucune offre ne correspond à ces filtres — effacez-les ou élargissez les dates.",
+    "searchPlaceholder": "Station, hôtel, pays…",
+    "filters": "Filtres"
+  },
+  "sparkline": {
+    "label": "{count, plural, one {# nuit suivie} other {# nuits suivies}}, dernier prix {price}"
+  },
+  "screen": {
+    "searchPlaceholder": "Rechercher une station ou un hôtel",
+    "sortedFirst": "{sort} d'abord",
+    "countOf": "{visible} sur {total}",
+    "offerCount": "{count, plural, one {# offre} other {# offres}}",
+    "loadError": "Impossible d'accéder aux données de prix. Tirez vers le bas pour réessayer, ou vérifiez que la collecte de cette nuit a été envoyée.",
+    "noMatchQuery": "Aucun résultat pour « {query} » avec ces filtres.",
+    "noMatch": "Aucun résultat avec ces filtres.",
+    "hiddenMatches": "{count, plural, one {# autre résultat} other {# autres résultats}} pour « {query} »",
+    "hiddenExplain": "Vos filtres les masquent. Effacez les filtres pour tout voir, ou modifiez-les pour en laisser passer.",
+    "searchAll": "Chercher dans les {count}",
+    "editFilters": "Modifier les filtres",
+    "showMore": "Afficher {count} de plus"
+  },
+  "chips": {
+    "resorts": "{count, plural, one {# station} other {# stations}}",
+    "hotels": "{count, plural, one {# hôtel} other {# hôtels}}",
+    "countries": "{count, plural, one {# pays} other {# pays}}",
+    "operators": "{count, plural, one {# voyagiste} other {# voyagistes}}",
+    "noType": "Aucun type",
+    "from": "à partir du {date}",
+    "to": "jusqu'au {date}",
+    "upTo": "jusqu'à {price}",
+    "eachUpTo": "≤ {price} par pers.",
+    "dropped": "En baisse",
+    "rose": "En hausse",
+    "newToday": "Nouveau aujourd'hui"
+  },
+  "row": {
+    "aboutResort": "À propos de {resort}"
+  }
+}

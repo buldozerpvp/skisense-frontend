@@ -5,7 +5,9 @@ import { Box, Dialog, IconButton, InputBase, Stack, Typography } from "@mui/mate
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
+import { useLocale, useTranslations } from "next-intl";
 import { COLORS, RADIUS } from "@/shared/design/tokens";
+import { count } from "@/shared/format/formatters";
 import { matchesQuery } from "@/features/offers/lib/offerSearch";
 import type { PickerOption } from "@/features/offers/lib/offerModel";
 import { TAP } from "@/features/app-shell/components/MobileShell";
@@ -29,6 +31,8 @@ export const ValuePicker = ({
   onClose: () => void;
   resultCount: number;
 }) => {
+  const t = useTranslations("filters");
+  const isRtl = useLocale() === "he";
   const [query, setQuery] = useState("");
 
   const shown = useMemo(
@@ -58,8 +62,8 @@ export const ValuePicker = ({
           alignItems="center"
           sx={{ px: 1.25, py: 1.1, bgcolor: COLORS.surface, borderBottom: `1px solid ${COLORS.border}` }}
         >
-          <IconButton onClick={onClose} aria-label="Back to filters" sx={{ color: COLORS.ink }}>
-            <ArrowBackRoundedIcon sx={{ fontSize: 20 }} />
+          <IconButton onClick={onClose} aria-label={t("backToFilters")} sx={{ color: COLORS.ink }}>
+            <ArrowBackRoundedIcon sx={isRtl ? { fontSize: 20, transform: "scaleX(-1)" } : { fontSize: 20 }} />
           </IconButton>
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography sx={{ fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>{title}</Typography>
@@ -77,8 +81,8 @@ export const ValuePicker = ({
           <InputBase
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Type to narrow the list"
-            inputProps={{ "aria-label": `Search ${title.toLowerCase()}` }}
+            placeholder={t("narrowPlaceholder")}
+            inputProps={{ "aria-label": t("searchIn", { title: title.toLowerCase() }) }}
             sx={{ flex: 1, fontSize: 16, color: COLORS.ink }}
           />
         </Stack>
@@ -90,11 +94,11 @@ export const ValuePicker = ({
           sx={{ px: 2, py: 1, bgcolor: COLORS.surface, borderTop: `1px solid ${COLORS.border}`, borderBottom: `1px solid ${COLORS.border}` }}
         >
           <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: COLORS.inkMuted }}>
-            {shown.length} shown
+            {t("shownCount", { count: count(shown.length) })}
           </Typography>
           <Stack direction="row" spacing={2}>
-            <HeaderButton label="Select all" onClick={() => onChange(null)} />
-            <HeaderButton label="None" onClick={() => onChange([])} />
+            <HeaderButton label={t("selectAll")} onClick={() => onChange(null)} />
+            <HeaderButton label={t("none")} onClick={() => onChange([])} />
           </Stack>
         </Stack>
 
@@ -144,13 +148,13 @@ export const ValuePicker = ({
                 {option.label}
               </Typography>
               <Typography sx={{ fontSize: 11.5, color: COLORS.inkFaint, fontVariantNumeric: "tabular-nums" }}>
-                {option.count.toLocaleString("en-GB")}
+                {count(option.count)}
               </Typography>
             </Box>
           ))}
           {shown.length === 0 && (
             <Typography sx={{ p: 3, fontSize: 13, color: COLORS.inkMuted, textAlign: "center" }}>
-              Nothing matches “{query}”.
+              {t("nothingMatches", { query })}
             </Typography>
           )}
         </Box>
@@ -173,7 +177,7 @@ export const ValuePicker = ({
               cursor: "pointer",
             }}
           >
-            Done · {resultCount.toLocaleString("en-GB")} offers
+            {t("doneOffers", { count: resultCount })}
           </Box>
         </Box>
       </Stack>

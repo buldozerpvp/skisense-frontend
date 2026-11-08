@@ -1,11 +1,6 @@
 import type { OfferFilters, OfferSort } from "@/features/offers/lib/offerModel";
 
-export const SORT_LABEL: Record<OfferSort, string> = {
-  cheapest: "Cheapest",
-  dearest: "Most expensive",
-  drop: "Biggest drop",
-  soonest: "Soonest",
-};
+export const SORT_ORDER: OfferSort[] = ["cheapest", "dearest", "drop", "soonest"];
 
 export const DEFAULT_FILTERS: OfferFilters = {
   query: "",

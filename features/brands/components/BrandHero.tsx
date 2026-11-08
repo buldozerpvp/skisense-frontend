@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Box, Chip, Stack, Typography } from "@mui/material";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
 import type { Brand } from "@/features/brands/constants";
@@ -21,6 +22,8 @@ export const BrandHero = ({
   tagline?: string;
   stats: BrandStat[];
 }) => {
+  const t = useTranslations("brands");
+
   return (
     <Box
       sx={{
@@ -58,7 +61,7 @@ export const BrandHero = ({
               flexShrink: 0,
             }}
           >
-            <Image src={brand.logoSrc} alt={`${brand.name} logo`} fill sizes="60px" className="object-cover" />
+            <Image src={brand.logoSrc} alt={t("logoAlt", { name: brand.name })} fill sizes="60px" className="object-cover" />
           </Box>
         )}
         <Box>

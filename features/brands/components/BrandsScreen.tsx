@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { Box, Stack, Typography } from "@mui/material";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
@@ -13,6 +14,7 @@ import { useOffersData } from "@/features/offers/hooks/useOffersData";
 import { CountBar, SearchBar } from "@/features/offers/filtering/components/OffersSearchBar";
 import { ActiveChips } from "@/features/offers/components/OffersScreen";
 import { FilterSheet } from "@/features/offers/filtering/components/FilterSheet";
+import { eur, ltr } from "@/shared/format/formatters";
 
 interface BrandRow {
   brand: Brand;
@@ -23,6 +25,7 @@ interface BrandRow {
 }
 
 export const BrandsScreen = () => {
+  const t = useTranslations("brands");
   const { all, visible, isLoading } = useOffersData();
   const filters = useOfferFilterValues();
   const set = useOfferFilters((state) => state.set);
@@ -58,10 +61,10 @@ export const BrandsScreen = () => {
     <>
       <Box sx={{ flex: "0 0 auto", px: 2, pt: 1.5, pb: 1 }}>
         <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: 20, fontWeight: 800, color: COLORS.ink }}>
-          Brands
+          {t("pageTitle")}
         </Typography>
         <Typography sx={{ mt: 0.4, fontSize: 12, color: COLORS.inkMuted }}>
-          {BRANDS.length} operators, collected at 02:00 every night.
+          {t("list.subtitle", { count: BRANDS.length })}
         </Typography>
       </Box>
 
@@ -70,14 +73,14 @@ export const BrandsScreen = () => {
         onChange={(query) => set({ query })}
         onOpenFilters={() => setSheetOpen(true)}
         activeCount={activeFilterCount(filters)}
-        placeholder="Search brands, resorts or hotels"
+        placeholder={t("list.search")}
       />
 
       <ActiveChips filters={filters} />
 
       <CountBar
-        left={narrowed ? `${matching} of ${BRANDS.length} brands match` : "All operators"}
-        right={`${visible.length.toLocaleString("en-GB")} offers`}
+        left={narrowed ? t("list.matching", { matching, total: BRANDS.length }) : t("list.allOperators")}
+        right={t("list.offers", { count: visible.length })}
       />
 
       <Stack spacing={1.25} sx={{ flex: 1, minHeight: 0, overflowY: "auto", p: 2, WebkitOverflowScrolling: "touch" }}>
@@ -92,6 +95,8 @@ export const BrandsScreen = () => {
 };
 
 const BrandCard = ({ row, narrowed, loading }: { row: BrandRow; narrowed: boolean; loading: boolean }) => {
+  const t = useTranslations("brands");
+  const rtl = useLocale() === "he";
   const { brand, count, total, cheapest, medianPct } = row;
   const empty = !loading && count === 0;
 
@@ -136,30 +141,33 @@ const BrandCard = ({ row, narrowed, loading }: { row: BrandRow; narrowed: boolea
           <Typography sx={{ fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>{brand.name}</Typography>
           <Typography sx={{ fontSize: 11.5, color: COLORS.inkMuted }}>
             {loading
-              ? "Loading…"
+              ? t("list.loading")
               : empty
-                ? "No offers match"
+                ? t("list.noMatch")
                 : narrowed
-                  ? `${count.toLocaleString("en-GB")} of ${total.toLocaleString("en-GB")} match`
-                  : `${count.toLocaleString("en-GB")} offers`}
+                  ? t("list.countMatch", { count, total })
+                  : t("list.offers", { count })}
           </Typography>
         </Box>
 
         <Box sx={{ flexShrink: 0, textAlign: "right" }}>
           {cheapest !== null && (
             <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: 15, fontWeight: 700, color: COLORS.ink, fontVariantNumeric: "tabular-nums" }}>
-              from €{cheapest.toLocaleString("en-GB")}
+              {t("list.fromPrice", { price: eur(cheapest) })}
             </Typography>
           )}
           {medianPct !== null && (
             <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: medianPct < 0 ? COLORS.positive : medianPct > 0 ? COLORS.negative : COLORS.inkMuted }}>
-              {medianPct > 0 ? "+" : medianPct < 0 ? "−" : ""}
-              {Math.abs(medianPct).toFixed(1)}% median
+              {t("list.median", {
+                value: ltr(`${medianPct > 0 ? "+" : medianPct < 0 ? "−" : ""}${Math.abs(medianPct).toFixed(1)}%`),
+              })}
             </Typography>
           )}
         </Box>
 
-        <ChevronRightRoundedIcon sx={{ flexShrink: 0, fontSize: 18, color: COLORS.inkFaint }} />
+        <ChevronRightRoundedIcon
+          sx={{ flexShrink: 0, fontSize: 18, color: COLORS.inkFaint, transform: rtl ? "scaleX(-1)" : undefined }}
+        />
       </Stack>
     </Box>
   );

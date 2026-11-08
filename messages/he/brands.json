@@ -1,0 +1,54 @@
+{
+  "logoAlt": "הלוגו של {name}",
+  "taglines": {
+    "clubmed": "אתרי סקי בהכל כלול ברחבי האלפים",
+    "skideal": "חבילות סקי מישראל — משכי טיול שונים",
+    "pingwin": "חופשות סקי מישראל — מחירי ״החל מ־״ לאדם",
+    "issta": "חבילות סקי טיסה ומלון מתל אביב",
+    "belambra": "כפרי נופש בהרי צרפת — שבועות משבת לשבת",
+    "ofir-tours": "דילים נבחרים לסקי מישראל"
+  },
+  "liveData": "נתונים חיים",
+  "comingSoon": "בקרוב",
+  "pageTitle": "חברות",
+  "pageSubtitle": "בחרו חברה כדי לראות את המחירים שלה.",
+  "stats": {
+    "pricedDates": "{count, plural, one {תאריך עם מחיר} other {תאריכים עם מחיר}}",
+    "properties": "{count, plural, one {מלון} other {מלונות}}",
+    "average": "ממוצע",
+    "nights": "לילות",
+    "lastUpdated": "עדכון אחרון"
+  },
+  "noPricesTitle": "עדיין לא נאספו מחירים",
+  "noPricesBody": "האיסוף עבור {name} כבר מוכן, אבל עדיין לא נשמרה תמונת מצב. ההצעות, הגרפים וההיסטוריה יופיעו כאן ברגע שתתקבל — האיסוף הלילי רץ ב־02:00.",
+  "offersTitle": "ההצעות של {name}",
+  "offersSubtitle": "אותם מסננים ותצוגות שמורות כמו בטבלה הראשית. כל שורה מקשרת לעמוד של החברה.",
+  "comingSoonBody": "אנחנו עדיין מחברים את המחירים של {name}. ברגע שתתקבל תמונת המצב הראשונה, ההצעות יופיעו כאן ובטבלה המשולבת.",
+  "backToAll": "חזרה לכל החברות",
+  "screen": {
+    "back": "חזרה לחברות",
+    "offers": "הצעות",
+    "resorts": "{count, plural, one {אתר אחד} other {# אתרים}}",
+    "cheapest": "הכי זול",
+    "overnight": "שינוי לילי",
+    "median": "חציון",
+    "search": "חיפוש בהצעות של {name}",
+    "cheapestFirst": "מהזול ליקר",
+    "countOf": "{shown, number} מתוך {total, number}",
+    "empty": "עדיין לא נאספו מחירים עבור {name}.",
+    "noMatch": "ל־{name} יש {count, plural, one {הצעה אחת} other {# הצעות}}, אבל אף אחת לא מתאימה לחיפוש ולמסננים.",
+    "showMore": "הצג עוד {count, number}"
+  },
+  "list": {
+    "subtitle": "{count, plural, one {חברה אחת} other {# חברות}}, נאספות מדי לילה ב־02:00.",
+    "search": "חיפוש חברות, אתרים או מלונות",
+    "matching": "{matching, number} מתוך {total, number} חברות מתאימות",
+    "allOperators": "כל החברות",
+    "offers": "{count, plural, one {הצעה אחת} other {# הצעות}}",
+    "loading": "טוען…",
+    "noMatch": "אין הצעות מתאימות",
+    "countMatch": "{count, number} מתוך {total, number} מתאימות",
+    "fromPrice": "החל מ־{price}",
+    "median": "חציון {value}"
+  }
+}

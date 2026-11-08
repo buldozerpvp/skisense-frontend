@@ -1,3 +1,5 @@
+import type { OffersT } from "@/features/offers/lib/offersTranslator";
+
 export type Inclusion = "yes" | "no" | "varies";
 
 export interface SourceInclusions {
@@ -5,6 +7,8 @@ export interface SourceInclusions {
   transfers: Inclusion;
   liftPass: Inclusion;
   departsFrom?: string;
+  airports?: string[];
+  statedByOffer?: boolean;
   note: string;
   confidence: "high" | "medium" | "low";
   evidence: string;
@@ -16,6 +20,7 @@ export const SOURCE_INCLUSIONS: Record<string, SourceInclusions> = {
     transfers: "yes",
     liftPass: "yes",
     departsFrom: "Tel Aviv",
+    airports: ["TLV"],
     note: "Flights from Tel Aviv, transfers and a lift pass are in the price.",
     confidence: "high",
     evidence: "issta.co.il/ski FAQ, and DepartureCode=TLV on every option in their own API",
@@ -25,6 +30,7 @@ export const SOURCE_INCLUSIONS: Record<string, SourceInclusions> = {
     transfers: "yes",
     liftPass: "yes",
     departsFrom: "Tel Aviv",
+    airports: ["TLV"],
     note: "All-inclusive: flights from Tel Aviv, transfers, 6-day lift pass, meals, drinks and lessons. Equipment hire is extra.",
     confidence: "high",
     evidence: "clubmed.co.il calendar priced with and without departureCity=TLV",
@@ -34,6 +40,7 @@ export const SOURCE_INCLUSIONS: Record<string, SourceInclusions> = {
     transfers: "yes",
     liftPass: "varies",
     departsFrom: "Tel Aviv or Haifa",
+    airports: ["TLV", "HFA"],
     note: "Flight and transfers included. Some departures leave from Haifa, and the lift pass is not in every package.",
     confidence: "medium",
     evidence: "pingwin.co.il package pages, 'המחיר כולל' section",
@@ -120,14 +127,66 @@ export const offerInclusions = (source: string, stated: StatedInclusions): Sourc
     flights: stated.flights === undefined ? base.flights : stated.flights ? "yes" : "no",
     transfers: stated.transfers === undefined ? base.transfers : stated.transfers ? "yes" : "no",
     liftPass: liftPass === undefined ? base.liftPass : liftPass ? "yes" : "no",
-    ...(stated.departsFrom ? { departsFrom: airportLabel(stated.departsFrom) } : {}),
+    ...(stated.departsFrom
+      ? { departsFrom: airportLabel(stated.departsFrom), airports: [stated.departsFrom.toUpperCase()] }
+      : {}),
+    statedByOffer: true,
     confidence: "high",
     evidence: "this offer's own page on the operator's site",
   };
 };
 
-export const FLIGHT_FILTER_LABEL: Record<FlightStatus, string> = {
-  included: "Flights included",
-  "land-only": "Accommodation only",
-  unknown: "Not stated",
+export const FLIGHT_STATES: FlightStatus[] = ["included", "land-only", "unknown"];
+
+const INCLUSION_SOURCES = ["issta", "clubmed", "pingwin", "skideal", "ofir-tours", "belambra"] as const;
+
+type InclusionSource = (typeof INCLUSION_SOURCES)[number];
+
+const isInclusionSource = (source: string): source is InclusionSource => {
+  return (INCLUSION_SOURCES as readonly string[]).includes(source);
+};
+
+const KNOWN_AIRPORTS = ["TLV", "HFA"] as const;
+
+type KnownAirport = (typeof KNOWN_AIRPORTS)[number];
+
+const isKnownAirport = (code: string): code is KnownAirport => {
+  return (KNOWN_AIRPORTS as readonly string[]).includes(code);
+};
+
+export const flightLabel = (t: OffersT, state: FlightStatus): string => {
+  return t(`flight.${state}`);
+};
+
+export const inclusionStateLabel = (t: OffersT, state: Inclusion): string => {
+  return t(`inclusions.state.${state}`);
+};
+
+export const inclusionNote = (t: OffersT, source: string): string => {
+  return isInclusionSource(source) ? t(`inclusions.note.${source}`) : t("inclusions.note.unknown");
+};
+
+export const inclusionEvidence = (t: OffersT, source: string, inclusions: SourceInclusions): string => {
+  if (inclusions.statedByOffer || !isInclusionSource(source)) return t("inclusions.evidence.offerPage");
+  return t(`inclusions.evidence.${source}`);
+};
+
+export const airportName = (t: OffersT, code: string, withCode = false): string => {
+  const upper = code.toUpperCase();
+  if (!isKnownAirport(upper)) return code;
+  const city = t(`inclusions.airport.${upper}`);
+  return withCode ? t("inclusions.withCode", { city, code: upper }) : city;
+};
+
+export const departsFromLabel = (t: OffersT, inclusions: SourceInclusions): string | undefined => {
+  const airports = inclusions.airports;
+  if (!airports || airports.length === 0) return inclusions.departsFrom;
+  const names = airports.map((code) => airportName(t, code, inclusions.statedByOffer));
+  if (names.length === 1) return names[0];
+  return t("inclusions.either", { first: names[0], second: names.slice(1).join(", ") });
+};
+
+export const flightsLineLabel = (t: OffersT, inclusions: SourceInclusions): string => {
+  const place = departsFromLabel(t, inclusions);
+  return place ? t("inclusions.item.flightsFrom", { place }) : t("inclusions.item.flights");
 };

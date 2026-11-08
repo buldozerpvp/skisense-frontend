@@ -2,6 +2,7 @@
 
 import { memo } from "react";
 import { Stack, TextField } from "@mui/material";
+import { useTranslations } from "next-intl";
 import type { MRT_Column, MRT_RowData } from "material-react-table";
 import { DATE_FIELD_MIN_WIDTH_PX } from "@/features/offers/filtering/constants";
 
@@ -13,6 +14,7 @@ export const DateRangeFilter = <TData extends MRT_RowData,>({
   column: MRT_Column<TData>;
   value?: unknown;
 }) => {
+  const t = useTranslations("filters");
   const [from = "", to = ""] = (column.getFilterValue() as DateRangeValue) ?? ["", ""];
 
   const update = (next: DateRangeValue) =>
@@ -23,7 +25,7 @@ export const DateRangeFilter = <TData extends MRT_RowData,>({
       <TextField
         type="date"
         size="small"
-        label="From"
+        label={t("from")}
         value={from}
         onChange={(e) => update([e.target.value, to])}
         slotProps={{ inputLabel: { shrink: true } }}
@@ -32,7 +34,7 @@ export const DateRangeFilter = <TData extends MRT_RowData,>({
       <TextField
         type="date"
         size="small"
-        label="To"
+        label={t("to")}
         value={to}
         onChange={(e) => update([from, e.target.value])}
         slotProps={{ inputLabel: { shrink: true } }}

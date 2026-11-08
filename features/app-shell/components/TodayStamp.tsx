@@ -3,20 +3,14 @@
 import { useEffect, useState } from "react";
 import { Typography } from "@mui/material";
 import { COLORS } from "@/shared/design/tokens";
-
-const TODAY = new Intl.DateTimeFormat("en-GB", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
+import { longDate } from "@/shared/format/formatters";
 
 export const TodayStamp = () => {
   const [today, setToday] = useState<string | null>(null);
 
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    setToday(TODAY.format(new Date()));
+    setToday(longDate(new Date()));
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 

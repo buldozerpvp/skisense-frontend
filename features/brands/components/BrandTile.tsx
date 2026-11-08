@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import type { Brand } from "@/features/brands/constants";
 
 interface BrandWidgetProps {
@@ -11,6 +12,7 @@ interface BrandWidgetProps {
 }
 
 export const BrandTile = ({ brand, index = 0 }: BrandWidgetProps) => {
+  const t = useTranslations("brands");
   const ringClass = brand.hasContent
     ? "ring-2 ring-sky/40 group-hover:ring-sky"
     : "ring-1 ring-border group-hover:ring-ink-muted/40";
@@ -32,7 +34,7 @@ export const BrandTile = ({ brand, index = 0 }: BrandWidgetProps) => {
           {brand.logoSrc ? (
             <Image
               src={brand.logoSrc}
-              alt={`${brand.name} logo`}
+              alt={t("logoAlt", { name: brand.name })}
               fill
               sizes="96px"
               className="object-cover"
@@ -54,7 +56,7 @@ export const BrandTile = ({ brand, index = 0 }: BrandWidgetProps) => {
               brand.hasContent ? "bg-positive animate-pulse" : "bg-ink-muted/40"
             }`}
           />
-          {brand.hasContent ? "Live data" : "Coming soon"}
+          {brand.hasContent ? t("liveData") : t("comingSoon")}
         </span>
       </Link>
     </motion.div>

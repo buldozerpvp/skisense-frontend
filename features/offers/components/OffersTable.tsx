@@ -12,6 +12,13 @@ import {
   type MRT_SortingState,
   type MRT_VisibilityState,
 } from "material-react-table";
+import { MRT_Localization_EN } from "material-react-table/locales/en";
+import { MRT_Localization_HE } from "material-react-table/locales/he";
+import { MRT_Localization_RU } from "material-react-table/locales/ru";
+import { MRT_Localization_FR } from "material-react-table/locales/fr";
+import { MRT_Localization_ES } from "material-react-table/locales/es";
+import { MRT_Localization_PT } from "material-react-table/locales/pt";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Box,
   Chip,
@@ -34,18 +41,19 @@ import {
 } from "@/features/offers/lib/pricing";
 import { countryBadge } from "@/features/offers/lib/countryBadge";
 import { useResortCard } from "@/features/resorts/hooks/useResortCard";
-import { FLIGHT_FILTER_LABEL, flightStatus, inclusionsFor, type FlightStatus } from "@/features/offers/inclusions/lib/packageInclusions";
-import { BOARD_ICON, BOARD_LABEL, BOARD_ORDER, boardFor, type BoardBasis } from "@/features/offers/inclusions/lib/board";
+import { FLIGHT_STATES, flightLabel, flightStatus, inclusionNote, type FlightStatus } from "@/features/offers/inclusions/lib/packageInclusions";
+import { BOARD_ICON, BOARD_ORDER, boardFor, boardLabel, type BoardBasis } from "@/features/offers/inclusions/lib/board";
 import {
   DEFAULT_PROPERTY_TYPES,
   PROPERTY_TYPE_ICON,
-  PROPERTY_TYPE_LABEL,
+  PROPERTY_TYPES,
+  propertyTypeLabel,
   hotelLabelOf,
   hotelLabels,
   propertyTypeOf,
 } from "@/features/offers/lib/hotelLabels";
 import { MemoMultiSelectFilter, isOneOf } from "@/features/offers/filtering/components/MultiSelectFilter";
-import { pct as formatPct, shortDate } from "@/shared/format/formatters";
+import { count, eur, pct as formatPct, shortDate, weekdayShort } from "@/shared/format/formatters";
 import { buildSeriesIndex, offerKey } from "@/features/analytics/lib/deriveSeries";
 import { useChartColors, changeColor } from "@/shared/charts/lib/palette";
 import { PriceSparkline, type SparklinePoint } from "@/features/offers/components/PriceSparkline";
@@ -76,7 +84,7 @@ import { filterRowPaperSx } from "@/features/offers/lib/filterRowSx";
 import { tableBodySx } from "@/features/offers/lib/tableBodySx";
 import { useOffersBrowsing } from "@/features/offers/hooks/useOffersBrowsing";
 import { BRANDS, getBrand } from "@/features/brands/constants";
-import type { OfferStatus, PriceRow, PropertyType } from "@/features/prices/lib/priceTypes";
+import type { OfferStatus, PriceRow } from "@/features/prices/lib/priceTypes";
 import { MemoDateRangeFilter, isWithinDateRange, type DateRangeValue } from "@/features/offers/filtering/components/DateRangeFilter";
 import {
   MemoNumberRangeFilter,
@@ -96,10 +104,22 @@ import {
 
 type BrandedPriceRow = PriceRow & { brandSlug: string };
 
-const STATUS_LABEL: Record<OfferStatus, { label: string; color: "success" | "warning" | "default" }> = {
-  green: { label: "Best price", color: "success" },
-  orange: { label: "Limited", color: "warning" },
-  default: { label: "Standard", color: "default" },
+const STATUS_COLOR: Record<OfferStatus, "success" | "warning" | "default"> = {
+  green: "success",
+  orange: "warning",
+  default: "default",
+};
+
+const STATUS_VALUES = Object.keys(STATUS_COLOR) as OfferStatus[];
+
+const MRT_LOCALIZATION = {
+  en: MRT_Localization_EN,
+  he: MRT_Localization_HE,
+  ru: MRT_Localization_RU,
+  fr: MRT_Localization_FR,
+  es: MRT_Localization_ES,
+  pt: MRT_Localization_PT,
+  ca: MRT_Localization_ES,
 };
 
 const DEFAULT_SORTING: MRT_SortingState = [{ id: "date", desc: false }];
@@ -120,15 +140,6 @@ const resolveNights = (row: BrandedPriceRow): number | undefined => {
 };
 
 const BRAND_OPTIONS = BRANDS.map((b) => ({ label: b.name, value: b.slug }));
-const BOARD_OPTIONS = BOARD_ORDER.map((board) => ({ label: BOARD_LABEL[board], value: board }));
-const FLIGHT_OPTIONS = (["included", "land-only", "unknown"] as FlightStatus[]).map((state) => ({
-  label: FLIGHT_FILTER_LABEL[state],
-  value: state,
-}));
-const STATUS_OPTIONS = Object.entries(STATUS_LABEL).map(([value, { label }]) => ({ label, value }));
-
-const WEEKDAY = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" });
-
 const priceBlockSx = (columnId: string, surface: "head" | "body") => {
   if (!PRICE_COLUMNS.includes(columnId)) return {};
   const tint = PRICE_TINT_PCT[surface];
@@ -166,6 +177,8 @@ const toOptions = (values: (string | undefined)[]): { label: string; value: stri
 export const OffersTable = () => {
   "use no memo";
 
+  const t = useTranslations("offers");
+  const locale = useLocale();
   const { data, isLoading } = useLatestOffers();
   const history = useAllOffers();
   const chartColors = useChartColors();
@@ -192,7 +205,7 @@ export const OffersTable = () => {
     const byRow = new WeakMap<BrandedPriceRow, string>();
     for (const r of brandRows) {
       const badge = countryBadge(r.country);
-      byRow.set(r, searchHaystack(r.resort, r.hotel, r.board, r.country, badge.name, badge.code));
+      byRow.set(r, searchHaystack(r.resort, r.hotel, r.board, r.country, badge.english, badge.name, badge.code));
     }
     return byRow;
   }, [brandRows]);
@@ -238,6 +251,19 @@ export const OffersTable = () => {
     [watchedByKey]
   );
 
+  const boardOptions = useMemo(
+    () => BOARD_ORDER.map((board) => ({ label: boardLabel(t, board), value: board })),
+    [t]
+  );
+  const flightOptions = useMemo(
+    () => FLIGHT_STATES.map((state) => ({ label: flightLabel(t, state), value: state })),
+    [t]
+  );
+  const statusOptions = useMemo(
+    () => STATUS_VALUES.map((value) => ({ label: t(`status.${value}`), value })),
+    [t]
+  );
+
   const resortOptions = useMemo(() => toOptions(brandRows.map((r) => r.resort)), [brandRows]);
   const countryOptions = useMemo(
     () => toOptions(brandRows.map((r) => r.country)),
@@ -258,23 +284,23 @@ export const OffersTable = () => {
   );
   const typeOptions = useMemo(() => {
     const present = new Set(brandRows.map((r) => propertyTypeOf(r)));
-    return (Object.keys(PROPERTY_TYPE_LABEL) as PropertyType[])
-      .filter((t) => present.has(t))
-      .map((t) => ({ label: `${PROPERTY_TYPE_ICON[t]} ${PROPERTY_TYPE_LABEL[t]}`, value: t }));
-  }, [brandRows]);
+    return PROPERTY_TYPES
+      .filter((type) => present.has(type))
+      .map((type) => ({ label: `${PROPERTY_TYPE_ICON[type]} ${propertyTypeLabel(t, type)}`, value: type }));
+  }, [brandRows, t]);
   const paxOptions = useMemo(
     () =>
       [...new Set(brandRows.map((r) => paxOf(r)))]
         .sort((a, b) => a - b)
-        .map((n) => ({ label: `${n} ${n === 1 ? "person" : "people"}`, value: String(n) })),
-    [brandRows]
+        .map((n) => ({ label: t("units.people", { count: n }), value: String(n) })),
+    [brandRows, t]
   );
   const nightsOptions = useMemo(
     () =>
       [...new Set(brandRows.map((r) => resolveNights(r)).filter((n): n is number => Boolean(n)))]
         .sort((a, b) => a - b)
-        .map((n) => ({ label: `${n} nights`, value: String(n) })),
-    [brandRows]
+        .map((n) => ({ label: t("units.nights", { count: n }), value: String(n) })),
+    [brandRows, t]
   );
 
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -334,7 +360,7 @@ export const OffersTable = () => {
     () => [
       {
         accessorKey: "brandSlug",
-        header: "Brand",
+        header: t("table.column.brand"),
         size: COLUMN_WIDTH["brand"],
         Cell: ({ cell }) => {
           const brand = getBrand(cell.getValue<string>());
@@ -359,7 +385,7 @@ export const OffersTable = () => {
       },
       {
         accessorKey: "resort",
-        header: "Resort",
+        header: t("table.column.resort"),
         sortingFn: "text",
         size: COLUMN_WIDTH["resort"],
         filterFn: (row, id, value) => isOneOf(row.getValue<string>(id), value),
@@ -388,7 +414,7 @@ export const OffersTable = () => {
       },
       {
         id: "hotel",
-        header: "Hotel",
+        header: t("table.column.hotel"),
         sortingFn: "text",
         size: COLUMN_WIDTH["hotel"],
         accessorFn: (row) => hotelLabelOf(row, labels) ?? "",
@@ -413,7 +439,7 @@ export const OffersTable = () => {
       },
       {
         accessorKey: "country",
-        header: "Country",
+        header: t("table.column.country"),
         sortingFn: "text",
         size: COLUMN_WIDTH["country"],
         filterFn: (row, id, value) => isOneOf(row.getValue<string>(id), value),
@@ -427,7 +453,7 @@ export const OffersTable = () => {
       },
       {
         accessorKey: "date",
-        header: "Dates",
+        header: t("table.column.dates"),
         size: COLUMN_WIDTH["dates"],
         sortingFn: "basic",
         Cell: ({ row }) => {
@@ -437,9 +463,9 @@ export const OffersTable = () => {
             <span>
               <span className={`tabular ${styles.w600}`}>
                 {shortDate(date)}
-                {nights ? ` → ${shortDate(addDays(date, nights))}` : ""}
+                {nights ? ` ${locale === "he" ? "←" : "→"} ${shortDate(addDays(date, nights))}` : ""}
               </span>
-              <span className={styles.caption}>{WEEKDAY.format(new Date(`${date}T00:00:00Z`))}</span>
+              <span className={styles.caption}>{weekdayShort(date)}</span>
             </span>
           );
         },
@@ -449,7 +475,7 @@ export const OffersTable = () => {
       },
       {
         id: "nights",
-        header: "Nights",
+        header: t("table.column.nights"),
         size: COLUMN_WIDTH["nights"],
         accessorFn: (row) => resolveNights(row) ?? 0,
         Cell: ({ row }) => {
@@ -462,7 +488,7 @@ export const OffersTable = () => {
       },
       {
         id: "propertyType",
-        header: "Type",
+        header: t("table.column.type"),
         size: COLUMN_WIDTH["type"],
         accessorFn: (row) => propertyTypeOf(row),
         Cell: ({ row }) => {
@@ -470,7 +496,7 @@ export const OffersTable = () => {
           return (
             <span className={styles.inline}>
               <span aria-hidden>{PROPERTY_TYPE_ICON[type]}</span>
-              {PROPERTY_TYPE_LABEL[type]}
+              {propertyTypeLabel(t, type)}
             </span>
           );
         },
@@ -479,7 +505,7 @@ export const OffersTable = () => {
       },
       {
         id: "pax",
-        header: "People",
+        header: t("table.column.pax"),
         size: COLUMN_WIDTH["pax"],
         accessorFn: (row) => paxOf(row),
         sortingFn: "basic",
@@ -497,14 +523,14 @@ export const OffersTable = () => {
       },
       {
         id: "total",
-        header: "Total",
+        header: t("table.column.total"),
         size: COLUMN_WIDTH["total"],
         accessorFn: (row) => totalPrice(row),
         sortingFn: "basic",
         Cell: ({ row }) => (
           <span>
-            <span className={`tabular ${styles.w700}`}>€{totalPrice(row.original).toLocaleString()}</span>
-            <span className={styles.caption}>for {paxOf(row.original)}</span>
+            <span className={`tabular ${styles.w700}`}>{eur(totalPrice(row.original))}</span>
+            <span className={styles.caption}>{t("table.forPax", { count: paxOf(row.original) })}</span>
           </span>
         ),
         filterFn: (row, id, value) =>
@@ -513,21 +539,21 @@ export const OffersTable = () => {
       },
       {
         id: "perPerson",
-        header: party === "any" ? "Each" : `Each (÷${party})`,
+        header: party === "any" ? t("table.column.each") : t("table.column.eachFor", { party }),
         size: COLUMN_WIDTH["perPerson"],
         accessorFn: (row) => pricePerPerson(row, party === "any" ? paxOf(row) : party),
         sortingFn: "basic",
         enableColumnFilter: false,
         Cell: ({ row }) => (
           <span className={`tabular ${styles.w600}`}>
-            €{pricePerPerson(row.original, party === "any" ? paxOf(row.original) : party).toLocaleString()}
-            <span className={styles.caption}>each</span>
+            {eur(pricePerPerson(row.original, party === "any" ? paxOf(row.original) : party))}
+            <span className={styles.caption}>{t("table.each")}</span>
           </span>
         ),
       },
       {
         id: "change",
-        header: "Since first seen",
+        header: t("table.column.change"),
         size: COLUMN_WIDTH["change"],
         enableColumnFilter: false,
         accessorFn: (row) => watchedFor(row)?.movePct ?? null,
@@ -549,8 +575,8 @@ export const OffersTable = () => {
               className={styles.change}
               title={
                 watched
-                  ? `${watched.points.length} ${watched.points.length === 1 ? "night" : "nights"} watched`
-                  : "Not seen on an earlier night yet."
+                  ? t("table.watched", { count: watched.points.length })
+                  : t("table.notWatched")
               }
             >
               <PriceSparkline points={watched?.points ?? []} movePct={move} />
@@ -579,8 +605,8 @@ export const OffersTable = () => {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.openLink}
-              title="Open this offer on the operator's site"
-              aria-label={`Open ${hotel ?? resort} on the operator's site`}
+              title={t("table.openTitle")}
+              aria-label={t("table.openAria", { name: hotel ?? resort })}
               onClick={(event) => event.stopPropagation()}
             >
               <OpenInNewRoundedIcon fontSize="small" />
@@ -590,61 +616,60 @@ export const OffersTable = () => {
       },
       {
         id: "board",
-        header: "Meals",
+        header: t("table.column.board"),
         size: COLUMN_WIDTH["board"],
         accessorFn: (row) => boardFor(row.brandSlug, row.board),
         filterFn: (row, id, value) => isOneOf(row.getValue<string>(id), value),
         Filter: ({ column }) => (
-          <MemoMultiSelectFilter column={column} value={column.getFilterValue()} options={BOARD_OPTIONS} />
+          <MemoMultiSelectFilter column={column} value={column.getFilterValue()} options={boardOptions} />
         ),
         Cell: ({ row }) => {
           const board = boardFor(row.original.brandSlug, row.original.board) as BoardBasis;
           return (
             <span
               className={`${styles.small} ${board === "unknown" ? styles.faint : ""}`}
-              title={row.original.board ?? "The operator does not state the board on this offer."}
+              title={row.original.board ?? t("board.notStated")}
             >
-              {BOARD_ICON[board]} {BOARD_LABEL[board]}
+              {BOARD_ICON[board]} {boardLabel(t, board)}
             </span>
           );
         },
       },
       {
         id: "flights",
-        header: "Package",
+        header: t("table.column.flights"),
         size: COLUMN_WIDTH["flights"],
         accessorFn: (row) => flightStatus(row.brandSlug, row.flights),
         filterFn: (row, id, value) => isOneOf(row.getValue<string>(id), value),
         Filter: ({ column }) => (
-          <MemoMultiSelectFilter column={column} value={column.getFilterValue()} options={FLIGHT_OPTIONS} />
+          <MemoMultiSelectFilter column={column} value={column.getFilterValue()} options={flightOptions} />
         ),
         Cell: ({ row }) => {
           const state = flightStatus(row.original.brandSlug, row.original.flights);
-          const detail = inclusionsFor(row.original.brandSlug);
           const colour =
             state === "included" ? COLORS.positive : state === "land-only" ? COLORS.inkMuted : COLORS.accent;
           return (
             <span
               className={`${styles.inline} ${styles.small}`}
               style={{ color: colour }}
-              title={detail?.note ?? "We have not established what this price includes."}
+              title={inclusionNote(t, row.original.brandSlug)}
             >
-              {state === "included" ? "✈" : state === "land-only" ? "🏨" : "?"} {FLIGHT_FILTER_LABEL[state]}
+              {state === "included" ? "✈" : state === "land-only" ? "🏨" : "?"} {flightLabel(t, state)}
             </span>
           );
         },
       },
       {
         accessorKey: "status",
-        header: "Status",
+        header: t("table.column.status"),
         size: COLUMN_WIDTH["status"],
         filterFn: (row, id, value) => isOneOf(row.getValue<string>(id), value),
         Filter: ({ column }) => (
-          <MemoMultiSelectFilter column={column} value={column.getFilterValue()} options={STATUS_OPTIONS} />
+          <MemoMultiSelectFilter column={column} value={column.getFilterValue()} options={statusOptions} />
         ),
         Cell: ({ cell }) => {
-          const { label, color } = STATUS_LABEL[cell.getValue<OfferStatus>()];
-          return <Chip label={label} size="small" color={color} variant="outlined" />;
+          const status = cell.getValue<OfferStatus>();
+          return <Chip label={t(`status.${status}`)} size="small" color={STATUS_COLOR[status]} variant="outlined" />;
         },
       },
     ],
@@ -660,6 +685,11 @@ export const OffersTable = () => {
       watchedFor,
       history.isLoading,
       chartColors,
+      boardOptions,
+      flightOptions,
+      statusOptions,
+      t,
+      locale,
     ]
   );
 
@@ -715,6 +745,7 @@ export const OffersTable = () => {
   );
 
   const table = useMaterialReactTable({
+    localization: MRT_LOCALIZATION[locale],
     columns,
     data: rows,
     state: {
@@ -834,10 +865,10 @@ export const OffersTable = () => {
         },
         tabIndex: 0,
         role: "button",
-        "aria-label": `Open ${offer.hotel ?? offer.resort}, departing ${offer.date}`,
+        "aria-label": t("table.rowAria", { name: offer.hotel ?? offer.resort, date: shortDate(offer.date) }),
       };
     },
-    muiFilterTextFieldProps: { placeholder: "Filter" },
+    muiFilterTextFieldProps: { placeholder: t("table.filterPlaceholder") },
     muiTopToolbarProps: {
       sx: {
         bgcolor: `color-mix(in srgb, ${COLORS.frost} 70%, transparent)`,
@@ -871,8 +902,8 @@ export const OffersTable = () => {
           },
         }}
       >
-        <ToggleButton value="scroll">Endless scroll</ToggleButton>
-        <ToggleButton value="pages">Pages</ToggleButton>
+        <ToggleButton value="scroll">{t("table.endlessScroll")}</ToggleButton>
+        <ToggleButton value="pages">{t("table.pages")}</ToggleButton>
       </ToggleButtonGroup>
     ),
     renderTopToolbarCustomActions: () => (
@@ -892,15 +923,15 @@ export const OffersTable = () => {
         <TextField
           select
           size="small"
-          label="Travelling"
+          label={t("table.travelling")}
           value={String(party)}
           onChange={(e) => setParty(e.target.value === "any" ? "any" : Number(e.target.value))}
           sx={{ width: 170 }}
         >
-          <MenuItem value="any">Any size ({matchingRows.length})</MenuItem>
+          <MenuItem value="any">{t("table.anySize", { count: count(matchingRows.length) })}</MenuItem>
           {[...partyCounts.keys()].sort((a, b) => a - b).map((n) => (
             <MenuItem key={n} value={String(n)}>
-              {n} {n === 1 ? "person" : "people"} ({partyCounts.get(n)})
+              {t("table.partyOption", { people: t("units.people", { count: n }), count: count(partyCounts.get(n) ?? 0) })}
             </MenuItem>
           ))}
         </TextField>
@@ -910,8 +941,8 @@ export const OffersTable = () => {
       <Box sx={{ p: 4, textAlign: "center" }}>
         <Typography color="text.secondary">
           {rows.length === 0 && matchingRows.length > 0
-            ? `No operator sells a package for ${party} people right now — try another party size.`
-            : "No offers match these filters — try clearing them or widening the date range."}
+            ? t("table.noPartySize", { party: party === "any" ? 0 : party })
+            : t("table.noMatches")}
         </Typography>
       </Box>
     ),

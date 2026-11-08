@@ -1,0 +1,54 @@
+{
+  "logoAlt": "Logotipo de {name}",
+  "taglines": {
+    "clubmed": "Estaciones de esquí todo incluido en los Alpes",
+    "skideal": "Paquetes de esquí desde Israel, con estancias de distinta duración",
+    "pingwin": "Viajes de esquí desde Israel, precios desde por persona",
+    "issta": "Paquetes de esquí con vuelo y hotel desde Tel Aviv",
+    "belambra": "Clubs de montaña franceses, semanas de sábado a sábado",
+    "ofir-tours": "Ofertas de esquí seleccionadas desde Israel"
+  },
+  "liveData": "Datos en directo",
+  "comingSoon": "Próximamente",
+  "pageTitle": "Marcas",
+  "pageSubtitle": "Elige un operador para ver sus precios.",
+  "stats": {
+    "pricedDates": "{count, plural, one {fecha con precio} other {fechas con precio}}",
+    "properties": "{count, plural, one {alojamiento} other {alojamientos}}",
+    "average": "media",
+    "nights": "noches",
+    "lastUpdated": "última actualización"
+  },
+  "noPricesTitle": "Aún no hay precios",
+  "noPricesBody": "El recopilador de {name} ya está listo, pero todavía no ha guardado ninguna captura. Sus ofertas, gráficos e historial aparecerán aquí en cuanto llegue la primera; la recogida nocturna es a las 02:00.",
+  "offersTitle": "Ofertas de {name}",
+  "offersSubtitle": "Los mismos filtros y vistas guardadas que la tabla principal. Cada fila enlaza a la página del propio operador.",
+  "comingSoonBody": "Aún estamos conectando los precios de {name}. En cuanto llegue la primera captura, sus ofertas aparecerán aquí y en la tabla combinada.",
+  "backToAll": "Volver a todas las marcas",
+  "screen": {
+    "back": "Volver a marcas",
+    "offers": "Ofertas",
+    "resorts": "{count, plural, one {# estación} other {# estaciones}}",
+    "cheapest": "Más barata",
+    "overnight": "En 24 h",
+    "median": "mediana",
+    "search": "Buscar ofertas de {name}",
+    "cheapestFirst": "Más baratas primero",
+    "countOf": "{shown, number} de {total, number}",
+    "empty": "Aún no hay precios de {name}.",
+    "noMatch": "{name} tiene {count, plural, one {# oferta} other {# ofertas}}, pero ninguna coincide con tu búsqueda y filtros.",
+    "showMore": "Mostrar {count, number} más"
+  },
+  "list": {
+    "subtitle": "{count, plural, one {# operador} other {# operadores}}, actualizados cada noche a las 02:00.",
+    "search": "Buscar marcas, estaciones u hoteles",
+    "matching": "{matching, number} de {total, number} marcas coinciden",
+    "allOperators": "Todos los operadores",
+    "offers": "{count, plural, one {# oferta} other {# ofertas}}",
+    "loading": "Cargando…",
+    "noMatch": "Ninguna oferta coincide",
+    "countMatch": "{count, number} de {total, number} coinciden",
+    "fromPrice": "desde {price}",
+    "median": "mediana {value}"
+  }
+}

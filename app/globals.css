@@ -378,3 +378,8 @@ a {
     display: none;
   }
 }
+
+[dir="rtl"] svg,
+[dir="rtl"] .leaflet-container {
+  direction: ltr;
+}

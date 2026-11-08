@@ -3,20 +3,23 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Box, IconButton, Stack, Typography } from "@mui/material";
 import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
 import TableRowsRoundedIcon from "@mui/icons-material/TableRowsRounded";
 import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
 import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
 import LightModeRoundedIcon from "@mui/icons-material/LightModeRounded";
-import { APP_LOGO_ALT, APP_NAME } from "@/features/app-shell/constants";
+import { APP_NAME } from "@/features/app-shell/constants";
 import { SkiSenseMark } from "@/features/app-shell/components/SkiSenseMark";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
 import { useThemeMode } from "@/features/app-shell/hooks/useThemeMode";
+import { LanguageMenu } from "@/features/app-shell/components/LanguageMenu";
 
 export const TAP = 44;
 
 export const MobileShell = ({ children }: { children: ReactNode }) => {
+  const t = useTranslations("shell");
   const { mode, toggle } = useThemeMode();
   const pathname = usePathname();
   const onAnalytics = pathname === "/analytics";
@@ -39,13 +42,14 @@ export const MobileShell = ({ children }: { children: ReactNode }) => {
         }}
       >
         <Stack component={Link} href="/" direction="row" spacing={1} alignItems="center" sx={{ textDecoration: "none" }}>
-          <SkiSenseMark size={26} title={APP_LOGO_ALT} />
+          <SkiSenseMark size={26} title={t("logoAlt", { name: APP_NAME })} />
           <Typography sx={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 16, color: COLORS.ink }}>
             {APP_NAME}
           </Typography>
         </Stack>
 
         <Stack direction="row" spacing={0.9} alignItems="center">
+          <LanguageMenu compact />
           <Stack
             component={Link}
             href="/analytics"
@@ -63,13 +67,13 @@ export const MobileShell = ({ children }: { children: ReactNode }) => {
             }}
           >
             <InsightsRoundedIcon sx={{ fontSize: 16 }} />
-            <Typography sx={{ fontSize: 12.5, fontWeight: 700 }}>Analytics</Typography>
+            <Typography sx={{ fontSize: 12.5, fontWeight: 700 }}>{t("analytics")}</Typography>
           </Stack>
 
           <IconButton
             onClick={toggle}
             size="small"
-            aria-label={mode === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            aria-label={mode === "dark" ? t("themeToLight") : t("themeToDark")}
             sx={{ width: 34, height: 34, color: COLORS.inkMuted, border: `1px solid ${COLORS.border}` }}
           >
             {mode === "dark" ? <LightModeRoundedIcon sx={{ fontSize: 17 }} /> : <DarkModeRoundedIcon sx={{ fontSize: 17 }} />}
@@ -87,15 +91,16 @@ export const MobileShell = ({ children }: { children: ReactNode }) => {
 };
 
 const TABS = [
-  { href: "/", label: "Offers", icon: TableRowsRoundedIcon },
-  { href: "/brands", label: "Brands", icon: StorefrontRoundedIcon },
-];
+  { href: "/", labelKey: "nav.offers", icon: TableRowsRoundedIcon },
+  { href: "/brands", labelKey: "nav.brands", icon: StorefrontRoundedIcon },
+] as const;
 
 const BottomNav = ({ pathname }: { pathname: string }) => {
+  const t = useTranslations("shell");
   return (
     <Box
       component="nav"
-      aria-label="Main"
+      aria-label={t("nav.main")}
       sx={{
         flex: "0 0 auto",
         zIndex: 1100,
@@ -108,7 +113,7 @@ const BottomNav = ({ pathname }: { pathname: string }) => {
         borderTop: `1px solid ${COLORS.border}`,
       }}
     >
-      {TABS.map(({ href, label, icon: Icon }) => {
+      {TABS.map(({ href, labelKey, icon: Icon }) => {
         const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
         return (
           <Stack
@@ -129,7 +134,7 @@ const BottomNav = ({ pathname }: { pathname: string }) => {
             }}
           >
             <Icon sx={{ fontSize: 19 }} />
-            <Typography sx={{ fontSize: 11, fontWeight: active ? 700 : 600 }}>{label}</Typography>
+            <Typography sx={{ fontSize: 11, fontWeight: active ? 700 : 600 }}>{t(labelKey)}</Typography>
           </Stack>
         );
       })}

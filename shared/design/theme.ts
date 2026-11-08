@@ -8,11 +8,13 @@ import {
   SHADOWS,
   type ThemeMode,
 } from "@/shared/design/tokens";
+import type { TextDirection } from "@/i18n/config";
 
-export const buildTheme = (mode: ThemeMode) => {
+export const buildTheme = (mode: ThemeMode, direction: TextDirection = "ltr") => {
   const COLORS = PALETTES[mode];
   const SHADOW = mode === "dark" ? DARK_SHADOWS : SHADOWS;
   return createTheme({
+  direction,
   palette: {
     mode,
     primary: { main: COLORS.brand, dark: COLORS.brandDeep, light: COLORS.sky, contrastText: "#fff" },

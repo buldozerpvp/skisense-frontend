@@ -2,14 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { Box, Stack, Typography } from "@mui/material";
+import { useTranslations } from "next-intl";
 import { COLORS, RADIUS } from "@/shared/design/tokens";
-import { PROPERTY_TYPE_LABEL } from "@/features/offers/lib/hotelLabels";
-import { activeFilterCount, filterOffers, shortDeparture, type OfferFilters, type Offer } from "@/features/offers/lib/offerModel";
-import { SORT_LABEL, DEFAULT_FILTERS } from "@/features/offers/constants";
+import { propertyTypeLabel } from "@/features/offers/lib/hotelLabels";
+import { activeFilterCount, filterOffers, shortDeparture, sortLabel, type OfferFilters, type Offer } from "@/features/offers/lib/offerModel";
+import { DEFAULT_FILTERS } from "@/features/offers/constants";
 import { useOfferFilterValues, useOfferFilters } from "@/features/offers/hooks/useOfferFilters";
 import { useOffersData } from "@/features/offers/hooks/useOffersData";
-import { FLIGHT_FILTER_LABEL } from "@/features/offers/inclusions/lib/packageInclusions";
-import { BOARD_LABEL } from "@/features/offers/inclusions/lib/board";
+import { flightLabel } from "@/features/offers/inclusions/lib/packageInclusions";
+import { boardLabel } from "@/features/offers/inclusions/lib/board";
+import { count, eur } from "@/shared/format/formatters";
 import { ChipRow, CountBar, FilterChip, SearchBar } from "@/features/offers/filtering/components/OffersSearchBar";
 import { FilterSheet } from "@/features/offers/filtering/components/FilterSheet";
 import { OfferRow, OfferRowSkeleton } from "@/features/offers/components/OfferRow";
@@ -19,6 +21,7 @@ import { usePreloadOfferPanel } from "@/features/offers/offer-detail/hooks/usePr
 const PAGE = 60;
 
 export const OffersScreen = () => {
+  const t = useTranslations("offers");
   const { all, visible, isLoading, isError } = useOffersData();
   const filters = useOfferFilterValues();
   const set = useOfferFilters((state) => state.set);
@@ -44,17 +47,17 @@ export const OffersScreen = () => {
         onChange={(query) => set({ query })}
         onOpenFilters={() => setSheetOpen(true)}
         activeCount={activeCount}
-        placeholder="Search resort or hotel"
+        placeholder={t("screen.searchPlaceholder")}
       />
 
       <ActiveChips filters={filters} />
 
       <CountBar
-        left={`${SORT_LABEL[filters.sort]} first`}
+        left={t("screen.sortedFirst", { sort: sortLabel(t, filters.sort) })}
         right={
           activeCount > 0 || filters.query
-            ? `${visible.length.toLocaleString("en-GB")} of ${all.length.toLocaleString("en-GB")}`
-            : `${all.length.toLocaleString("en-GB")} offers`
+            ? t("screen.countOf", { visible: count(visible.length), total: count(all.length) })
+            : t("screen.offerCount", { count: all.length })
         }
       />
 
@@ -62,9 +65,7 @@ export const OffersScreen = () => {
         {isLoading && Array.from({ length: 8 }, (_, index) => <OfferRowSkeleton key={index} alt={index % 2 === 1} />)}
 
         {isError && (
-          <Note>
-            Could not reach the price data. Pull down to retry, or check that the collector has uploaded tonight.
-          </Note>
+          <Note>{t("screen.loadError")}</Note>
         )}
 
         {!isLoading &&
@@ -73,18 +74,16 @@ export const OffersScreen = () => {
           ))}
 
         {!isLoading && visible.length === 0 && (
-          <Note>
-            Nothing matches{filters.query ? ` “${filters.query}”` : ""} with these filters.
-          </Note>
+          <Note>{filters.query ? t("screen.noMatchQuery", { query: filters.query }) : t("screen.noMatch")}</Note>
         )}
 
         {hiddenByFilters > 0 && (
           <Box sx={{ m: 2, p: 1.75, bgcolor: COLORS.surface, border: `1px solid ${COLORS.borderStrong}`, borderRadius: `${RADIUS.lg}px` }}>
             <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: COLORS.ink }}>
-              {hiddenByFilters.toLocaleString("en-GB")} more match “{filters.query}”
+              {t("screen.hiddenMatches", { count: hiddenByFilters, query: filters.query })}
             </Typography>
             <Typography sx={{ mt: 0.75, fontSize: 11.5, color: COLORS.inkMuted, lineHeight: 1.55 }}>
-              Your filters are hiding them. Clear the filters to see every match, or edit them to let some back in.
+              {t("screen.hiddenExplain")}
             </Typography>
             <Stack direction="row" spacing={1} sx={{ mt: 1.4 }}>
               <Box
@@ -93,7 +92,7 @@ export const OffersScreen = () => {
                 onClick={() => useOfferFilters.getState().reset()}
                 sx={{ flex: 1, minHeight: 42, borderRadius: `${RADIUS.md}px`, border: "none", bgcolor: COLORS.brand, color: COLORS.canvas, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}
               >
-                Search all {all.length.toLocaleString("en-GB")}
+                {t("screen.searchAll", { count: count(all.length) })}
               </Box>
               <Box
                 component="button"
@@ -101,7 +100,7 @@ export const OffersScreen = () => {
                 onClick={() => setSheetOpen(true)}
                 sx={{ flexShrink: 0, minHeight: 42, px: 1.9, borderRadius: `${RADIUS.md}px`, border: `1px solid ${COLORS.borderStrong}`, bgcolor: "transparent", color: COLORS.ink, fontSize: 13, fontWeight: 600, fontFamily: "inherit", cursor: "pointer" }}
               >
-                Edit filters
+                {t("screen.editFilters")}
               </Box>
             </Stack>
           </Box>
@@ -115,7 +114,7 @@ export const OffersScreen = () => {
               onClick={() => setLimit((current) => current + PAGE)}
               sx={{ width: "100%", minHeight: 44, borderRadius: `${RADIUS.md}px`, border: `1px solid ${COLORS.borderStrong}`, bgcolor: "transparent", color: COLORS.ink, fontSize: 13, fontWeight: 600, fontFamily: "inherit", cursor: "pointer" }}
             >
-              Show {Math.min(PAGE, visible.length - rows.length)} more
+              {t("screen.showMore", { count: count(Math.min(PAGE, visible.length - rows.length)) })}
             </Box>
           </Box>
         )}
@@ -129,39 +128,40 @@ export const OffersScreen = () => {
 
 export const ActiveChips = ({ filters }: { filters: OfferFilters }) => {
   const set = useOfferFilters((state) => state.set);
+  const t = useTranslations("offers");
   const chips: { label: string; clear: () => void }[] = [];
 
   if (filters.flights) {
     chips.push({
-      label: filters.flights.map((state) => FLIGHT_FILTER_LABEL[state]).join(", "),
+      label: filters.flights.map((state) => flightLabel(t, state)).join(", "),
       clear: () => set({ flights: null }),
     });
   }
 
-  if (filters.resorts) chips.push({ label: `${filters.resorts.length} resorts`, clear: () => set({ resorts: null }) });
-  if (filters.hotels) chips.push({ label: `${filters.hotels.length} hotels`, clear: () => set({ hotels: null }) });
-  if (filters.countries) chips.push({ label: `${filters.countries.length} countries`, clear: () => set({ countries: null }) });
-  if (filters.brands) chips.push({ label: `${filters.brands.length} operators`, clear: () => set({ brands: null }) });
+  if (filters.resorts) chips.push({ label: t("chips.resorts", { count: filters.resorts.length }), clear: () => set({ resorts: null }) });
+  if (filters.hotels) chips.push({ label: t("chips.hotels", { count: filters.hotels.length }), clear: () => set({ hotels: null }) });
+  if (filters.countries) chips.push({ label: t("chips.countries", { count: filters.countries.length }), clear: () => set({ countries: null }) });
+  if (filters.brands) chips.push({ label: t("chips.operators", { count: filters.brands.length }), clear: () => set({ brands: null }) });
   if (filters.types.length !== 2 || !filters.types.includes("hotel") || !filters.types.includes("club")) {
     chips.push({
-      label: filters.types.length ? filters.types.map((type) => PROPERTY_TYPE_LABEL[type]).join(", ") : "No type",
+      label: filters.types.length ? filters.types.map((type) => propertyTypeLabel(t, type)).join(", ") : t("chips.noType"),
       clear: () => set({ types: DEFAULT_FILTERS.types }),
     });
   }
   if (filters.board) {
-    chips.push({ label: filters.board.map((b) => BOARD_LABEL[b]).join(", "), clear: () => set({ board: null }) });
+    chips.push({ label: filters.board.map((b) => boardLabel(t, b)).join(", "), clear: () => set({ board: null }) });
   }
-  if (filters.party !== "any") chips.push({ label: `${filters.party} people`, clear: () => set({ party: "any" }) });
-  if (filters.nights) chips.push({ label: filters.nights.map((n) => `${n}n`).join(", "), clear: () => set({ nights: null }) });
-  if (filters.from) chips.push({ label: `from ${shortDeparture(filters.from)}`, clear: () => set({ from: null }) });
-  if (filters.to) chips.push({ label: `to ${shortDeparture(filters.to)}`, clear: () => set({ to: null }) });
+  if (filters.party !== "any") chips.push({ label: t("units.people", { count: filters.party }), clear: () => set({ party: "any" }) });
+  if (filters.nights) chips.push({ label: filters.nights.map((n) => t("units.nightsShort", { count: n })).join(", "), clear: () => set({ nights: null }) });
+  if (filters.from) chips.push({ label: t("chips.from", { date: shortDeparture(filters.from) }), clear: () => set({ from: null }) });
+  if (filters.to) chips.push({ label: t("chips.to", { date: shortDeparture(filters.to) }), clear: () => set({ to: null }) });
   if (filters.maxTotal !== null)
-    chips.push({ label: `up to €${filters.maxTotal.toLocaleString("en-GB")}`, clear: () => set({ maxTotal: null }) });
+    chips.push({ label: t("chips.upTo", { price: eur(filters.maxTotal) }), clear: () => set({ maxTotal: null }) });
   if (filters.maxPerPerson !== null)
-    chips.push({ label: `≤ €${filters.maxPerPerson.toLocaleString("en-GB")} each`, clear: () => set({ maxPerPerson: null }) });
+    chips.push({ label: t("chips.eachUpTo", { price: eur(filters.maxPerPerson) }), clear: () => set({ maxPerPerson: null }) });
   if (filters.change !== "any")
-    chips.push({ label: filters.change === "down" ? "Dropped" : "Rose", clear: () => set({ change: "any" }) });
-  if (filters.status !== "any") chips.push({ label: "New today", clear: () => set({ status: "any" }) });
+    chips.push({ label: filters.change === "down" ? t("chips.dropped") : t("chips.rose"), clear: () => set({ change: "any" }) });
+  if (filters.status !== "any") chips.push({ label: t("chips.newToday"), clear: () => set({ status: "any" }) });
 
   if (chips.length === 0) return null;
 

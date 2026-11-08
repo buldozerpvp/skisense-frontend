@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Paper, Stack, Typography, ToggleButton, ToggleButtonGroup, Box } from "@mui/material";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 export interface TableColumn<T> {
   header: string;
@@ -25,12 +26,13 @@ export const ChartCard = <T,>({
   title,
   subtitle,
   isEmpty = false,
-  emptyMessage = "Not enough data yet",
+  emptyMessage,
   isFetching = false,
   tableRows,
   tableColumns,
   children,
 }: ChartCardProps<T>) => {
+  const t = useTranslations("analytics.card");
   const [view, setView] = useState<"chart" | "table">("chart");
   const hasTable = Boolean(tableRows && tableColumns);
 
@@ -58,13 +60,13 @@ export const ChartCard = <T,>({
               exclusive
               value={view}
               onChange={(_, next) => next && setView(next)}
-              aria-label={`${title} view`}
+              aria-label={t("viewGroup", { title })}
             >
-              <ToggleButton value="chart" aria-label="Chart view" sx={{ px: 1.5, py: 0.25, fontSize: 12 }}>
-                Chart
+              <ToggleButton value="chart" aria-label={t("chartView")} sx={{ px: 1.5, py: 0.25, fontSize: 12 }}>
+                {t("chart")}
               </ToggleButton>
-              <ToggleButton value="table" aria-label="Table view" sx={{ px: 1.5, py: 0.25, fontSize: 12 }}>
-                Table
+              <ToggleButton value="table" aria-label={t("tableView")} sx={{ px: 1.5, py: 0.25, fontSize: 12 }}>
+                {t("table")}
               </ToggleButton>
             </ToggleButtonGroup>
           )}
@@ -74,7 +76,7 @@ export const ChartCard = <T,>({
           {isEmpty ? (
             <Box sx={{ py: 6, textAlign: "center" }}>
               <Typography variant="body2" color="text.secondary">
-                {emptyMessage}
+                {emptyMessage ?? t("empty")}
               </Typography>
             </Box>
           ) : view === "chart" ? (

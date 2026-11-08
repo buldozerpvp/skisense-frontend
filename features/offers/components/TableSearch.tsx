@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { InputAdornment, TextField } from "@mui/material";
+import { useTranslations } from "next-intl";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import { COLORS } from "@/shared/design/tokens";
 import { SEARCH_SETTLE_MS } from "@/features/offers/constants";
 
 export const TableSearch = ({ initial, onSearch }: { initial: string; onSearch: (text: string) => void }) => {
+  const t = useTranslations("offers");
   const [value, setValue] = useState(initial);
 
   useEffect(() => {
@@ -17,7 +19,7 @@ export const TableSearch = ({ initial, onSearch }: { initial: string; onSearch: 
   return (
     <TextField
       size="small"
-      placeholder="Search resort, hotel, country…"
+      placeholder={t("table.searchPlaceholder")}
       value={value}
       onChange={(e) => setValue(e.target.value)}
       sx={{ width: { xs: 190, sm: 260 }, "& .MuiOutlinedInput-root": { borderRadius: 999 } }}

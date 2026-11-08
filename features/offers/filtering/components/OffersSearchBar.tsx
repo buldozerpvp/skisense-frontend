@@ -5,6 +5,7 @@ import { Badge, Box, IconButton, InputBase, Stack, Typography } from "@mui/mater
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
+import { useTranslations } from "next-intl";
 import { COLORS } from "@/shared/design/tokens";
 import { TAP } from "@/features/app-shell/components/MobileShell";
 import { SEARCH_SETTLE_MS } from "@/features/offers/constants";
@@ -22,6 +23,7 @@ export const SearchBar = ({
   activeCount: number;
   placeholder: string;
 }) => {
+  const t = useTranslations("filters");
   const on = activeCount > 0;
   const [text, setText] = useState(value);
   const [committed, setCommitted] = useState(value);
@@ -68,7 +70,7 @@ export const SearchBar = ({
         {text && (
           <IconButton
             size="small"
-            aria-label="Clear the search"
+            aria-label={t("clearSearch")}
             onClick={() => {
               setText("");
               onChange("");
@@ -84,7 +86,7 @@ export const SearchBar = ({
         component="button"
         type="button"
         onClick={onOpenFilters}
-        aria-label={on ? `Filters, ${activeCount} applied` : "Filters"}
+        aria-label={on ? t("filtersApplied", { count: activeCount }) : t("filters")}
         sx={{
           flexShrink: 0,
           minHeight: 40,
@@ -115,7 +117,7 @@ export const SearchBar = ({
             }}
           />
         ) : (
-          <Typography sx={{ fontSize: 13, fontWeight: 600 }}>Filters</Typography>
+          <Typography sx={{ fontSize: 13, fontWeight: 600 }}>{t("filters")}</Typography>
         )}
       </Box>
     </Stack>
@@ -123,12 +125,13 @@ export const SearchBar = ({
 };
 
 export const FilterChip = ({ label, onClear }: { label: string; onClear: () => void }) => {
+  const t = useTranslations("filters");
   return (
     <Box
       component="button"
       type="button"
       onClick={onClear}
-      aria-label={`Remove filter: ${label}`}
+      aria-label={t("removeFilter", { label })}
       sx={{
         flexShrink: 0,
         minHeight: 32,

@@ -1,0 +1,54 @@
+{
+  "logoAlt": "Logotip de {name}",
+  "taglines": {
+    "clubmed": "Estacions d’esquí amb tot inclòs arreu dels Alps",
+    "skideal": "Paquets d’esquí des d’Israel, estades de durada variable",
+    "pingwin": "Vacances d’esquí des d’Israel, preus des de per persona",
+    "issta": "Paquets d’esquí amb vol i hotel des de Tel Aviv",
+    "belambra": "Clubs de muntanya francesos, setmanes de dissabte a dissabte",
+    "ofir-tours": "Ofertes d’esquí seleccionades des d’Israel"
+  },
+  "liveData": "Dades en directe",
+  "comingSoon": "Properament",
+  "pageTitle": "Marques",
+  "pageSubtitle": "Tria un operador per veure’n els preus.",
+  "stats": {
+    "pricedDates": "{count, plural, one {data amb preu} other {dates amb preu}}",
+    "properties": "{count, plural, one {allotjament} other {allotjaments}}",
+    "average": "mitjana",
+    "nights": "nits",
+    "lastUpdated": "darrera actualització"
+  },
+  "noPricesTitle": "Encara no s’han recollit preus",
+  "noPricesBody": "El recol·lector de {name} ja està a punt, però encara no ha desat cap captura. Les ofertes, els gràfics i l’historial apareixeran aquí tan bon punt n’arribi una; la recollida nocturna és a les 02:00.",
+  "offersTitle": "Ofertes de {name}",
+  "offersSubtitle": "Els mateixos filtres i vistes desades que a la taula principal. Cada fila enllaça a la pàgina de l’operador.",
+  "comingSoonBody": "Encara estem connectant els preus de {name}. Tan bon punt arribi la primera captura, les ofertes apareixeran aquí i a la taula combinada.",
+  "backToAll": "Tornar a totes les marques",
+  "screen": {
+    "back": "Tornar a les marques",
+    "offers": "Ofertes",
+    "resorts": "{count, plural, one {# estació} other {# estacions}}",
+    "cheapest": "Més barata",
+    "overnight": "D’un dia per l’altre",
+    "median": "mediana",
+    "search": "Cerca ofertes de {name}",
+    "cheapestFirst": "Més barates primer",
+    "countOf": "{shown, number} de {total, number}",
+    "empty": "Encara no s’han recollit preus de {name}.",
+    "noMatch": "{name} té {count, plural, one {# oferta} other {# ofertes}}, però cap no coincideix amb la cerca i els filtres.",
+    "showMore": "Mostra’n {count, number} més"
+  },
+  "list": {
+    "subtitle": "{count, plural, one {# operador} other {# operadors}}, recollits cada nit a les 02:00.",
+    "search": "Cerca marques, estacions o hotels",
+    "matching": "{matching, number} de {total, number} marques coincideixen",
+    "allOperators": "Tots els operadors",
+    "offers": "{count, plural, one {# oferta} other {# ofertes}}",
+    "loading": "S’està carregant…",
+    "noMatch": "Cap oferta coincideix",
+    "countMatch": "{count, number} de {total, number} coincideixen",
+    "fromPrice": "des de {price}",
+    "median": "mediana {value}"
+  }
+}

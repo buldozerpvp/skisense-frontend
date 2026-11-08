@@ -1,0 +1,39 @@
+{
+  "tagline": "Compare marcas de férias de esqui num relance",
+  "logoAlt": "Logótipo de {name}",
+  "subtitle": "Monitor de preços de esqui",
+  "allBrands": "Todas as marcas",
+  "analytics": "Análises",
+  "analyticsAria": "Análise de preços",
+  "themeToLight": "Mudar para o tema claro",
+  "themeToDark": "Mudar para o tema escuro",
+  "nav": {
+    "main": "Principal",
+    "offers": "Ofertas",
+    "brands": "Marcas"
+  },
+  "hero": {
+    "overline": "Inteligência de preços alpinos",
+    "title": "Todas as semanas de esqui, <accent>uma só tabela de preços</accent>.",
+    "lead": "O {name} regista os preços dos operadores todas as noites, para que veja quanto custam realmente umas férias — e que semanas estão a ficar mais baratas.",
+    "offersTracked": "Ofertas seguidas",
+    "resorts": "Estações",
+    "operatorsLive": "Operadores ativos",
+    "operatorsValue": "{live, number} de {total, number}",
+    "cheapestWeek": "Semana mais barata"
+  },
+  "home": {
+    "brandsTitle": "Marcas",
+    "brandsSubtitle": "Escolha um operador para ver os seus preços, ou veja tudo abaixo.",
+    "offersTitle": "Todas as ofertas",
+    "offersSubtitle": "Todas as partidas seguidas, com ligação para a página de cada operador. Filtre por estação, hotel, país, duração da estadia ou data — e guarde a vista."
+  },
+  "analyticsPage": {
+    "title": "Análise de preços",
+    "subtitle": "Todas as ofertas seguidas, repetidas ao longo das noites em que foram recolhidas; depois, quanto custa agora uma semana de esqui e quando cada operador é mais barato."
+  },
+  "footer": {
+    "about": "{name} — preços de férias de esqui, comparados entre operadores.",
+    "refresh": "Os registos são atualizados diariamente às 02:00 (hora de Israel)."
+  }
+}

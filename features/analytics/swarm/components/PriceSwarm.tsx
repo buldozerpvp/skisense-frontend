@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { Box, Stack, Typography } from "@mui/material";
+import { useFormatter, useTranslations } from "next-intl";
 import { useAllOffers } from "@/features/prices/hooks/usePrices";
 import { useChartColors } from "@/shared/charts/lib/palette";
 import { useChartMotion } from "@/shared/charts/hooks/useChartMotion";
 import { useChartDimensions } from "@/shared/charts/hooks/useChartDimensions";
 import { AxisBottom, AxisLeft } from "@/shared/charts/components/Axes";
 import { ChartCard, type TableColumn } from "@/shared/charts/components/ChartCard";
-import { eur, shortDate } from "@/shared/format/formatters";
+import { count, eur, shortDate } from "@/shared/format/formatters";
 import { buildSwarm, type SwarmFrame } from "@/features/analytics/swarm/lib/buildSwarm";
 import {
   swarmPalette,
@@ -25,8 +26,6 @@ import {
   SWARM_MARGIN,
   SWARM_TICK_COUNT,
 } from "@/features/analytics/swarm/constants";
-
-const MONTH = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
 
 const TAU = Math.PI * 2;
 
@@ -53,19 +52,9 @@ const paintBuckets = (
   }
 };
 
-const tableColumns: TableColumn<SwarmFrame>[] = [
-  { header: "Night", render: (frame) => shortDate(frame.day) },
-  { header: "Offers", numeric: true, render: (frame) => frame.dots.length.toLocaleString() },
-  { header: "Cheaper", numeric: true, render: (frame) => frame.cheaper.toLocaleString() },
-  { header: "Dearer", numeric: true, render: (frame) => frame.dearer.toLocaleString() },
-  {
-    header: "Median a night",
-    numeric: true,
-    render: (frame) => (frame.medianPerNight === null ? "—" : eur(Math.round(frame.medianPerNight))),
-  },
-];
-
 export const PriceSwarm = () => {
+  const t = useTranslations("analytics.swarm");
+  const format = useFormatter();
   const { data: history, isFetching } = useAllOffers();
   const colors = useChartColors();
   const { reduced } = useChartMotion();
@@ -84,6 +73,21 @@ export const PriceSwarm = () => {
   );
 
   const palette = useMemo(() => swarmPalette(colors), [colors]);
+
+  const tableColumns = useMemo<TableColumn<SwarmFrame>[]>(
+    () => [
+      { header: t("colNight"), render: (frame) => shortDate(frame.day) },
+      { header: t("colOffers"), numeric: true, render: (frame) => count(frame.dots.length) },
+      { header: t("colCheaper"), numeric: true, render: (frame) => count(frame.cheaper) },
+      { header: t("colDearer"), numeric: true, render: (frame) => count(frame.dearer) },
+      {
+        header: t("colMedian"),
+        numeric: true,
+        render: (frame) => (frame.medianPerNight === null ? "—" : eur(Math.round(frame.medianPerNight))),
+      },
+    ],
+    [t]
+  );
 
   const priceTicks = useMemo(() => {
     const [low, high] = scales.y.domain();
@@ -147,15 +151,20 @@ export const PriceSwarm = () => {
   const nights = model.frames.length;
 
   const caption = frame
-    ? `${frame.dots.length.toLocaleString()} offers on ${shortDate(frame.day)}: ${frame.cheaper.toLocaleString()} cheaper and ${frame.dearer.toLocaleString()} dearer than the night we started watching them.`
-    : "Not enough collected nights yet.";
+    ? t("caption", {
+        offers: frame.dots.length,
+        date: shortDate(frame.day),
+        cheaper: frame.cheaper,
+        dearer: frame.dearer,
+      })
+    : t("captionEmpty");
 
   return (
     <ChartCard
-      title="Every tracked offer, night by night"
-      subtitle="One dot per offer — across is the week it departs, up is what it costs a night per person. Aqua has come down since we first saw it, red has gone up."
+      title={t("title")}
+      subtitle={t("subtitle")}
       isEmpty={model.frames.length < 2}
-      emptyMessage="Two nights of collection are needed before prices can be watched moving."
+      emptyMessage={t("empty")}
       isFetching={isFetching}
       tableRows={model.frames}
       tableColumns={tableColumns}
@@ -167,15 +176,15 @@ export const PriceSwarm = () => {
               {frame ? shortDate(frame.day) : "—"}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              night {Math.min(frameIndex + 1, nights)} of {nights}
+              {t("nightOf", { current: Math.min(frameIndex + 1, nights), total: nights })}
             </Typography>
           </Stack>
           <Stack direction="row" spacing={2}>
             <Typography variant="caption" sx={{ color: colors.drop, fontVariantNumeric: "tabular-nums" }}>
-              ▼ {(frame?.cheaper ?? 0).toLocaleString()} cheaper
+              ▼ {t("cheaper", { count: frame?.cheaper ?? 0 })}
             </Typography>
             <Typography variant="caption" sx={{ color: colors.rise, fontVariantNumeric: "tabular-nums" }}>
-              ▲ {(frame?.dearer ?? 0).toLocaleString()} dearer
+              ▲ {t("dearer", { count: frame?.dearer ?? 0 })}
             </Typography>
           </Stack>
         </Stack>
@@ -185,7 +194,8 @@ export const PriceSwarm = () => {
             component="canvas"
             ref={canvasRef}
             aria-hidden
-            sx={{ position: "absolute", left: SWARM_MARGIN.left, top: SWARM_MARGIN.top }}
+            style={{ left: SWARM_MARGIN.left, top: SWARM_MARGIN.top }}
+            sx={{ position: "absolute" }}
           />
           <Box
             component="svg"
@@ -207,7 +217,7 @@ export const PriceSwarm = () => {
                 width={plotWidth}
                 y={plotHeight}
                 tickCount={SWARM_TICK_COUNT.x}
-                format={(value) => MONTH.format(value as unknown as Date)}
+                format={(value) => format.dateTime(value as unknown as Date, { month: "short", timeZone: "UTC" })}
               />
             </g>
           </Box>
@@ -215,8 +225,8 @@ export const PriceSwarm = () => {
 
         <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.25 }}>
           {reduced
-            ? "Motion is off, so this shows the most recent night."
-            : "Replays every collected night, on a loop. Point at it to hold it still."}
+            ? t("reducedNote")
+            : t("loopNote")}
         </Typography>
       </Box>
     </ChartCard>

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { Box, IconButton, Stack, Typography } from "@mui/material";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
@@ -14,10 +15,13 @@ import { CountBar, SearchBar } from "@/features/offers/filtering/components/Offe
 import { FilterSheet } from "@/features/offers/filtering/components/FilterSheet";
 import { OfferRow, OfferRowSkeleton } from "@/features/offers/components/OfferRow";
 import { OfferPanel } from "@/features/offers/offer-detail/components/OfferPanel";
+import { count, eur, ltr } from "@/shared/format/formatters";
 
 const PAGE = 40;
 
 export const BrandScreen = ({ brand }: { brand: Brand }) => {
+  const t = useTranslations("brands");
+  const rtl = useLocale() === "he";
   const { all, isLoading } = useOffersData();
   const filters = useOfferFilterValues();
   const set = useOfferFilters((state) => state.set);
@@ -50,8 +54,8 @@ export const BrandScreen = ({ brand }: { brand: Brand }) => {
         alignItems="center"
         sx={{ flex: "0 0 auto", px: 1.25, py: 1.1, bgcolor: COLORS.surface, borderBottom: `1px solid ${COLORS.border}` }}
       >
-        <IconButton component={Link} href="/brands" aria-label="Back to brands" sx={{ color: COLORS.ink }}>
-          <ArrowBackRoundedIcon sx={{ fontSize: 20 }} />
+        <IconButton component={Link} href="/brands" aria-label={t("screen.back")} sx={{ color: COLORS.ink }}>
+          <ArrowBackRoundedIcon sx={rtl ? { fontSize: 20, transform: "scaleX(-1)" } : { fontSize: 20 }} />
         </IconButton>
         <Box
           sx={{
@@ -77,20 +81,20 @@ export const BrandScreen = ({ brand }: { brand: Brand }) => {
 
       {headline && (
         <Stack direction="row" spacing={1.1} sx={{ flex: "0 0 auto", px: 2, pt: 1.5, pb: 0.5 }}>
-          <Stat label="Offers" value={mine.length.toLocaleString("en-GB")} sub={`${headline.resorts} resorts`} />
+          <Stat label={t("screen.offers")} value={count(mine.length)} sub={t("screen.resorts", { count: headline.resorts })} />
           <Stat
-            label="Cheapest"
-            value={`€${headline.cheapest.total.toLocaleString("en-GB")}`}
+            label={t("screen.cheapest")}
+            value={eur(headline.cheapest.total)}
             sub={headline.cheapest.resort}
           />
           <Stat
-            label="Overnight"
+            label={t("screen.overnight")}
             value={
               headline.medianPct === null
                 ? "—"
-                : `${headline.medianPct > 0 ? "+" : headline.medianPct < 0 ? "−" : ""}${Math.abs(headline.medianPct).toFixed(1)}%`
+                : ltr(`${headline.medianPct > 0 ? "+" : headline.medianPct < 0 ? "−" : ""}${Math.abs(headline.medianPct).toFixed(1)}%`)
             }
-            sub="median"
+            sub={t("screen.median")}
             color={
               headline.medianPct === null
                 ? COLORS.ink
@@ -110,13 +114,13 @@ export const BrandScreen = ({ brand }: { brand: Brand }) => {
           onChange={(query) => set({ query })}
           onOpenFilters={() => setSheetOpen(true)}
           activeCount={activeFilterCount(filters)}
-          placeholder={`Search ${brand.name} offers`}
+          placeholder={t("screen.search", { name: brand.name })}
         />
       </Box>
 
       <CountBar
-        left="Cheapest first"
-        right={`${visible.length.toLocaleString("en-GB")} of ${mine.length.toLocaleString("en-GB")}`}
+        left={t("screen.cheapestFirst")}
+        right={t("screen.countOf", { shown: visible.length, total: mine.length })}
       />
 
       <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", WebkitOverflowScrolling: "touch" }}>
@@ -129,13 +133,13 @@ export const BrandScreen = ({ brand }: { brand: Brand }) => {
 
         {!isLoading && mine.length === 0 && (
           <Typography sx={{ p: 3, fontSize: 13, color: COLORS.inkMuted, textAlign: "center", lineHeight: 1.6 }}>
-            No prices collected for {brand.name} yet.
+            {t("screen.empty", { name: brand.name })}
           </Typography>
         )}
 
         {!isLoading && mine.length > 0 && visible.length === 0 && (
           <Typography sx={{ p: 3, fontSize: 13, color: COLORS.inkMuted, textAlign: "center", lineHeight: 1.6 }}>
-            {brand.name} has {mine.length.toLocaleString("en-GB")} offers, but none match your search and filters.
+            {t("screen.noMatch", { name: brand.name, count: mine.length })}
           </Typography>
         )}
 
@@ -147,7 +151,7 @@ export const BrandScreen = ({ brand }: { brand: Brand }) => {
               onClick={() => setLimit((current) => current + PAGE)}
               sx={{ width: "100%", minHeight: 44, borderRadius: `${RADIUS.md}px`, border: `1px solid ${COLORS.borderStrong}`, bgcolor: "transparent", color: COLORS.ink, fontSize: 13, fontWeight: 600, fontFamily: "inherit", cursor: "pointer" }}
             >
-              Show {Math.min(PAGE, visible.length - rows.length)} more
+              {t("screen.showMore", { count: Math.min(PAGE, visible.length - rows.length) })}
             </Box>
           </Box>
         )}

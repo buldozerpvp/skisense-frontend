@@ -1,0 +1,39 @@
+{
+  "tagline": "Compare ski holiday brands at a glance",
+  "logoAlt": "{name} logo",
+  "subtitle": "Ski price tracker",
+  "allBrands": "All brands",
+  "analytics": "Analytics",
+  "analyticsAria": "Price analytics",
+  "themeToLight": "Switch to light theme",
+  "themeToDark": "Switch to dark theme",
+  "nav": {
+    "main": "Main",
+    "offers": "Offers",
+    "brands": "Brands"
+  },
+  "hero": {
+    "overline": "Alpine price intelligence",
+    "title": "Every ski week, <accent>one price list</accent>.",
+    "lead": "{name} snapshots operator pricing every night, so you can see what a holiday actually costs — and which weeks are getting cheaper.",
+    "offersTracked": "Offers tracked",
+    "resorts": "Resorts",
+    "operatorsLive": "Operators live",
+    "operatorsValue": "{live, number} of {total, number}",
+    "cheapestWeek": "Cheapest week"
+  },
+  "home": {
+    "brandsTitle": "Brands",
+    "brandsSubtitle": "Pick an operator to see its own prices, or browse everything below.",
+    "offersTitle": "All offers",
+    "offersSubtitle": "Every tracked departure, with a link out to each operator’s own page. Filter by resort, hotel, country, stay length or date — and save the view."
+  },
+  "analyticsPage": {
+    "title": "Price analytics",
+    "subtitle": "Every tracked offer replaying across the nights it was collected, then what a ski week costs right now and when each operator is cheapest."
+  },
+  "footer": {
+    "about": "{name} — ski holiday prices, compared across operators.",
+    "refresh": "Snapshots refresh daily at 02:00 (Israel time)."
+  }
+}

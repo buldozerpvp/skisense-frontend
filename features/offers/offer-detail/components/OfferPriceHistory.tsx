@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Box, Stack, Typography } from "@mui/material";
 import { motion } from "framer-motion";
 import { scaleLinear, scalePoint } from "d3-scale";
@@ -10,7 +11,7 @@ import { COLORS } from "@/shared/design/tokens";
 import { useChartColors, changeColor } from "@/shared/charts/lib/palette";
 import { useChartDimensions } from "@/shared/charts/hooks/useChartDimensions";
 import { useChartMotion } from "@/shared/charts/hooks/useChartMotion";
-import { shortDate } from "@/shared/format/formatters";
+import { eur, shortDate } from "@/shared/format/formatters";
 import { PRICE_HISTORY_HEIGHT_PX, PRICE_HISTORY_MARGIN } from "@/features/offers/offer-detail/constants";
 
 export interface PricePoint {
@@ -25,6 +26,7 @@ export const OfferPriceHistory = ({
   points: PricePoint[];
   isLoading: boolean;
 }) => {
+  const t = useTranslations("offerDetail.history");
   const colors = useChartColors();
   const motionSpec = useChartMotion();
   const { ref, width } = useChartDimensions(300);
@@ -69,8 +71,8 @@ export const OfferPriceHistory = ({
     return (
       <Typography sx={{ mt: 1.2, fontSize: 12, color: COLORS.inkMuted, lineHeight: 1.55 }}>
         {isLoading
-          ? "Loading the price history…"
-          : "First seen in tonight's collection — there is nothing earlier to compare it against yet."}
+          ? t("loading")
+          : t("firstSeen")}
       </Typography>
     );
   }
@@ -86,7 +88,7 @@ export const OfferPriceHistory = ({
           width={width}
           height={PRICE_HISTORY_HEIGHT_PX}
           role="img"
-          aria-label={`Price for this offer on each night collected, ${shortDate(points[0].day)} to ${shortDate(points[points.length - 1].day)}`}
+          aria-label={t("chartLabel", { from: shortDate(points[0].day), to: shortDate(points[points.length - 1].day) })}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={motionSpec.draw()}
@@ -102,7 +104,7 @@ export const OfferPriceHistory = ({
                   fill={colors.muted}
                   style={{ fontSize: 10, fontVariantNumeric: "tabular-nums" }}
                 >
-                  €{Math.round(tick).toLocaleString("en-GB")}
+                  {eur(Math.round(tick))}
                 </text>
               </g>
             ))}
@@ -157,10 +159,10 @@ export const OfferPriceHistory = ({
 
       <Stack direction="row" alignItems="baseline" justifyContent="space-between" sx={{ mt: 0.4 }}>
         <Typography sx={{ fontSize: 12, color: COLORS.ink, fontVariantNumeric: "tabular-nums" }}>
-          {shortDate(reading.day)} · €{reading.total.toLocaleString("en-GB")}
+          {shortDate(reading.day)} · {eur(reading.total)}
         </Typography>
         <Typography sx={{ fontSize: 11, color: COLORS.inkFaint, fontVariantNumeric: "tabular-nums" }}>
-          low €{chart.low.toLocaleString("en-GB")} · high €{chart.high.toLocaleString("en-GB")}
+          {t("range", { low: eur(chart.low), high: eur(chart.high) })}
         </Typography>
       </Stack>
 
@@ -181,7 +183,7 @@ export const OfferPriceHistory = ({
           cursor: "pointer",
         }}
       >
-        {showValues ? "Hide every night" : "Show every night"}
+        {showValues ? t("hideAll") : t("showAll")}
       </Box>
 
       {showValues && (
@@ -195,7 +197,7 @@ export const OfferPriceHistory = ({
             >
               <Typography sx={{ fontSize: 11.5, color: COLORS.inkMuted }}>{shortDate(point.day)}</Typography>
               <Typography sx={{ fontSize: 11.5, color: COLORS.ink, fontVariantNumeric: "tabular-nums" }}>
-                €{point.total.toLocaleString("en-GB")}
+                {eur(point.total)}
               </Typography>
             </Stack>
           ))}

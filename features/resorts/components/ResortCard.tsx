@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Box, Dialog, IconButton, Stack, Typography } from "@mui/material";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import OpenInFullRoundedIcon from "@mui/icons-material/OpenInFullRounded";
@@ -10,19 +11,28 @@ import { countryBadge } from "@/features/offers/lib/countryBadge";
 import { buildPhotoUrl, photoSourceUrl, resortInfo } from "@/features/resorts/lib/resortCatalogue";
 import { useResortCard } from "@/features/resorts/hooks/useResortCard";
 import { ResortMap } from "@/features/resorts/components/ResortMap";
-import { RESORT_PHOTO_WIDTH_PX } from "@/features/resorts/constants";
+import { RESORT_COUNTRY_CODES, RESORT_PHOTO_WIDTH_PX } from "@/features/resorts/constants";
+import { count, countryName } from "@/shared/format/formatters";
+import type { AppMessages } from "@/i18n/englishMessages";
+
+type BlurbId = keyof AppMessages["resorts"]["blurbs"];
 
 export const ResortCard = () => {
   const openKey = useResortCard((s) => s.openKey);
   const fallbackName = useResortCard((s) => s.fallbackName);
   const close = useResortCard((s) => s.close);
   const [big, setBig] = useState(false);
+  const t = useTranslations("resorts");
 
   const info = resortInfo(openKey ?? undefined);
   const open = openKey !== null;
   const name = info?.name ?? fallbackName ?? "";
   const badge = info ? countryBadge(info.country) : null;
   const stats = info?.stats;
+  const countryCode = info ? RESORT_COUNTRY_CODES[info.country] : undefined;
+  const blurbKey = `blurbs.${openKey as BlurbId}` as const;
+  const photoHref = info?.photo ? photoSourceUrl(info.photo) : undefined;
+  const blurb = info?.blurb ? (t.has(blurbKey) ? t(blurbKey) : info.blurb) : undefined;
 
   const handleClose = () => {
     setBig(false);
@@ -56,7 +66,7 @@ export const ResortCard = () => {
               <Box
                 component="img"
                 src={buildPhotoUrl(info.photo, RESORT_PHOTO_WIDTH_PX)}
-                alt={`${name} in winter`}
+                alt={t("photoAlt", { name })}
                 sx={{ width: "100%", height: { xs: 170, sm: 215 }, objectFit: "cover", display: "block", bgcolor: COLORS.frost }}
               />
             ) : (
@@ -81,7 +91,7 @@ export const ResortCard = () => {
               </Typography>
               {badge && (
                 <Typography sx={{ mt: 0.3, fontSize: 13, color: "rgba(242,248,252,0.86)" }}>
-                  {badge.flag} {badge.name}
+                  {badge.flag} {countryCode ? countryName(countryCode) : badge.name}
                   {stats?.linkedArea ? ` · ${stats.linkedArea}` : ""}
                 </Typography>
               )}
@@ -89,7 +99,7 @@ export const ResortCard = () => {
 
             <IconButton
               onClick={handleClose}
-              aria-label="Close"
+              aria-label={t("close")}
               sx={{
                 position: "absolute",
                 top: 8,
@@ -106,30 +116,29 @@ export const ResortCard = () => {
           </Box>
 
           <Box sx={{ p: 2 }}>
-            {info?.blurb && (
-              <Typography sx={{ fontSize: 13.5, lineHeight: 1.6, color: COLORS.inkMuted }}>{info.blurb}</Typography>
+            {blurb && (
+              <Typography sx={{ fontSize: 13.5, lineHeight: 1.6, color: COLORS.inkMuted }}>{blurb}</Typography>
             )}
 
             {stats && (
-              <Stack direction="row" spacing={1} sx={{ mt: info?.blurb ? 1.75 : 0 }}>
-                <Stat label="Slopes" value={stats.pisteKm} unit="km" />
-                <Stat label="Snow a season" value={stats.snowfallCm} unit="cm" />
-                <Stat label="Top lift" value={stats.topM} unit="m" />
+              <Stack direction="row" spacing={1} sx={{ mt: blurb ? 1.75 : 0 }}>
+                <Stat label={t("stats.slopes")} value={stats.pisteKm} unit={t("units.km")} />
+                <Stat label={t("stats.snowfall")} value={stats.snowfallCm} unit={t("units.cm")} />
+                <Stat label={t("stats.topLift")} value={stats.topM} unit={t("units.m")} />
               </Stack>
             )}
 
             {stats?.snowfallCm !== undefined && (
               <Typography sx={{ mt: 0.9, fontSize: 10.5, color: COLORS.inkFaint, lineHeight: 1.5 }}>
-                Snowfall is a typical season&apos;s total from resort-filed reports — compare it between
-                Alpine resorts, not across regions.
+                {t("snowfallNote")}
               </Typography>
             )}
 
             {(stats?.lifts || stats?.baseM) && (
               <Typography sx={{ mt: 1.1, fontSize: 11.5, color: COLORS.inkFaint }}>
                 {[
-                  stats?.lifts ? `${stats.lifts} lifts` : null,
-                  stats?.baseM && stats?.topM ? `${stats.baseM.toLocaleString("en-GB")}–${stats.topM.toLocaleString("en-GB")} m` : null,
+                  stats?.lifts ? t("lifts", { count: stats.lifts }) : null,
+                  stats?.baseM && stats?.topM ? t("altitudeRange", { base: count(stats.baseM), top: count(stats.topM) }) : null,
                 ]
                   .filter(Boolean)
                   .join(" · ")}
@@ -140,7 +149,7 @@ export const ResortCard = () => {
               <Box sx={{ mt: 2 }}>
                 <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 0.9 }}>
                   <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: COLORS.inkMuted }}>
-                    Where it is
+                    {t("whereItIs")}
                   </Typography>
                   <Box
                     component="button"
@@ -163,7 +172,7 @@ export const ResortCard = () => {
                     }}
                   >
                     {big ? <CloseFullscreenRoundedIcon sx={{ fontSize: 14 }} /> : <OpenInFullRoundedIcon sx={{ fontSize: 14 }} />}
-                    {big ? "Shrink" : "Enlarge"}
+                    {big ? t("shrink") : t("enlarge")}
                   </Box>
                 </Stack>
                 <ResortMap
@@ -176,7 +185,7 @@ export const ResortCard = () => {
                 />
                 {!big && (
                   <Typography sx={{ mt: 0.7, fontSize: 11, color: COLORS.inkFaint }}>
-                    Enlarge to pan and zoom.
+                    {t("enlargeHint")}
                   </Typography>
                 )}
               </Box>
@@ -184,23 +193,27 @@ export const ResortCard = () => {
 
             {info?.photo && (
               <Typography sx={{ mt: 1.75, fontSize: 10.5, color: COLORS.inkFaint, lineHeight: 1.5 }}>
-                Photo{info.photo.author && info.photo.author !== "Unknown" ? `: ${info.photo.author}` : ""} ·{" "}
-                <Box
-                  component="a"
-                  href={photoSourceUrl(info.photo)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{ color: COLORS.brand, textDecoration: "none" }}
-                >
-                  {info.photo.licence}
-                </Box>{" "}
-                via Wikimedia Commons
+                {t.rich(info.photo.author && info.photo.author !== "Unknown" ? "photoCredit" : "photoCreditAnonymous", {
+                  author: info.photo.author,
+                  licence: info.photo.licence,
+                  link: (chunks) => (
+                    <Box
+                      component="a"
+                      href={photoHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      sx={{ color: COLORS.brand, textDecoration: "none" }}
+                    >
+                      {chunks}
+                    </Box>
+                  ),
+                })}
               </Typography>
             )}
 
             {!info && (
               <Typography sx={{ fontSize: 13, color: COLORS.inkMuted }}>
-                We don&apos;t have details for this resort yet.
+                {t("noDetails")}
               </Typography>
             )}
           </Box>
@@ -217,7 +230,7 @@ const Stat = ({ label, value, unit }: { label: string; value?: number; unit: str
         {label}
       </Typography>
       <Typography sx={{ mt: 0.5, fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 800, color: COLORS.ink, fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
-        {value === undefined ? "—" : value.toLocaleString("en-GB")}
+        {value === undefined ? "—" : count(value)}
         {value !== undefined && <Box component="span" sx={{ fontSize: 11, fontWeight: 600, color: COLORS.inkMuted, ml: 0.4 }}>{unit}</Box>}
       </Typography>
     </Box>

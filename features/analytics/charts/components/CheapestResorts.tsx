@@ -5,6 +5,7 @@ import { Box, Stack, Typography } from "@mui/material";
 import { scaleBand, scaleLinear } from "d3-scale";
 import { max as d3max } from "d3-array";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { AxisBottom, AxisLeftBand } from "@/shared/charts/components/Axes";
 import { ChartCard, type TableColumn } from "@/shared/charts/components/ChartCard";
 import { ChartTooltip, type TooltipState } from "@/shared/charts/components/ChartTooltip";
@@ -13,7 +14,7 @@ import { useChartDimensions } from "@/shared/charts/hooks/useChartDimensions";
 import { useChartMotion } from "@/shared/charts/hooks/useChartMotion";
 import { useChartColors } from "@/shared/charts/lib/palette";
 import { COLORS } from "@/shared/design/tokens";
-import { bidi, eur, shortDate } from "@/shared/format/formatters";
+import { bidi, count, eur, shortDate } from "@/shared/format/formatters";
 import { getBrand } from "@/features/brands/constants";
 import type { ResortLevel } from "@/features/analytics/lib/homeModel";
 
@@ -31,6 +32,7 @@ export const CheapestResorts = ({
   levels: ResortLevel[];
   isFetching: boolean;
 }) => {
+  const t = useTranslations("analytics.cheapest");
   const colors = useChartColors();
   const { ref, width } = useChartDimensions(760);
   const { move, stagger } = useChartMotion();
@@ -56,23 +58,23 @@ export const CheapestResorts = ({
   const best = levels[0] ?? null;
 
   const tableColumns: TableColumn<ResortLevel>[] = [
-    { header: "Resort", render: (l) => l.resort },
-    { header: "Country", render: (l) => bidi(l.country) },
-    { header: "Operator", render: (l) => operatorName(l.cheapest.source) },
-    { header: "Departs", render: (l) => shortDate(l.cheapest.departure) },
-    { header: "Nights", numeric: true, render: (l) => l.cheapest.nights },
-    { header: "Cheapest total", numeric: true, render: (l) => eur(l.cheapest.total) },
-    { header: "Per night", numeric: true, render: (l) => eur(l.cheapestPerNight) },
-    { header: "Typical / night", numeric: true, render: (l) => eur(l.typicalPerNight) },
-    { header: "Offers", numeric: true, render: (l) => l.n },
+    { header: t("colResort"), render: (l) => l.resort },
+    { header: t("colCountry"), render: (l) => bidi(l.country) },
+    { header: t("colOperator"), render: (l) => operatorName(l.cheapest.source) },
+    { header: t("colDeparts"), render: (l) => shortDate(l.cheapest.departure) },
+    { header: t("colNights"), numeric: true, render: (l) => l.cheapest.nights },
+    { header: t("colTotal"), numeric: true, render: (l) => eur(l.cheapest.total) },
+    { header: t("colPerNight"), numeric: true, render: (l) => eur(l.cheapestPerNight) },
+    { header: t("colTypical"), numeric: true, render: (l) => eur(l.typicalPerNight) },
+    { header: t("colOffers"), numeric: true, render: (l) => count(l.n) },
   ];
 
   return (
     <ChartCard
-      title="Where a ski week is cheapest right now"
-      subtitle="Each bar runs from a resort's cheapest booking to its typical one, priced per night on the whole booking so a long weekend can't look cheap just for being short."
+      title={t("title")}
+      subtitle={t("subtitle")}
       isEmpty={levels.length === 0}
-      emptyMessage="No offers match these filters."
+      emptyMessage={t("empty")}
       isFetching={isFetching}
       tableRows={levels}
       tableColumns={tableColumns}
@@ -96,10 +98,13 @@ export const CheapestResorts = ({
             <AnimatedNumber value={best.cheapest.total} format={asEur} />
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            cheapest booking on the board — {bidi(best.resort)}, {best.cheapest.nights} nights from{" "}
-            {shortDate(best.cheapest.departure)} with{" "}
-            {operatorName(best.cheapest.source)}
-            {best.cheapest.pax ? `, total for ${best.cheapest.pax}` : ""}
+            {t(best.cheapest.pax ? "bestPax" : "best", {
+              resort: bidi(best.resort),
+              nights: best.cheapest.nights,
+              date: shortDate(best.cheapest.departure),
+              operator: operatorName(best.cheapest.source),
+              pax: best.cheapest.pax,
+            })}
           </Typography>
         </Stack>
       )}
@@ -109,7 +114,7 @@ export const CheapestResorts = ({
           width="100%"
           height={height}
           role="img"
-          aria-label={`Cheapest resorts right now, ${levels.length} resorts`}
+          aria-label={t("aria", { count: levels.length })}
         >
           <g transform={`translate(${MARGIN.left}, ${MARGIN.top})`}>
             <AxisLeftBand scale={yScale} labels={labels} maxChars={16} />
@@ -132,11 +137,16 @@ export const CheapestResorts = ({
                         <>
                           <strong>{bidi(level.resort)}</strong> · {bidi(level.country)}
                           <br />
-                          Cheapest: <strong>{eur(level.cheapest.total)}</strong> total for{" "}
-                          {level.cheapest.nights} nights
+                          {t.rich("tipCheapest", {
+                            price: eur(level.cheapest.total),
+                            nights: level.cheapest.nights,
+                            b: (chunks) => <strong>{chunks}</strong>,
+                          })}
                           <br />
-                          {operatorName(level.cheapest.source)} · departs{" "}
-                          {shortDate(level.cheapest.departure)}
+                          {t("tipDeparts", {
+                            operator: operatorName(level.cheapest.source),
+                            date: shortDate(level.cheapest.departure),
+                          })}
                           {level.cheapest.hotel ? (
                             <>
                               <br />
@@ -145,8 +155,11 @@ export const CheapestResorts = ({
                           ) : null}
                           <br />
                           <span style={{ color: colors.inkSecondary }}>
-                            {eur(level.cheapestPerNight)}/night, typical here{" "}
-                            {eur(level.typicalPerNight)}/night · {level.n} offers
+                            {t("tipTypical", {
+                              price: eur(level.cheapestPerNight),
+                              typical: eur(level.typicalPerNight),
+                              count: level.n,
+                            })}
                           </span>
                         </>
                       ),
@@ -207,7 +220,7 @@ export const CheapestResorts = ({
                     fontSize={10.5}
                     fill={colors.muted}
                   >
-                    {level.cheapest.nights} nights
+                    {t("nights", { count: level.cheapest.nights })}
                   </motion.text>
                 </g>
               );
@@ -219,7 +232,7 @@ export const CheapestResorts = ({
               y={innerHeight}
               tickCount={innerWidth < 420 ? 3 : 5}
               format={((v: number) => eur(v)) as never}
-              label="Total booking cost, per night"
+              label={t("axis")}
             />
           </g>
         </svg>

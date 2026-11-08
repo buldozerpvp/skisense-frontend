@@ -1,0 +1,39 @@
+{
+  "tagline": "Comparez les voyagistes de séjours au ski en un coup d’œil",
+  "logoAlt": "Logo {name}",
+  "subtitle": "Suivi des prix du ski",
+  "allBrands": "Tous les voyagistes",
+  "analytics": "Analyses",
+  "analyticsAria": "Analyse des prix",
+  "themeToLight": "Passer en mode clair",
+  "themeToDark": "Passer en mode sombre",
+  "nav": {
+    "main": "Navigation principale",
+    "offers": "Offres",
+    "brands": "Voyagistes"
+  },
+  "hero": {
+    "overline": "Veille tarifaire alpine",
+    "title": "Chaque semaine de ski, <accent>une seule grille de prix</accent>.",
+    "lead": "{name} relève chaque nuit les tarifs des voyagistes pour vous montrer le vrai coût d’un séjour — et les semaines qui baissent.",
+    "offersTracked": "Offres suivies",
+    "resorts": "Stations",
+    "operatorsLive": "Voyagistes actifs",
+    "operatorsValue": "{live, number} sur {total, number}",
+    "cheapestWeek": "Semaine la moins chère"
+  },
+  "home": {
+    "brandsTitle": "Voyagistes",
+    "brandsSubtitle": "Choisissez un voyagiste pour voir ses propres prix, ou parcourez toutes les offres ci-dessous.",
+    "offersTitle": "Toutes les offres",
+    "offersSubtitle": "Chaque départ suivi, avec un lien vers la page du voyagiste. Filtrez par station, hôtel, pays, durée ou date — et enregistrez la vue."
+  },
+  "analyticsPage": {
+    "title": "Analyse des prix",
+    "subtitle": "Chaque offre suivie rejouée sur les nuits de collecte, puis le prix actuel d’une semaine de ski et le moment où chaque voyagiste est le moins cher."
+  },
+  "footer": {
+    "about": "{name} — les prix des séjours au ski, comparés entre voyagistes.",
+    "refresh": "Données actualisées chaque jour à 02:00 (heure d’Israël)."
+  }
+}

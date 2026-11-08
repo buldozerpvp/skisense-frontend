@@ -1,0 +1,54 @@
+{
+  "logoAlt": "{name} logo",
+  "taglines": {
+    "clubmed": "All-inclusive ski resorts across the Alps",
+    "skideal": "Ski packages from Israel — mixed trip lengths",
+    "pingwin": "Ski holidays from Israel — per-person from-prices",
+    "issta": "Flight-and-hotel ski packages from Tel Aviv",
+    "belambra": "French mountain clubs — Saturday-to-Saturday weeks",
+    "ofir-tours": "Curated ski deals from Israel"
+  },
+  "liveData": "Live data",
+  "comingSoon": "Coming soon",
+  "pageTitle": "Brands",
+  "pageSubtitle": "Pick an operator to see its own prices.",
+  "stats": {
+    "pricedDates": "{count, plural, one {priced date} other {priced dates}}",
+    "properties": "{count, plural, one {property} other {properties}}",
+    "average": "average",
+    "nights": "nights",
+    "lastUpdated": "last updated"
+  },
+  "noPricesTitle": "No prices collected yet",
+  "noPricesBody": "The collector for {name} is in place, but it hasn’t stored a snapshot yet. Its offers, charts and history appear here as soon as one lands — the nightly run is at 02:00.",
+  "offersTitle": "{name} offers",
+  "offersSubtitle": "Same filters and saved views as the main table. Every row links out to the operator’s own page.",
+  "comingSoonBody": "We’re still wiring up {name}’s prices. As soon as the first snapshot lands, its offers appear here and in the combined table.",
+  "backToAll": "Back to all brands",
+  "screen": {
+    "back": "Back to brands",
+    "offers": "Offers",
+    "resorts": "{count, plural, one {# resort} other {# resorts}}",
+    "cheapest": "Cheapest",
+    "overnight": "Overnight",
+    "median": "median",
+    "search": "Search {name} offers",
+    "cheapestFirst": "Cheapest first",
+    "countOf": "{shown, number} of {total, number}",
+    "empty": "No prices collected for {name} yet.",
+    "noMatch": "{name} has {count, plural, one {# offer} other {# offers}}, but none match your search and filters.",
+    "showMore": "Show {count, number} more"
+  },
+  "list": {
+    "subtitle": "{count, plural, one {# operator} other {# operators}}, collected at 02:00 every night.",
+    "search": "Search brands, resorts or hotels",
+    "matching": "{matching, number} of {total, number} brands match",
+    "allOperators": "All operators",
+    "offers": "{count, plural, one {# offer} other {# offers}}",
+    "loading": "Loading…",
+    "noMatch": "No offers match",
+    "countMatch": "{count, number} of {total, number} match",
+    "fromPrice": "from {price}",
+    "median": "{value} median"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "board": {
+    "label": {
+      "room-only": "Room only",
+      "breakfast": "Breakfast",
+      "half-board": "Half board",
+      "full-board": "Full board",
+      "all-inclusive": "All inclusive",
+      "unknown": "Board not stated"
+    },
+    "detail": {
+      "room-only": "No meals — you eat out or cook.",
+      "breakfast": "Breakfast each morning. Lunch and dinner are on you.",
+      "half-board": "Breakfast and dinner. Lunch on the mountain is extra.",
+      "full-board": "Breakfast, lunch and dinner.",
+      "all-inclusive": "All meals plus drinks through the day.",
+      "unknown": "The operator doesn't say which meals are in this price."
+    },
+    "unknownShort": "meals ?",
+    "notStated": "The operator does not state the board on this offer."
+  },
+  "room": {
+    "label": "{pax, plural, =1 {Single} =2 {Double} other {Room for #}}",
+    "short": "{pax, plural, =1 {single} =2 {double} other {#-bed}}"
+  },
+  "flight": {
+    "included": "Flights included",
+    "land-only": "Accommodation only",
+    "unknown": "Not stated"
+  },
+  "inclusions": {
+    "item": {
+      "flights": "Flights",
+      "flightsFrom": "Flights from {place}",
+      "transfers": "Airport transfers",
+      "liftPass": "Lift pass"
+    },
+    "state": {
+      "yes": "Included",
+      "no": "Not included",
+      "varies": "Varies"
+    },
+    "note": {
+      "issta": "Flights from Tel Aviv, transfers and a lift pass are in the price.",
+      "clubmed": "All-inclusive: flights from Tel Aviv, transfers, 6-day lift pass, meals, drinks and lessons. Equipment hire is extra.",
+      "pingwin": "Flight and transfers included. Some departures leave from Haifa, and the lift pass is not in every package.",
+      "skideal": "Flight and transfers included — the operator never states which airport it leaves from.",
+      "ofir-tours": "Transfers included. Flights only on their full packages — this price may be land only.",
+      "belambra": "Accommodation only — a French domestic product, no flights or transfers. Some boards add the lift pass.",
+      "unknown": "We have not established what this price includes."
+    },
+    "evidence": {
+      "issta": "issta.co.il/ski FAQ, and DepartureCode=TLV on every option in their own API",
+      "clubmed": "clubmed.co.il calendar priced with and without departureCity=TLV",
+      "pingwin": "pingwin.co.il package pages, “המחיר כולל” section",
+      "skideal": "skideal.co.il “הרכב החבילה” list on each /site/ and /hotel/ page",
+      "ofir-tours": "ophirtours.co.il listing tags and ski FAQ wording",
+      "belambra": "belambra.com ski listing legend and board codes",
+      "offerPage": "this offer's own page on the operator's site"
+    },
+    "airport": {
+      "TLV": "Tel Aviv",
+      "HFA": "Haifa"
+    },
+    "either": "{first} or {second}",
+    "withCode": "{city} ({code})"
+  },
+  "propertyType": {
+    "hotel": "Hotel",
+    "club": "Club",
+    "apartment": "Apartment",
+    "chalet": "Chalet"
+  },
+  "sort": {
+    "cheapest": "Cheapest",
+    "dearest": "Most expensive",
+    "drop": "Biggest drop",
+    "soonest": "Soonest"
+  },
+  "status": {
+    "green": "Best price",
+    "orange": "Limited",
+    "default": "Standard"
+  },
+  "units": {
+    "nights": "{count, plural, one {# night} other {# nights}}",
+    "nightsShort": "{count}n",
+    "people": "{count, plural, one {# person} other {# people}}"
+  },
+  "table": {
+    "column": {
+      "brand": "Operator",
+      "resort": "Resort",
+      "hotel": "Hotel",
+      "country": "Country",
+      "dates": "Dates",
+      "nights": "Nights",
+      "type": "Type",
+      "pax": "People",
+      "total": "Total",
+      "each": "Each",
+      "eachFor": "Each (÷{party})",
+      "change": "Since first seen",
+      "board": "Meals",
+      "flights": "Package",
+      "status": "Status"
+    },
+    "forPax": "for {count}",
+    "each": "each",
+    "watched": "{count, plural, one {# night watched} other {# nights watched}}",
+    "notWatched": "Not seen on an earlier night yet.",
+    "openTitle": "Open this offer on the operator's site",
+    "openAria": "Open {name} on the operator's site",
+    "rowAria": "Open {name}, departing {date}",
+    "filterPlaceholder": "Filter",
+    "endlessScroll": "Endless scroll",
+    "pages": "Pages",
+    "travelling": "Travelling",
+    "anySize": "Any size ({count})",
+    "partyOption": "{people} ({count})",
+    "noPartySize": "No operator sells a package for {party, plural, one {# person} other {# people}} right now — try another party size.",
+    "noMatches": "No offers match these filters — try clearing them or widening the date range.",
+    "searchPlaceholder": "Search resort, hotel, country…",
+    "filters": "Filters"
+  },
+  "sparkline": {
+    "label": "{count, plural, one {# night watched} other {# nights watched}}, latest {price}"
+  },
+  "screen": {
+    "searchPlaceholder": "Search resort or hotel",
+    "sortedFirst": "{sort} first",
+    "countOf": "{visible} of {total}",
+    "offerCount": "{count, plural, one {# offer} other {# offers}}",
+    "loadError": "Could not reach the price data. Pull down to retry, or check that the collector has uploaded tonight.",
+    "noMatchQuery": "Nothing matches “{query}” with these filters.",
+    "noMatch": "Nothing matches with these filters.",
+    "hiddenMatches": "{count, plural, one {# more match} other {# more match}} “{query}”",
+    "hiddenExplain": "Your filters are hiding them. Clear the filters to see every match, or edit them to let some back in.",
+    "searchAll": "Search all {count}",
+    "editFilters": "Edit filters",
+    "showMore": "Show {count} more"
+  },
+  "chips": {
+    "resorts": "{count, plural, one {# resort} other {# resorts}}",
+    "hotels": "{count, plural, one {# hotel} other {# hotels}}",
+    "countries": "{count, plural, one {# country} other {# countries}}",
+    "operators": "{count, plural, one {# operator} other {# operators}}",
+    "noType": "No type",
+    "from": "from {date}",
+    "to": "to {date}",
+    "upTo": "up to {price}",
+    "eachUpTo": "≤ {price} each",
+    "dropped": "Dropped",
+    "rose": "Rose",
+    "newToday": "New today"
+  },
+  "row": {
+    "aboutResort": "About {resort}"
+  }
+}

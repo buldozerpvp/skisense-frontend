@@ -919,6 +919,58 @@ until consecutive ones share at least half their offers (`MIN_IDENTITY_OVERLAP`)
 which is why it shows ten nights and not sixteen. Re-running a backfill over
 the whole of `data/` would heal it properly.
 
+## Languages
+
+The site speaks English, Hebrew, Russian, French, Spanish, Portuguese and
+Catalan through next-intl, with no
+locale in the URL: the language lives in the `NEXT_LOCALE` cookie.
+
+- **First visit.** `proxy.ts` sees no cookie and asks `i18n/detectLocale.ts`.
+  The country comes from a hosting header (`x-vercel-ip-country`,
+  `cf-ipcountry`, CloudFront) when there is one, otherwise from a lookup of the
+  visitor's IP (api.country.is, then ipapi.co, 900 ms each, cached per IP).
+  On localhost the visitor's IP is private, so it looks up the machine's own
+  public address — which is the visitor's. Israel → Hebrew; Russia, Belarus,
+  Kazakhstan, Kyrgyzstan → Russian; France, Monaco, Luxembourg → French;
+  Andorra → Catalan; Spain and Spanish-speaking Latin America → Spanish;
+  Portugal, Brazil, Angola, Mozambique, Cape Verde → Portuguese;
+  anywhere else → English. If every lookup fails it falls back to the
+  browser's Accept-Language, then English. The answer is written to the cookie
+  so the lookup happens once per visitor, and passed to the same request in
+  the `x-skisense-locale` header because the new cookie isn't visible until
+  the next one.
+- **Switching.** The language button left of Analytics (desktop and phone)
+  writes the cookie and reloads. A reload, not a router refresh, because the
+  model caches (WeakMaps keyed by data identity) and the emotion cache would
+  otherwise keep the old language's strings and direction.
+- **Messages.** `messages/<locale>/<namespace>.json`, one namespace per area
+  (common, shell, offers, filters, offerDetail, resorts, analytics, brands).
+  Keys are type-checked against the English files (`global.d.ts`), so a typo
+  or a key missing from English fails `tsc`. The other three locales must
+  carry the same keys. Plurals are ICU: Russian needs one/few/many/other.
+  Library code never translates: it takes a typed translator
+  (`OffersT`) or returns ids, and `useOfferLabels()` is the one place board,
+  room, flight, inclusion, property-type and sort labels come from.
+- **Not translated:** operator names, resort and hotel names from the data.
+  Resort blurbs are translated per resort id (`resorts.blurbs.<id>`), falling
+  back to the catalogue's English.
+- **Hebrew is right-to-left.** `<html dir>` follows the locale, the MUI theme
+  gets `direction: "rtl"`, and emotion runs `stylis-plugin-rtl`, which mirrors
+  every left/right in `sx` automatically — never hand-flip an `sx` value. CSS
+  modules and globals.css are not mirrored, so they use logical properties.
+  Two exceptions on purpose: SVG charts and the Leaflet map stay
+  left-to-right (`[dir="rtl"] svg` in globals.css), and anything positioned
+  from chart geometry (the chart tooltip, the swarm canvas) sets left/top in
+  the inline `style`, which the plugin doesn't touch. Signed numbers (+3.2%,
+  −€40) are wrapped in an LTR isolate (`ltr()`) or the sign jumps to the far
+  end in Hebrew. Date ranges use ← in Hebrew.
+- **The table's own controls** come from Material React Table's locale
+  packs; it has none for Catalan, so Catalan uses the Spanish pack.
+- **Fonts.** Heebo follows Inter in the stack for Hebrew glyphs; Inter covers
+  Cyrillic.
+- **Search** keeps Latin, Hebrew and Cyrillic letters, so a Russian query is
+  no longer stripped to nothing.
+
 ## Rules the code no longer states out loud
 
 These used to live as comments above the functions that enforce them. The
@@ -964,11 +1016,12 @@ run in FSI…PDI; truncation measures the bare text and puts the isolates back,
 because a truncated Hebrew name with no isolate causes the exact scrambling
 the wrapper exists to prevent.
 
-**Dates are built and parsed in UTC, and formatted en-GB.** A stay that
-crosses a daylight-saving change, assembled by adding days to a local date,
-comes home an hour early and prints the day before. The locale is pinned
-because the operators publish day-first dates: letting the visitor's locale
-decide would turn "14 Feb" into "Feb 14" on some screens and not others.
+**Dates are built and parsed in UTC, and formatted in the page's language.**
+A stay that crosses a daylight-saving change, assembled by adding days to a
+local date, comes home an hour early and prints the day before. Every date and
+number goes through `shared/format/formatters.ts`, which picks the Intl locale
+from the active language (en-GB for English, so it stays day-first) and pins
+the time zone to UTC. Nothing outside that file names a locale.
 
 **The market index is a chained matched basket, not an average.** Averaging
 every offer measures which offers exist: when the cheap departures sell out

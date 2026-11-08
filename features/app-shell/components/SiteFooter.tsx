@@ -1,9 +1,11 @@
+import { getTranslations } from "next-intl/server";
 import { Box, Container, Stack, Typography } from "@mui/material";
 import AcUnitRoundedIcon from "@mui/icons-material/AcUnitRounded";
 import { APP_NAME } from "@/features/app-shell/constants";
 import { COLORS } from "@/shared/design/tokens";
 
-export const SiteFooter = () => {
+export const SiteFooter = async () => {
+  const t = await getTranslations("shell");
   return (
     <Box
       component="footer"
@@ -19,11 +21,11 @@ export const SiteFooter = () => {
           <Stack direction="row" spacing={1} alignItems="center">
             <AcUnitRoundedIcon fontSize="small" sx={{ color: COLORS.skySoft }} />
             <Typography variant="body2" color="text.secondary">
-              {APP_NAME} — ski holiday prices, compared across operators.
+              {t("footer.about", { name: APP_NAME })}
             </Typography>
           </Stack>
           <Typography variant="caption" color="text.secondary">
-            Snapshots refresh daily at 02:00 (Israel time).
+            {t("footer.refresh")}
           </Typography>
         </Stack>
       </Container>

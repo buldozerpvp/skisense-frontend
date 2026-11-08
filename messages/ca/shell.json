@@ -1,0 +1,39 @@
+{
+  "tagline": "Compara d’un cop d’ull les marques de vacances d’esquí",
+  "logoAlt": "Logotip de {name}",
+  "subtitle": "Seguiment de preus d’esquí",
+  "allBrands": "Totes les marques",
+  "analytics": "Anàlisi",
+  "analyticsAria": "Anàlisi de preus",
+  "themeToLight": "Canvia al tema clar",
+  "themeToDark": "Canvia al tema fosc",
+  "nav": {
+    "main": "Principal",
+    "offers": "Ofertes",
+    "brands": "Marques"
+  },
+  "hero": {
+    "overline": "Intel·ligència de preus alpina",
+    "title": "Cada setmana d’esquí, <accent>una sola llista de preus</accent>.",
+    "lead": "{name} captura cada nit els preus dels operadors perquè vegis el que costen realment unes vacances i quines setmanes s’abarateixen.",
+    "offersTracked": "Ofertes seguides",
+    "resorts": "Estacions",
+    "operatorsLive": "Operadors actius",
+    "operatorsValue": "{live, number} de {total, number}",
+    "cheapestWeek": "Setmana més barata"
+  },
+  "home": {
+    "brandsTitle": "Marques",
+    "brandsSubtitle": "Tria un operador per veure’n els preus, o consulta-ho tot a continuació.",
+    "offersTitle": "Totes les ofertes",
+    "offersSubtitle": "Totes les sortides seguides, amb un enllaç a la pàgina de cada operador. Filtra per estació, hotel, país, durada de l’estada o data, i desa la vista."
+  },
+  "analyticsPage": {
+    "title": "Anàlisi de preus",
+    "subtitle": "Totes les ofertes seguides, reproduïdes al llarg de les nits en què es van recollir; després, quant costa ara una setmana d’esquí i quan és més barat cada operador."
+  },
+  "footer": {
+    "about": "{name}: preus de vacances d’esquí comparats entre operadors.",
+    "refresh": "Les captures s’actualitzen cada dia a les 02:00 (hora d’Israel)."
+  }
+}

@@ -2,9 +2,11 @@
 
 import { useMemo } from "react";
 import { Box } from "@mui/material";
+import { useTranslations } from "next-intl";
 import { line } from "d3-shape";
 import { extent } from "d3-array";
 import { useChartColors, changeColor } from "@/shared/charts/lib/palette";
+import { eur } from "@/shared/format/formatters";
 import {
   SPARKLINE_HEIGHT_PX,
   SPARKLINE_PADDING_PX,
@@ -18,6 +20,7 @@ export interface SparklinePoint {
 
 export const PriceSparkline = ({ points, movePct }: { points: SparklinePoint[]; movePct: number | null }) => {
   const colors = useChartColors();
+  const t = useTranslations("offers");
 
   const path = useMemo(() => {
     if (points.length < 2) return "";
@@ -44,7 +47,7 @@ export const PriceSparkline = ({ points, movePct }: { points: SparklinePoint[]; 
       component="svg"
       width={SPARKLINE_WIDTH_PX}
       height={SPARKLINE_HEIGHT_PX}
-      aria-label={`${points.length} nights watched, latest €${Math.round(last.total).toLocaleString()}`}
+      aria-label={t("sparkline.label", { count: points.length, price: eur(Math.round(last.total)) })}
       role="img"
       sx={{ display: "block", overflow: "visible" }}
     >

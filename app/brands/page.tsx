@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { Box, Container } from "@mui/material";
 import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
 import { SectionHeading } from "@/features/app-shell/components/SectionHeading";
@@ -5,7 +6,8 @@ import { BrandTileGrid } from "@/features/brands/components/BrandTileGrid";
 import { Responsive } from "@/features/app-shell/components/Responsive";
 import { BrandsScreen } from "@/features/brands/components/BrandsScreen";
 
-const BrandsPage = () => {
+const BrandsPage = async () => {
+  const t = await getTranslations("brands");
   return (
     <Responsive
       mobile={<BrandsScreen />}
@@ -14,8 +16,8 @@ const BrandsPage = () => {
           <Box component="section">
             <SectionHeading
               icon={<StorefrontRoundedIcon fontSize="small" />}
-              title="Brands"
-              subtitle="Pick an operator to see its own prices."
+              title={t("pageTitle")}
+              subtitle={t("pageSubtitle")}
             />
             <BrandTileGrid />
           </Box>

@@ -2,6 +2,7 @@
 
 import { Box, Stack } from "@mui/material";
 import { useEffect, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import TableRowsRoundedIcon from "@mui/icons-material/TableRowsRounded";
 import { Alert, AlertTitle } from "@mui/material";
 import { useLatestOffers } from "@/features/prices/hooks/usePrices";
@@ -11,9 +12,16 @@ import { useOffersBrowsing } from "@/features/offers/hooks/useOffersBrowsing";
 import { getBrand } from "@/features/brands/constants";
 import { BrandAnalytics } from "@/features/analytics/components/BrandAnalytics";
 import { BrandHero, type BrandStat } from "@/features/brands/components/BrandHero";
+import { count, eur, shortDate } from "@/shared/format/formatters";
+import type { AppMessages } from "@/i18n/englishMessages";
 
-export const BrandOffers = ({ slug, tagline }: { slug: string; tagline?: string }) => {
+type TaglineSlug = keyof AppMessages["brands"]["taglines"];
+
+export const BrandOffers = ({ slug }: { slug: string }) => {
+  const t = useTranslations("brands");
   const brand = getBrand(slug);
+  const taglineKey = `taglines.${slug as TaglineSlug}` as const;
+  const tagline = t.has(taglineKey) ? t(taglineKey) : undefined;
   const { data, isLoading } = useLatestOffers();
   const source = useMemo(() => data?.find((s) => s.source === slug), [data, slug]);
   const setSelectedBrands = useOffersBrowsing((s) => s.setSelectedBrands);
@@ -25,15 +33,16 @@ export const BrandOffers = ({ slug, tagline }: { slug: string; tagline?: string 
       (a, b) => a - b
     );
 
+    const properties = new Set(rows.map((r) => r.resort)).size;
     const list: BrandStat[] = [
-      { value: String(rows.length), label: "priced dates" },
-      { value: String(new Set(rows.map((r) => r.resort)).size), label: "properties" },
-      { value: `€${Math.round(avgPrice).toLocaleString()}`, label: "average" },
+      { value: count(rows.length), label: t("stats.pricedDates", { count: rows.length }) },
+      { value: count(properties), label: t("stats.properties", { count: properties }) },
+      { value: eur(Math.round(avgPrice)), label: t("stats.average") },
     ];
-    if (nights.length > 0) list.push({ value: nights.join(" / "), label: "nights" });
-    if (source?.day) list.push({ value: source.day, label: "last updated" });
+    if (nights.length > 0) list.push({ value: nights.join(" / "), label: t("stats.nights") });
+    if (source?.day) list.push({ value: shortDate(source.day), label: t("stats.lastUpdated") });
     return list;
-  }, [source]);
+  }, [source, t]);
 
   useEffect(() => {
     setSelectedBrands([slug]);
@@ -47,10 +56,8 @@ export const BrandOffers = ({ slug, tagline }: { slug: string; tagline?: string 
       <Stack spacing={4}>
         <BrandHero brand={brand} slug={slug} tagline={tagline} stats={stats} />
         <Alert severity="info" variant="outlined">
-          <AlertTitle>No prices collected yet</AlertTitle>
-          The collector for {brand?.name ?? slug} is in place, but it hasn&apos;t stored a snapshot
-          yet. Its offers, charts and history appear here as soon as one lands — the nightly run is
-          at 02:00.
+          <AlertTitle>{t("noPricesTitle")}</AlertTitle>
+          {t("noPricesBody", { name: brand?.name ?? slug })}
         </Alert>
       </Stack>
     );
@@ -63,8 +70,8 @@ export const BrandOffers = ({ slug, tagline }: { slug: string; tagline?: string 
       <Box component="section">
         <SectionHeading
           icon={<TableRowsRoundedIcon fontSize="small" />}
-          title={`${brand?.name ?? slug} offers`}
-          subtitle="Same filters and saved views as the main table. Every row links out to the operator's own page."
+          title={t("offersTitle", { name: brand?.name ?? slug })}
+          subtitle={t("offersSubtitle")}
         />
         <OffersTable />
       </Box>

@@ -1,10 +1,12 @@
+import { getTranslations } from "next-intl/server";
 import { Box, Container } from "@mui/material";
 import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
 import { SectionHeading } from "@/features/app-shell/components/SectionHeading";
 import { Responsive } from "@/features/app-shell/components/Responsive";
 import { AnalyticsPane } from "@/features/analytics/components/AnalyticsPane";
 
-const AnalyticsPage = () => {
+const AnalyticsPage = async () => {
+  const t = await getTranslations("shell");
   return (
     <Responsive
       mobile={
@@ -26,8 +28,8 @@ const AnalyticsPage = () => {
           <Box component="section">
             <SectionHeading
               icon={<InsightsRoundedIcon fontSize="small" />}
-              title="Price analytics"
-              subtitle="Every tracked offer replaying across the nights it was collected, then what a ski week costs right now and when each operator is cheapest."
+              title={t("analyticsPage.title")}
+              subtitle={t("analyticsPage.subtitle")}
             />
             <AnalyticsPane />
           </Box>

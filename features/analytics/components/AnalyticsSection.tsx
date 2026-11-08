@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { MenuItem, Stack, TextField, Typography } from "@mui/material";
+import { useTranslations } from "next-intl";
 import { useAllOffers } from "@/features/prices/hooks/usePrices";
 import { useOffersBrowsing } from "@/features/offers/hooks/useOffersBrowsing";
 import { useSnapshotCursor } from "@/features/analytics/hooks/useSnapshotCursor";
@@ -12,6 +13,7 @@ import { SnapshotScrubber } from "@/features/analytics/components/SnapshotScrubb
 import { ALL_RESORTS, CHEAPEST_RESORT_ROWS } from "@/features/analytics/constants";
 
 export const AnalyticsSection = () => {
+  const t = useTranslations("analytics.section");
   const { data: history, isFetching } = useAllOffers();
 
   const selectedBrands = useOffersBrowsing((s) => s.selectedBrands);
@@ -54,12 +56,12 @@ export const AnalyticsSection = () => {
         <TextField
           select
           size="small"
-          label="Resort"
+          label={t("resort")}
           value={resort}
           onChange={(event) => setResort(event.target.value)}
           sx={{ minWidth: 220 }}
         >
-          <MenuItem value={ALL_RESORTS}>All resorts</MenuItem>
+          <MenuItem value={ALL_RESORTS}>{t("allResorts")}</MenuItem>
           {resorts.map((name) => (
             <MenuItem key={name} value={name}>
               {name}
@@ -72,8 +74,7 @@ export const AnalyticsSection = () => {
           color="text.secondary"
           sx={{ maxWidth: 440, textAlign: { xs: "left", sm: "right" } }}
         >
-          {model.offers.length.toLocaleString("en-GB")} bookings on sale · prices are booking
-          totals, compared per night
+          {t("summary", { count: model.offers.length })}
         </Typography>
       </Stack>
 

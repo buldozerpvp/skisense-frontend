@@ -14,6 +14,7 @@ import {
   type SelectChangeEvent,
 } from "@mui/material";
 import type { MRT_Column, MRT_RowData } from "material-react-table";
+import { useTranslations } from "next-intl";
 import { matchesQuery } from "@/features/offers/lib/offerSearch";
 import { OPTIONS_BEFORE_A_SEARCH_BOX_HELPS } from "@/features/offers/filtering/constants";
 
@@ -36,6 +37,7 @@ export const MultiSelectFilter = <T extends MRT_RowData,>({
   searchThreshold?: number;
   value?: unknown;
 }) => {
+  const t = useTranslations("filters");
   const raw = column.getFilterValue() as string[] | undefined;
   const selected = raw ?? options.map((o) => o.value);
   const [search, setSearch] = useState("");
@@ -54,12 +56,12 @@ export const MultiSelectFilter = <T extends MRT_RowData,>({
 
   const summary =
     selected.length === options.length
-      ? "All"
+      ? t("all")
       : selected.length === 0
-        ? "None"
+        ? t("none")
         : selected.length === 1
-          ? (options.find((o) => o.value === selected[0])?.label ?? "1 selected")
-          : `${selected.length} of ${options.length}`;
+          ? (options.find((o) => o.value === selected[0])?.label ?? t("oneSelected"))
+          : t("nOfTotal", { selected: selected.length, total: options.length });
 
   return (
     <Select
@@ -91,7 +93,7 @@ export const MultiSelectFilter = <T extends MRT_RowData,>({
           data-testid="filter-all"
           onClick={() => column.setFilterValue(undefined)}
         >
-          All
+          {t("all")}
         </Button>
         <Button
           size="small"
@@ -100,7 +102,7 @@ export const MultiSelectFilter = <T extends MRT_RowData,>({
           data-testid="filter-none"
           onClick={() => column.setFilterValue([])}
         >
-          None
+          {t("none")}
         </Button>
       </ListSubheader>
 
@@ -109,7 +111,7 @@ export const MultiSelectFilter = <T extends MRT_RowData,>({
           <TextField
             size="small"
             fullWidth
-            placeholder="Search"
+            placeholder={t("search")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -127,7 +129,7 @@ export const MultiSelectFilter = <T extends MRT_RowData,>({
 
       {open && visible.length === 0 && (
         <MenuItem disabled dense>
-          <ListItemText primary="No matches" primaryTypographyProps={{ fontSize: 13 }} />
+          <ListItemText primary={t("noMatches")} primaryTypographyProps={{ fontSize: 13 }} />
         </MenuItem>
       )}
     </Select>

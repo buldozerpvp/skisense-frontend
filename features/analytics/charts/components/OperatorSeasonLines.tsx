@@ -5,6 +5,7 @@ import { Box, Stack, Typography } from "@mui/material";
 import { scaleLog, scaleUtc } from "d3-scale";
 import { line } from "d3-shape";
 import { motion } from "framer-motion";
+import { useFormatter, useTranslations } from "next-intl";
 import { AxisBottom, AxisLeft } from "@/shared/charts/components/Axes";
 import { ChartCard, type TableColumn } from "@/shared/charts/components/ChartCard";
 import { ChartTooltip, type TooltipState } from "@/shared/charts/components/ChartTooltip";
@@ -20,8 +21,6 @@ import {
   SEASON_LINE_WIDTH_PX,
   SEASON_TICK_LADDER,
 } from "@/features/analytics/constants";
-
-const MONTH = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
 
 interface WeekPoint {
   week: string;
@@ -96,6 +95,8 @@ export const OperatorSeasonLines = ({
   seasons: OperatorSeason[];
   isFetching: boolean;
 }) => {
+  const t = useTranslations("analytics.seasons");
+  const format = useFormatter();
   const colors = useChartColors();
   const { ref, width } = useChartDimensions(760);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
@@ -152,7 +153,7 @@ export const OperatorSeasonLines = ({
   );
 
   const tableColumns: TableColumn<(typeof tableRows)[number]>[] = [
-    { header: "Departing week of", render: (row) => shortDate(row.week) },
+    { header: t("colWeek"), render: (row) => shortDate(row.week) },
     ...seasons.map((season) => ({
       header: season.brandName,
       numeric: true,
@@ -165,10 +166,10 @@ export const OperatorSeasonLines = ({
 
   return (
     <ChartCard
-      title="When each operator is cheapest"
-      subtitle="One line per operator, following the cheapest night it sells for each departure week. Where a line dives is that operator's bargain week; where two cross, the cheapest name in the market changes hands. Priced per night on the whole booking so a long weekend can't look cheap just for being short."
+      title={t("title")}
+      subtitle={t("subtitle")}
       isEmpty={seasons.length === 0 || weeks.length < 2}
-      emptyMessage="Not enough departures collected to draw a season yet"
+      emptyMessage={t("empty")}
       isFetching={isFetching}
       tableRows={tableRows}
       tableColumns={tableColumns}
@@ -182,7 +183,7 @@ export const OperatorSeasonLines = ({
               width={innerWidth}
               y={innerHeight}
               tickCount={7}
-              format={(value) => MONTH.format(value as unknown as Date)}
+              format={(value) => format.dateTime(value as unknown as Date, { month: "short", timeZone: "UTC" })}
             />
 
             {seasons.map((season) => (
@@ -218,7 +219,7 @@ export const OperatorSeasonLines = ({
                   content: (
                     <Stack spacing={0.5}>
                       <Typography variant="caption" fontWeight={700}>
-                        Departing week of {shortDate(week)}
+                        {t("weekOf", { date: shortDate(week) })}
                       </Typography>
                       {quotes.map((quote) => (
                         <Stack key={quote.season.source} direction="row" spacing={1} alignItems="center">
@@ -257,7 +258,7 @@ export const OperatorSeasonLines = ({
                 {season.brandName}
               </Typography>
               <Typography variant="caption" className="tabular" sx={{ color: colors.muted }}>
-                from {eur(Math.round(season.cheapest))}
+                {t("from", { price: eur(Math.round(season.cheapest)) })}
               </Typography>
             </Stack>
           ))}

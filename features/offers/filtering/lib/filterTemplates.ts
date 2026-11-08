@@ -11,6 +11,8 @@ export interface FilterTemplate {
 const TEMPLATES_KEY = "skisense.offers.templates.v1";
 const ACTIVE_KEY = "skisense.offers.activeTemplate.v1";
 
+export type BuiltInTemplateName = "franceWeek";
+
 export const COUNTRY_FRANCE = "צרפת";
 
 export const upcomingSeasonRange = (today = new Date()): [string, string] => {
@@ -23,7 +25,7 @@ export const buildBuiltInTemplates = (today = new Date()): FilterTemplate[] => {
   return [
     {
       id: "builtin:france-week",
-      name: "France · 7 nights · Jan–Mar (cheapest first)",
+      name: "franceWeek" satisfies BuiltInTemplateName,
       builtIn: true,
       sorting: [{ id: "priceEur", desc: false }],
       columnFilters: [

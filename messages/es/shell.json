@@ -1,0 +1,39 @@
+{
+  "tagline": "Compara agencias de viajes de esquí de un vistazo",
+  "logoAlt": "Logotipo de {name}",
+  "subtitle": "Rastreador de precios de esquí",
+  "allBrands": "Todas las marcas",
+  "analytics": "Análisis",
+  "analyticsAria": "Análisis de precios",
+  "themeToLight": "Cambiar a tema claro",
+  "themeToDark": "Cambiar a tema oscuro",
+  "nav": {
+    "main": "Principal",
+    "offers": "Ofertas",
+    "brands": "Marcas"
+  },
+  "hero": {
+    "overline": "Inteligencia de precios alpinos",
+    "title": "Todas las semanas de esquí, <accent>una sola lista de precios</accent>.",
+    "lead": "{name} registra cada noche los precios de los operadores para que veas cuánto cuesta realmente un viaje y qué semanas están bajando de precio.",
+    "offersTracked": "Ofertas seguidas",
+    "resorts": "Estaciones",
+    "operatorsLive": "Operadores activos",
+    "operatorsValue": "{live, number} de {total, number}",
+    "cheapestWeek": "Semana más barata"
+  },
+  "home": {
+    "brandsTitle": "Marcas",
+    "brandsSubtitle": "Elige un operador para ver sus precios o explora todo a continuación.",
+    "offersTitle": "Todas las ofertas",
+    "offersSubtitle": "Todas las salidas seguidas, con un enlace a la página de cada operador. Filtra por estación, hotel, país, duración de la estancia o fecha, y guarda la vista."
+  },
+  "analyticsPage": {
+    "title": "Análisis de precios",
+    "subtitle": "Todas las ofertas seguidas, reproducidas a lo largo de las noches en que se recopilaron; después, lo que cuesta ahora una semana de esquí y cuándo es más barato cada operador."
+  },
+  "footer": {
+    "about": "{name}: precios de viajes de esquí comparados entre operadores.",
+    "refresh": "Los datos se actualizan cada día a las 02:00 (hora de Israel)."
+  }
+}
