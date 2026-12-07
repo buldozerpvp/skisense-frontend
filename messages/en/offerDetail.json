@@ -38,5 +38,24 @@
     "range": "low {low} · high {high}",
     "showAll": "Show every night",
     "hideAll": "Hide every night"
+  },
+  "share": {
+    "button": "Share this offer",
+    "title": "Share this offer",
+    "text": "{hotel}, {resort} — {price} for {pax} with {brand}",
+    "native": "Share…",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "download": "Save image",
+    "close": "Close",
+    "explain": "The link opens this offer on SkiSense. The picture is the price as collected tonight."
+  },
+  "tags": {
+    "title": "Your search tags",
+    "explain": "Give this offer a tag of your own, then type it into search to open it straight away. Tags are saved on this device.",
+    "placeholder": "e.g. feb-trip",
+    "add": "Add",
+    "remove": "Remove tag {tag}",
+    "moved": "“{tag}” was on another offer and now points here."
   }
 }

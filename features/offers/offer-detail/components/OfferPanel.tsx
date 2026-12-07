@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Box, Dialog, Drawer, IconButton, Stack, Typography } from "@mui/material";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
+import IosShareRoundedIcon from "@mui/icons-material/IosShareRounded";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
 import { buildSeriesIndex, offerKey } from "@/features/analytics/lib/deriveSeries";
 import { useAllOffers } from "@/features/prices/hooks/usePrices";
@@ -23,6 +24,8 @@ import { BOARD_ICON } from "@/features/offers/inclusions/lib/board";
 import { HotelMap } from "@/features/resorts/hotels/components/HotelMap";
 import { changeColor, changeLabel } from "@/features/offers/components/OfferRow";
 import { OfferPriceHistory } from "@/features/offers/offer-detail/components/OfferPriceHistory";
+import { OfferTags } from "@/features/offers/offer-detail/components/OfferTags";
+import { ShareOfferDialog } from "@/features/offers/offer-detail/components/ShareOfferDialog";
 import { OFFER_MEDIA_HEIGHT_PX, OFFER_PANEL_WIDTH_PX, PANEL_TRANSITION_MS } from "@/features/offers/offer-detail/constants";
 
 export type OfferPanelSurface = "sheet" | "drawer";
@@ -44,6 +47,7 @@ export const OfferPanel = ({
   const rtl = useLocale() === "he";
   const labels = useOfferLabels();
   const history = useAllOffers();
+  const [sharing, setSharing] = useState<string | null>(null);
 
   const points = useMemo(() => {
     if (!offer || !history.data) return [];
@@ -303,6 +307,8 @@ export const OfferPanel = ({
               </Box>
             </Box>
           )}
+
+          <OfferTags key={offer.key} offerKey={offer.key} />
         </Box>
 
         <Box
@@ -344,7 +350,33 @@ export const OfferPanel = ({
             {offer.url ? t("openOn", { brand: offer.brandName }) : t("noLink")}
             {offer.url && <OpenInNewRoundedIcon sx={{ fontSize: 17 }} />}
           </Box>
+          <Box
+            component="button"
+            type="button"
+            onClick={() => setSharing(offer.key)}
+            sx={{
+              width: "100%",
+              minHeight: 44,
+              mt: 1,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 0.75,
+              borderRadius: `${RADIUS.pill}px`,
+              border: `1px solid ${COLORS.borderStrong}`,
+              bgcolor: "transparent",
+              color: COLORS.ink,
+              fontSize: 14,
+              fontWeight: 600,
+              fontFamily: "inherit",
+              cursor: "pointer",
+            }}
+          >
+            <IosShareRoundedIcon sx={{ fontSize: 17 }} />
+            {t("share.button")}
+          </Box>
         </Box>
+        {sharing === offer.key && <ShareOfferDialog offer={offer} onClose={() => setSharing(null)} />}
       </Stack>
     </Shell>
   );

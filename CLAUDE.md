@@ -431,6 +431,31 @@ drifted apart by the second change, so there is only one.
   returns `{}` for a row whose `original` has no `resortId`, so the header is
   not clickable and cannot open someone else's price.
 
+## Tags and sharing an offer
+
+- **A tag is a word you give an offer, and typing it into search opens it.**
+  `OfferTags` sits at the bottom of the panel; tags live in `localStorage`
+  (`OFFER_TAGS_STORAGE_KEY`) through the `useOfferTags` store, so they are
+  per device, not per account — there is no user to hang them on yet. A tag
+  is matched by its search skeleton (`tagId` is `searchKey`), so "Feb Trip"
+  and "feb-trip" are one tag. One tag points at one offer; adding it to a
+  second offer moves it and says so.
+- **The search waits `TAG_OPEN_SETTLE_MS` before opening**, on top of the
+  search box's own settle, so typing "bansko" past a tag called "ban" does
+  not snatch the panel open mid-word.
+- **Tags and links store the offer key but match on its booking identity.**
+  `Offer.key` ends in the price, which changes most nights; a tag keyed on
+  the exact key would die the first time the price moved. `findOfferByKey`
+  takes the exact key first and otherwise the cheapest offer with the same
+  `source|resortId|hotel|date|nights`.
+- **Share** sits under "Open on …". The card is drawn on a canvas
+  (`shareCard.ts`) at 1200×630, the size chat apps preview, in the brand
+  gradient with white text in both themes, like `BrandHero`. The link is
+  `/?offer=<key>`; `useOfferLink` opens it once the offers have loaded and
+  strips the parameter, so a reload doesn't reopen it. The native share
+  sheet (with the PNG attached where `canShare` allows files) only shows
+  where `navigator.share` exists; copy link and save image always do.
+
 ## One offer's price history
 
 Tapping an offer opens the sheet, and under the resort chips sits

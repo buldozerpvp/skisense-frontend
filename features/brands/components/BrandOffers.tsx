@@ -13,6 +13,7 @@ import { getBrand } from "@/features/brands/constants";
 import { BrandAnalytics } from "@/features/analytics/components/BrandAnalytics";
 import { BrandHero, type BrandStat } from "@/features/brands/components/BrandHero";
 import { count, eur, shortDate } from "@/shared/format/formatters";
+import { toIsoDay } from "@/features/analytics/lib/deriveSeries";
 import type { AppMessages } from "@/i18n/englishMessages";
 
 type TaglineSlug = keyof AppMessages["brands"]["taglines"];
@@ -40,7 +41,7 @@ export const BrandOffers = ({ slug }: { slug: string }) => {
       { value: eur(Math.round(avgPrice)), label: t("stats.average") },
     ];
     if (nights.length > 0) list.push({ value: nights.join(" / "), label: t("stats.nights") });
-    if (source?.day) list.push({ value: shortDate(source.day), label: t("stats.lastUpdated") });
+    if (source?.day) list.push({ value: shortDate(toIsoDay(source.day)), label: t("stats.lastUpdated") });
     return list;
   }, [source, t]);
 

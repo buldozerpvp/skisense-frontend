@@ -15,6 +15,7 @@ import { CountBar, SearchBar } from "@/features/offers/filtering/components/Offe
 import { FilterSheet } from "@/features/offers/filtering/components/FilterSheet";
 import { OfferRow, OfferRowSkeleton } from "@/features/offers/components/OfferRow";
 import { OfferPanel } from "@/features/offers/offer-detail/components/OfferPanel";
+import { useOfferShortcuts } from "@/features/offers/hooks/useOfferShortcuts";
 import { count, eur, ltr } from "@/shared/format/formatters";
 
 const PAGE = 40;
@@ -28,6 +29,7 @@ export const BrandScreen = ({ brand }: { brand: Brand }) => {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<Offer | null>(null);
+  useOfferShortcuts(filters.query, all, setOpen, { followLinks: false });
 
   const mine = useMemo(() => all.filter((offer) => offer.source === brand.slug), [all, brand.slug]);
   const visible = useMemo(() => filterOffers(mine, filters), [mine, filters]);

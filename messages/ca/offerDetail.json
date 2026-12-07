@@ -38,5 +38,24 @@
     "range": "mín. {low} · màx. {high}",
     "showAll": "Mostra totes les nits",
     "hideAll": "Amaga totes les nits"
+  },
+  "share": {
+    "button": "Comparteix aquesta oferta",
+    "title": "Comparteix aquesta oferta",
+    "text": "{hotel}, {resort} — {price} per a {pax} amb {brand}",
+    "native": "Comparteix…",
+    "copyLink": "Copia l’enllaç",
+    "copied": "Enllaç copiat",
+    "download": "Desa la imatge",
+    "close": "Tanca",
+    "explain": "L’enllaç obre aquesta oferta a SkiSense. La imatge mostra el preu recollit aquesta nit."
+  },
+  "tags": {
+    "title": "Les teves etiquetes de cerca",
+    "explain": "Posa a aquesta oferta una etiqueta pròpia i escriu-la a la cerca per obrir-la de seguida. Les etiquetes es desen en aquest dispositiu.",
+    "placeholder": "p. ex. viatge-febrer",
+    "add": "Afegeix",
+    "remove": "Treu l’etiqueta {tag}",
+    "moved": "«{tag}» era en una altra oferta i ara apunta aquí."
   }
 }

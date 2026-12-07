@@ -38,5 +38,24 @@
     "range": "mín. {low} · máx. {high}",
     "showAll": "Mostrar todas as noites",
     "hideAll": "Ocultar todas as noites"
+  },
+  "share": {
+    "button": "Partilhar esta oferta",
+    "title": "Partilhar esta oferta",
+    "text": "{hotel}, {resort} — {price} para {pax} com {brand}",
+    "native": "Partilhar…",
+    "copyLink": "Copiar ligação",
+    "copied": "Ligação copiada",
+    "download": "Guardar imagem",
+    "close": "Fechar",
+    "explain": "A ligação abre esta oferta no SkiSense. A imagem mostra o preço recolhido esta noite."
+  },
+  "tags": {
+    "title": "As suas etiquetas de pesquisa",
+    "explain": "Dê a esta oferta uma etiqueta sua e escreva-a na pesquisa para a abrir de imediato. As etiquetas ficam guardadas neste dispositivo.",
+    "placeholder": "p. ex. viagem-fevereiro",
+    "add": "Adicionar",
+    "remove": "Remover a etiqueta {tag}",
+    "moved": "«{tag}» estava noutra oferta e agora aponta para aqui."
   }
 }

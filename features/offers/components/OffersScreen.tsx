@@ -17,6 +17,7 @@ import { FilterSheet } from "@/features/offers/filtering/components/FilterSheet"
 import { OfferRow, OfferRowSkeleton } from "@/features/offers/components/OfferRow";
 import { OfferPanel } from "@/features/offers/offer-detail/components/OfferPanel";
 import { usePreloadOfferPanel } from "@/features/offers/offer-detail/hooks/usePreloadOfferPanel";
+import { useOfferShortcuts } from "@/features/offers/hooks/useOfferShortcuts";
 
 const PAGE = 60;
 
@@ -29,6 +30,7 @@ export const OffersScreen = () => {
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<Offer | null>(null);
   usePreloadOfferPanel();
+  useOfferShortcuts(filters.query, all, setOpen);
 
   const activeCount = activeFilterCount(filters);
 
