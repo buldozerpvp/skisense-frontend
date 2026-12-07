@@ -24,7 +24,7 @@ export interface Offer {
   country: string;
   countryCode: string;
   countryName: string;
-  flag: string;
+  iso2: string;
   departure: string;
   nights?: number;
   pax: number;
@@ -81,7 +81,7 @@ const computeOffers = (latest: SourceOffers[] | undefined, history: SourceOfferH
         country: row.country,
         countryCode: badge.code,
         countryName: badge.name,
-        flag: badge.flag,
+        iso2: badge.iso2,
         departure: row.date,
         nights: row.nights ?? brand?.defaultNights,
         pax,

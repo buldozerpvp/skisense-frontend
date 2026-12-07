@@ -8,6 +8,7 @@ import OpenInFullRoundedIcon from "@mui/icons-material/OpenInFullRounded";
 import CloseFullscreenRoundedIcon from "@mui/icons-material/CloseFullscreenRounded";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
 import { countryBadge } from "@/features/offers/lib/countryBadge";
+import { CountryFlag } from "@/shared/flags/components/CountryFlag";
 import { buildPhotoUrl, photoSourceUrl, resortInfo } from "@/features/resorts/lib/resortCatalogue";
 import { useResortCard } from "@/features/resorts/hooks/useResortCard";
 import { ResortMap } from "@/features/resorts/components/ResortMap";
@@ -91,7 +92,8 @@ export const ResortCard = () => {
               </Typography>
               {badge && (
                 <Typography sx={{ mt: 0.3, fontSize: 13, color: "rgba(242,248,252,0.86)" }}>
-                  {badge.flag} {countryCode ? countryName(countryCode) : badge.name}
+                  <CountryFlag iso2={badge.iso2} />{" "}
+                  {countryCode ? countryName(countryCode) : badge.name}
                   {stats?.linkedArea ? ` · ${stats.linkedArea}` : ""}
                 </Typography>
               )}

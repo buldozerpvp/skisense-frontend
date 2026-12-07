@@ -13,6 +13,7 @@ import { useOfferFilterValues, useOfferFilters } from "@/features/offers/hooks/u
 import { useOffersData } from "@/features/offers/hooks/useOffersData";
 import { CountBar, SearchBar } from "@/features/offers/filtering/components/OffersSearchBar";
 import { ActiveChips } from "@/features/offers/components/OffersScreen";
+import { changeColor, changeLabel, hasMoved } from "@/features/offers/components/OfferRow";
 import { FilterSheet } from "@/features/offers/filtering/components/FilterSheet";
 import { eur, ltr } from "@/shared/format/formatters";
 
@@ -156,11 +157,9 @@ const BrandCard = ({ row, narrowed, loading }: { row: BrandRow; narrowed: boolea
               {t("list.fromPrice", { price: eur(cheapest) })}
             </Typography>
           )}
-          {medianPct !== null && (
-            <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: medianPct < 0 ? COLORS.positive : medianPct > 0 ? COLORS.negative : COLORS.inkMuted }}>
-              {t("list.median", {
-                value: ltr(`${medianPct > 0 ? "+" : medianPct < 0 ? "−" : ""}${Math.abs(medianPct).toFixed(1)}%`),
-              })}
+          {hasMoved(medianPct) && (
+            <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: changeColor(medianPct) }}>
+              {t("list.median", { value: changeLabel(medianPct) })}
             </Typography>
           )}
         </Box>

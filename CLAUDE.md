@@ -431,6 +431,40 @@ drifted apart by the second change, so there is only one.
   returns `{}` for a row whose `original` has no `resortId`, so the header is
   not clickable and cannot open someone else's price.
 
+- **The panel leads with what you are deciding on**, in this order: the
+  price and its fact chips, "In the price", the map (or the hotel's own
+  photos), then the price history. The header is the hotel, with resort,
+  flag and operator under it. The map is a 132px strip
+  (`OFFER_MAP_STRIP_HEIGHT_PX`); it used to open the panel at full height,
+  which pushed the price below the fold on a phone.
+
+## Flags, icons and "no change"
+
+- **Flags are SVG (`shared/flags`), never emoji.** Windows has no flag
+  glyphs and renders a regional-indicator pair as two letters, which is how
+  the table read "IT ITA". `CountryFlag` paints the nine countries we
+  carry and renders nothing for an unknown one; `Offer.iso2` feeds it.
+- **One icon set: `OfferIcon`** (`features/offers/components`) — line
+  icons for every board basis, property type, flights and party size.
+  Emoji draw differently on every platform and sit at a different weight
+  from the text beside them. Canvas text (the share card) carries words
+  only, for the same reason.
+- **The table's hotel cell is the hotel name and nothing else.** It used to
+  carry the operator's own board text, usually Hebrew, under an English
+  name; the board is the Meals column, and the raw text is its `title`.
+- **An unchanged price is not news.** Under `UNCHANGED_PCT` a move is not
+  printed as "0.0%", not coloured and not drawn as a flat grey sparkline:
+  the phone row and the brand card show nothing, the table says a muted
+  "No change", and the panel drops its overnight chip. `hasMoved()` in
+  `OfferRow` is the one test; `changeLabel`/`changeColor` only take a real
+  move.
+- **Phone rows are three lines**: the hotel; resort, flag and operator;
+  dates, nights and meals. The price column says who it is for ("for 2"),
+  because a total without its party size is not comparable.
+- **A selected filter chip is filled** — `brand` ground, `canvas` text and
+  a drawn check — the same treatment as the primary button. The old pale
+  frost fill with a "✓" character read as unselected on most screens.
+
 ## Tags and sharing an offer
 
 - **A tag is a word you give an offer, and typing it into search opens it.**
@@ -448,7 +482,7 @@ drifted apart by the second change, so there is only one.
   the exact key would die the first time the price moved. `findOfferByKey`
   takes the exact key first and otherwise the cheapest offer with the same
   `source|resortId|hotel|date|nights`.
-- **Share** sits under "Open on …". The card is drawn on a canvas
+- **Share** is a labelled button in the panel header, not beside "Open on …": in the bottom corner it was easy to miss and sat where floating widgets cover it. The card is drawn on a canvas
   (`shareCard.ts`) at 1200×630, the size chat apps preview, in the brand
   gradient with white text in both themes, like `BrandHero`. The link is
   `/?offer=<key>`; `useOfferLink` opens it once the offers have loaded and

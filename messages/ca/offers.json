@@ -121,7 +121,8 @@
     "noPartySize": "Ara mateix cap operador no ven un paquet per a {party, plural, one {# persona} other {# persones}}; prova una altra mida de grup.",
     "noMatches": "Cap oferta coincideix amb aquests filtres; prova d’esborrar-los o d’ampliar l’interval de dates.",
     "searchPlaceholder": "Cerca estació, hotel, país…",
-    "filters": "Filtres"
+    "filters": "Filtres",
+    "noChange": "Sense canvis"
   },
   "sparkline": {
     "label": "{count, plural, one {# nit seguida} other {# nits seguides}}, darrer preu {price}"

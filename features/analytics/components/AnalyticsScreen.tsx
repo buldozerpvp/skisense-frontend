@@ -1,5 +1,6 @@
 "use client";
 
+import { CountryFlag } from "@/shared/flags/components/CountryFlag";
 import { useMemo, useState } from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
@@ -113,7 +114,7 @@ export const AnalyticsScreen = () => {
               <Box key={offer.resortKey} sx={{ mb: 1.4 }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="baseline" sx={{ mb: 0.5 }}>
                   <Typography sx={{ fontSize: 12.5, color: COLORS.ink }}>
-                    {offer.resort} {offer.flag}
+                    {offer.resort} <CountryFlag iso2={offer.iso2} />
                   </Typography>
                   <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: COLORS.ink, fontVariantNumeric: "tabular-nums" }}>
                     €{offer.total.toLocaleString("en-GB")}
@@ -140,7 +141,7 @@ export const AnalyticsScreen = () => {
               >
                 <Box sx={{ minWidth: 0 }}>
                   <Typography noWrap sx={{ fontSize: 12.5, color: COLORS.ink }}>
-                    {offer.resort} {offer.flag}
+                    {offer.resort} <CountryFlag iso2={offer.iso2} />
                   </Typography>
                   <Typography noWrap sx={{ fontSize: 11, color: COLORS.inkMuted }}>
                     {offer.hotel ?? offer.brandName} · €{offer.total.toLocaleString("en-GB")}

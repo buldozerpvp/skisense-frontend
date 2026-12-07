@@ -1,14 +1,7 @@
 import type { PriceRow, PropertyType } from "@/features/prices/lib/priceTypes";
 import type { OffersT } from "@/features/offers/lib/offersTranslator";
 
-export const PROPERTY_TYPE_ICON: Record<PropertyType, string> = {
-  hotel: "🏨",
-  club: "🎿",
-  apartment: "🏢",
-  chalet: "🏡",
-};
-
-export const PROPERTY_TYPES = Object.keys(PROPERTY_TYPE_ICON) as PropertyType[];
+export const PROPERTY_TYPES: PropertyType[] = ["hotel", "club", "apartment", "chalet"];
 
 export const propertyTypeLabel = (t: OffersT, type: PropertyType): string => {
   return t(`propertyType.${type}`);

@@ -121,7 +121,8 @@
     "noPartySize": "Aucun voyagiste ne vend de formule pour {party, plural, one {# personne} other {# personnes}} en ce moment — essayez un autre nombre.",
     "noMatches": "Aucune offre ne correspond à ces filtres — effacez-les ou élargissez les dates.",
     "searchPlaceholder": "Station, hôtel, pays…",
-    "filters": "Filtres"
+    "filters": "Filtres",
+    "noChange": "Inchangé"
   },
   "sparkline": {
     "label": "{count, plural, one {# nuit suivie} other {# nuits suivies}}, dernier prix {price}"

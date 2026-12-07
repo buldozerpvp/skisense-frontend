@@ -121,7 +121,8 @@
     "noPartySize": "No operator sells a package for {party, plural, one {# person} other {# people}} right now — try another party size.",
     "noMatches": "No offers match these filters — try clearing them or widening the date range.",
     "searchPlaceholder": "Search resort, hotel, country…",
-    "filters": "Filters"
+    "filters": "Filters",
+    "noChange": "No change"
   },
   "sparkline": {
     "label": "{count, plural, one {# night watched} other {# nights watched}}, latest {price}"

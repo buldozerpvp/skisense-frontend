@@ -37,7 +37,8 @@
     "countOf": "{shown, number} de {total, number}",
     "empty": "Encara no s’han recollit preus de {name}.",
     "noMatch": "{name} té {count, plural, one {# oferta} other {# ofertes}}, però cap no coincideix amb la cerca i els filtres.",
-    "showMore": "Mostra’n {count, number} més"
+    "showMore": "Mostra’n {count, number} més",
+    "noChange": "Sense canvis"
   },
   "list": {
     "subtitle": "{count, plural, one {# operador} other {# operadors}}, recollits cada nit a les 02:00.",

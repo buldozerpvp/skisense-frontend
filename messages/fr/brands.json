@@ -37,7 +37,8 @@
     "countOf": "{shown, number} sur {total, number}",
     "empty": "Aucun prix collecté pour {name} pour l’instant.",
     "noMatch": "{name} propose {count, plural, one {# offre} other {# offres}}, mais aucune ne correspond à votre recherche et à vos filtres.",
-    "showMore": "Afficher {count, number} de plus"
+    "showMore": "Afficher {count, number} de plus",
+    "noChange": "Inchangé"
   },
   "list": {
     "subtitle": "{count, plural, one {# voyagiste} other {# voyagistes}}, collecte chaque nuit à 02:00.",

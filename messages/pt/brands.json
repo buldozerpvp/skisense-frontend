@@ -37,7 +37,8 @@
     "countOf": "{shown, number} de {total, number}",
     "empty": "Ainda não foram recolhidos preços de {name}.",
     "noMatch": "{name} tem {count, plural, one {# oferta} other {# ofertas}}, mas nenhuma corresponde à pesquisa e aos filtros.",
-    "showMore": "Mostrar mais {count, number}"
+    "showMore": "Mostrar mais {count, number}",
+    "noChange": "Sem alteração"
   },
   "list": {
     "subtitle": "{count, plural, one {# operador} other {# operadores}}, recolhidos todas as noites às 02:00.",

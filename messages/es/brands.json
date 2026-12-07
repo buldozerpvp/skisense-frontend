@@ -37,7 +37,8 @@
     "countOf": "{shown, number} de {total, number}",
     "empty": "Aún no hay precios de {name}.",
     "noMatch": "{name} tiene {count, plural, one {# oferta} other {# ofertas}}, pero ninguna coincide con tu búsqueda y filtros.",
-    "showMore": "Mostrar {count, number} más"
+    "showMore": "Mostrar {count, number} más",
+    "noChange": "Sin cambios"
   },
   "list": {
     "subtitle": "{count, plural, one {# operador} other {# operadores}}, actualizados cada noche a las 02:00.",

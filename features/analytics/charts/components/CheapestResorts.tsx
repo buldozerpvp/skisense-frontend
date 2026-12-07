@@ -18,8 +18,14 @@ import { bidi, count, eur, shortDate } from "@/shared/format/formatters";
 import { getBrand } from "@/features/brands/constants";
 import type { ResortLevel } from "@/features/analytics/lib/homeModel";
 
-const MARGIN = { top: 10, right: 134, bottom: 44, left: 128 };
+const MARGIN = { top: 10, right: 12, bottom: 44, left: 128 };
+const NARROW_CHART_PX = 480;
+const NARROW_LEFT_MARGIN_PX = 98;
+const NARROW_NAME_CHARS = 13;
+const WIDE_NAME_CHARS = 16;
 const ROW_HEIGHT = 38;
+const VALUE_LABEL_ROOM_PX = 118;
+const VALUE_LABEL_GAP_PX = 8;
 
 const asEur = (value: number) => eur(value);
 
@@ -38,7 +44,10 @@ export const CheapestResorts = ({
   const { move, stagger } = useChartMotion();
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
-  const innerWidth = Math.max(width - MARGIN.left - MARGIN.right, 10);
+  const narrow = width < NARROW_CHART_PX;
+  const left = narrow ? NARROW_LEFT_MARGIN_PX : MARGIN.left;
+  const innerWidth = Math.max(width - left - MARGIN.right, 10);
+  const plotWidth = Math.max(innerWidth - VALUE_LABEL_ROOM_PX, 10);
   const innerHeight = Math.max(levels.length * ROW_HEIGHT, 1);
   const height = innerHeight + MARGIN.top + MARGIN.bottom;
 
@@ -46,14 +55,14 @@ export const CheapestResorts = ({
     const top = d3max(levels, (l) => l.typicalPerNight) ?? 1;
 
     return {
-      xScale: scaleLinear().domain([0, top * 1.05]).range([0, innerWidth]).nice(),
+      xScale: scaleLinear().domain([0, top * 1.05]).range([0, plotWidth]).nice(),
       yScale: scaleBand<string>()
         .domain(levels.map((l) => l.resort))
         .range([0, innerHeight])
         .padding(0.34),
       labels: new Map(levels.map((l) => [l.resort, bidi(l.resort)])),
     };
-  }, [levels, innerWidth, innerHeight]);
+  }, [levels, plotWidth, innerHeight]);
 
   const best = levels[0] ?? null;
 
@@ -116,14 +125,15 @@ export const CheapestResorts = ({
           role="img"
           aria-label={t("aria", { count: levels.length })}
         >
-          <g transform={`translate(${MARGIN.left}, ${MARGIN.top})`}>
-            <AxisLeftBand scale={yScale} labels={labels} maxChars={16} />
+          <g transform={`translate(${left}, ${MARGIN.top})`}>
+            <AxisLeftBand scale={yScale} labels={labels} maxChars={narrow ? NARROW_NAME_CHARS : WIDE_NAME_CHARS} />
 
             {levels.map((level, i) => {
               const y = (yScale(level.resort) ?? 0) + yScale.bandwidth() / 2;
               const from = xScale(level.cheapestPerNight);
               const to = xScale(level.typicalPerNight);
               const bandHeight = Math.min(yScale.bandwidth(), 16);
+              const barEnd = from + Math.max(to - from, bandHeight);
               const isBest = i === 0;
 
               return (
@@ -198,29 +208,20 @@ export const CheapestResorts = ({
                   />
 
                   <motion.text
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={move(stagger(i) + 0.12)}
-                    x={innerWidth + 10}
+                    initial={{ x: VALUE_LABEL_GAP_PX, opacity: 0 }}
+                    animate={{ x: barEnd + VALUE_LABEL_GAP_PX, opacity: 1 }}
+                    transition={move(stagger(i))}
                     y={y}
                     dy="0.32em"
                     fontSize={12.5}
-                    fontWeight={isBest ? 800 : 600}
-                    fill={isBest ? COLORS.accent : colors.ink}
                     style={{ fontVariantNumeric: "tabular-nums" }}
                   >
-                    {eur(level.cheapest.total)}
-                  </motion.text>
-                  <motion.text
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={move(stagger(i) + 0.12)}
-                    x={innerWidth + 10}
-                    y={y + 14}
-                    fontSize={10.5}
-                    fill={colors.muted}
-                  >
-                    {t("nights", { count: level.cheapest.nights })}
+                    <tspan fontWeight={isBest ? 800 : 700} fill={isBest ? COLORS.accent : colors.ink}>
+                      {eur(level.cheapest.total)}
+                    </tspan>
+                    <tspan fontSize={11} fill={colors.muted}>
+                      {` · ${t("nights", { count: level.cheapest.nights })}`}
+                    </tspan>
                   </motion.text>
                 </g>
               );

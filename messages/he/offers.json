@@ -121,7 +121,8 @@
     "noPartySize": "אף מפעיל לא מוכר כרגע חבילה ל{party, plural, one {אדם אחד} two {־2 אנשים} other {־# אנשים}} — נסו הרכב אחר.",
     "noMatches": "אין הצעות שמתאימות לסינון — נסו לנקות אותו או להרחיב את טווח התאריכים.",
     "searchPlaceholder": "חיפוש אתר, מלון, מדינה…",
-    "filters": "סינון"
+    "filters": "סינון",
+    "noChange": "ללא שינוי"
   },
   "sparkline": {
     "label": "{count, plural, one {נצפה לילה אחד} two {נצפה 2 לילות} other {נצפה # לילות}}, אחרון {price}"

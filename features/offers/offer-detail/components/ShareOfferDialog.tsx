@@ -12,7 +12,6 @@ import { COLORS, RADIUS } from "@/shared/design/tokens";
 import { stayRange, type Offer } from "@/features/offers/lib/offerModel";
 import { useOfferLabels } from "@/features/offers/hooks/useOfferLabels";
 import { offerInclusions } from "@/features/offers/inclusions/lib/packageInclusions";
-import { BOARD_ICON } from "@/features/offers/inclusions/lib/board";
 import { eur } from "@/shared/format/formatters";
 import { canvasToBlob, drawShareCard, type ShareCardContent } from "@/features/offers/offer-detail/lib/shareCard";
 import { offerShareUrl } from "@/features/offers/offer-detail/lib/offerTags";
@@ -50,14 +49,14 @@ export const ShareOfferDialog = ({ offer, onClose }: { offer: Offer; onClose: ()
       if (included.transfers === "yes") items.push(t("transfers"));
       if (included.liftPass === "yes") items.push(t("liftPass"));
     }
-    if (offer.board !== "unknown") items.push(`${BOARD_ICON[offer.board]} ${labels.board(offer.board)}`);
+    if (offer.board !== "unknown") items.push(labels.board(offer.board));
     const content: ShareCardContent = {
-      resort: `${offer.resort} ${offer.flag}`.trim(),
+      resort: offer.resort,
       hotel,
       operator: offer.brandName,
       price: eur(offer.total),
       priceNote: `${t("totalFor", { pax: offer.pax })} · ${t("each", { price: eur(offer.perPerson) })}`,
-      facts: [stayRange(offer.departure, offer.nights, rtl ? "←" : "→"), offer.nights ? t("nights", { count: offer.nights }) : "", `👥 ${offer.pax}`]
+      facts: [stayRange(offer.departure, offer.nights, rtl ? "←" : "→"), offer.nights ? t("nights", { count: offer.nights }) : ""]
         .filter(Boolean)
         .join("  ·  "),
       included: items,

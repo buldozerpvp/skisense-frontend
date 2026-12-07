@@ -37,7 +37,8 @@
     "countOf": "{shown, number} of {total, number}",
     "empty": "No prices collected for {name} yet.",
     "noMatch": "{name} has {count, plural, one {# offer} other {# offers}}, but none match your search and filters.",
-    "showMore": "Show {count, number} more"
+    "showMore": "Show {count, number} more",
+    "noChange": "No change"
   },
   "list": {
     "subtitle": "{count, plural, one {# operator} other {# operators}}, collected at 02:00 every night.",

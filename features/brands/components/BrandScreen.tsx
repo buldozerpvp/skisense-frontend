@@ -13,7 +13,7 @@ import { useOfferFilterValues, useOfferFilters } from "@/features/offers/hooks/u
 import { useOffersData } from "@/features/offers/hooks/useOffersData";
 import { CountBar, SearchBar } from "@/features/offers/filtering/components/OffersSearchBar";
 import { FilterSheet } from "@/features/offers/filtering/components/FilterSheet";
-import { OfferRow, OfferRowSkeleton } from "@/features/offers/components/OfferRow";
+import { OfferRow, OfferRowSkeleton, changeColor, changeLabel, hasMoved } from "@/features/offers/components/OfferRow";
 import { OfferPanel } from "@/features/offers/offer-detail/components/OfferPanel";
 import { useOfferShortcuts } from "@/features/offers/hooks/useOfferShortcuts";
 import { count, eur, ltr } from "@/shared/format/formatters";
@@ -94,18 +94,12 @@ export const BrandScreen = ({ brand }: { brand: Brand }) => {
             value={
               headline.medianPct === null
                 ? "—"
-                : ltr(`${headline.medianPct > 0 ? "+" : headline.medianPct < 0 ? "−" : ""}${Math.abs(headline.medianPct).toFixed(1)}%`)
+                : hasMoved(headline.medianPct)
+                  ? changeLabel(headline.medianPct)
+                  : t("screen.noChange")
             }
             sub={t("screen.median")}
-            color={
-              headline.medianPct === null
-                ? COLORS.ink
-                : headline.medianPct < 0
-                  ? COLORS.positive
-                  : headline.medianPct > 0
-                    ? COLORS.negative
-                    : COLORS.ink
-            }
+            color={hasMoved(headline.medianPct) ? changeColor(headline.medianPct) : COLORS.ink}
           />
         </Stack>
       )}

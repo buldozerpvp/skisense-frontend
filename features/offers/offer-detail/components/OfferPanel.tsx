@@ -10,7 +10,6 @@ import IosShareRoundedIcon from "@mui/icons-material/IosShareRounded";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
 import { buildSeriesIndex, offerKey } from "@/features/analytics/lib/deriveSeries";
 import { useAllOffers } from "@/features/prices/hooks/usePrices";
-import { PROPERTY_TYPE_ICON } from "@/features/offers/lib/hotelLabels";
 import { useOfferLabels } from "@/features/offers/hooks/useOfferLabels";
 import { stayRange, type Offer } from "@/features/offers/lib/offerModel";
 import { eur, shortDate } from "@/shared/format/formatters";
@@ -20,13 +19,14 @@ import { hotelPhotos } from "@/features/resorts/hotels/lib/hotelPhotos";
 import { PhotoCarousel, type CarouselPhoto } from "@/features/resorts/hotels/components/PhotoCarousel";
 import { hotelPlace } from "@/features/resorts/hotels/lib/hotelPlaces";
 import { offerInclusions, type Inclusion } from "@/features/offers/inclusions/lib/packageInclusions";
-import { BOARD_ICON } from "@/features/offers/inclusions/lib/board";
 import { HotelMap } from "@/features/resorts/hotels/components/HotelMap";
-import { changeColor, changeLabel } from "@/features/offers/components/OfferRow";
+import { changeColor, changeLabel, hasMoved } from "@/features/offers/components/OfferRow";
+import { OfferIcon } from "@/features/offers/components/OfferIcon";
+import { CountryFlag } from "@/shared/flags/components/CountryFlag";
 import { OfferPriceHistory } from "@/features/offers/offer-detail/components/OfferPriceHistory";
 import { OfferTags } from "@/features/offers/offer-detail/components/OfferTags";
 import { ShareOfferDialog } from "@/features/offers/offer-detail/components/ShareOfferDialog";
-import { OFFER_MEDIA_HEIGHT_PX, OFFER_PANEL_WIDTH_PX, PANEL_TRANSITION_MS } from "@/features/offers/offer-detail/constants";
+import { OFFER_MAP_STRIP_HEIGHT_PX, OFFER_MEDIA_HEIGHT_PX, OFFER_PANEL_WIDTH_PX, PANEL_TRANSITION_MS } from "@/features/offers/offer-detail/constants";
 
 export type OfferPanelSurface = "sheet" | "drawer";
 
@@ -97,45 +97,67 @@ export const OfferPanel = ({
           >
             {drawer ? <CloseRoundedIcon sx={{ fontSize: 20 }} /> : <ArrowBackRoundedIcon sx={{ fontSize: 20, ...(rtl && { transform: "scaleX(-1)" }) }} />}
           </IconButton>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Typography noWrap sx={{ fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.3 }}>
+              {offer.hotel ?? t("unnamedProperty")}
+            </Typography>
+            <Stack direction="row" alignItems="center" spacing={0.6} sx={{ minWidth: 0, fontSize: 12, color: COLORS.inkMuted }}>
+              <Box
+                component="button"
+                type="button"
+                onClick={() => useResortCard.getState().open(offer.resortKey, offer.resort)}
+                sx={{
+                  minWidth: 0,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  border: "none",
+                  bgcolor: "transparent",
+                  p: 0,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  color: COLORS.brand,
+                  fontFamily: "inherit",
+                  cursor: "pointer",
+                }}
+              >
+                {offer.resort}
+              </Box>
+              <CountryFlag iso2={offer.iso2} title={offer.countryName} />
+              <Box component="span" aria-hidden sx={{ color: COLORS.inkFaint }}>·</Box>
+              <Box component="span" sx={{ whiteSpace: "nowrap" }}>{offer.brandName}</Box>
+            </Stack>
+          </Box>
           <Box
             component="button"
             type="button"
-            onClick={() => useResortCard.getState().open(offer.resortKey, offer.resort)}
+            onClick={() => setSharing(offer.key)}
             sx={{
-              flex: 1,
-              minWidth: 0,
-              textAlign: "left",
-              border: "none",
+              flex: "none",
+              minHeight: 36,
+              px: 1.5,
+              display: "flex",
+              alignItems: "center",
+              gap: 0.6,
+              borderRadius: `${RADIUS.pill}px`,
+              border: `1px solid ${COLORS.borderStrong}`,
               bgcolor: "transparent",
-              p: 0,
-              fontSize: 14,
-              fontWeight: 600,
               color: COLORS.ink,
+              fontSize: 13,
+              fontWeight: 600,
               fontFamily: "inherit",
               cursor: "pointer",
             }}
           >
-            {offer.resort} {offer.flag}{" "}
-            <Box component="span" sx={{ fontSize: 11, color: COLORS.brand, fontWeight: 600 }}>
-              {t("about")}
-            </Box>
+            <IosShareRoundedIcon sx={{ fontSize: 17 }} />
+            {t("share.short")}
           </Box>
         </Stack>
 
         <Box sx={{ flex: 1, minHeight: 0, position: "relative" }}>
         <Box sx={{ height: "100%", overflowY: "auto", WebkitOverflowScrolling: "touch", pb: 3 }}>
-          {gallery.length > 0 && <PhotoCarousel photos={gallery} height={OFFER_MEDIA_HEIGHT_PX} />}
-
-          {place && (
-            <HotelMap place={place} hotel={offer.hotel} resort={resort?.name ?? offer.resort} height={OFFER_MEDIA_HEIGHT_PX} />
-          )}
-
           <Box sx={{ px: 2, pt: 2, pb: 1.5 }}>
-            <Typography sx={{ fontSize: 13, color: COLORS.inkMuted }}>
-              {offer.hotel ?? t("unnamedProperty")} · {PROPERTY_TYPE_ICON[offer.propertyType]}{" "}
-              {labels.propertyType(offer.propertyType)}
-            </Typography>
-            <Stack direction="row" spacing={1.25} alignItems="baseline" sx={{ mt: 0.6 }}>
+            <Stack direction="row" spacing={1.25} alignItems="baseline">
               <Typography
                 sx={{ fontFamily: FONT_DISPLAY, fontSize: 33, fontWeight: 800, color: COLORS.ink, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}
               >
@@ -147,7 +169,7 @@ export const OfferPanel = ({
               <Typography sx={{ fontSize: 13, color: COLORS.inkMuted }}>
                 {t("each", { price: eur(offer.perPerson) })}
               </Typography>
-              {offer.pct !== null && (
+              {hasMoved(offer.pct) && (
                 <Box
                   sx={{
                     minHeight: 25,
@@ -170,25 +192,16 @@ export const OfferPanel = ({
           <Box sx={{ px: 2, mt: 1.6, mb: 1, display: "flex", flexWrap: "wrap", gap: 0.9 }}>
             <Fact>{stayRange(offer.departure, offer.nights, rtl ? "←" : "→")}</Fact>
             {offer.nights && <Fact>{t("nights", { count: offer.nights })}</Fact>}
-            <Fact>👥 {offer.pax}</Fact>
-            <Fact>{offer.countryName}</Fact>
-            <Fact>{offer.brandName}</Fact>
+            <Fact>
+              <OfferIcon name="people" size={14} /> {offer.pax}
+            </Fact>
+            <Fact>
+              <OfferIcon name={offer.propertyType} size={14} /> {labels.propertyType(offer.propertyType)}
+            </Fact>
           </Box>
 
-          <Card>
-            <Stack direction="row" alignItems="baseline" justifyContent="space-between">
-              <Typography sx={{ fontSize: 12, fontWeight: 600, color: COLORS.ink }}>
-                {t("historyTitle")}
-              </Typography>
-              <Typography sx={{ fontSize: 11, color: COLORS.inkMuted }}>
-                {points.length ? t("nightsWatched", { count: points.length }) : t("nightsWatchedPending")}
-              </Typography>
-            </Stack>
-            <OfferPriceHistory points={points} isLoading={history.isLoading} />
-          </Card>
-
           {included && (
-            <Box sx={{ mx: 2, mt: 2.2, p: 2, bgcolor: COLORS.surface, border: `1px solid ${COLORS.border}`, borderRadius: `${RADIUS.lg}px` }}>
+            <Box sx={{ mx: 2, mt: 1.6, p: 2, bgcolor: COLORS.surface, border: `1px solid ${COLORS.border}`, borderRadius: `${RADIUS.lg}px` }}>
               <Typography sx={{ mb: 1.1, fontSize: 11, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: COLORS.inkMuted }}>
                 {t("inThePrice")}
               </Typography>
@@ -209,11 +222,7 @@ export const OfferPanel = ({
                 <Line
                   state={offer.board === "unknown" ? "varies" : "yes"}
                   suffix={false}
-                  label={
-                    offer.board === "unknown"
-                      ? t("mealsNotStated")
-                      : `${BOARD_ICON[offer.board]} ${labels.board(offer.board)}`
-                  }
+                  label={offer.board === "unknown" ? t("mealsNotStated") : labels.board(offer.board)}
                 />
               </Stack>
 
@@ -246,6 +255,32 @@ export const OfferPanel = ({
               )}
             </Box>
           )}
+
+          {gallery.length > 0 && (
+            <Box sx={{ mx: 2, mt: 2.2, borderRadius: `${RADIUS.lg}px`, overflow: "hidden" }}>
+              <PhotoCarousel photos={gallery} height={OFFER_MEDIA_HEIGHT_PX} />
+            </Box>
+          )}
+
+          {place && (
+            <Box sx={{ mx: 2, mt: 2.2, borderRadius: `${RADIUS.lg}px`, overflow: "hidden", border: `1px solid ${COLORS.border}` }}>
+              <HotelMap place={place} hotel={offer.hotel} resort={resort?.name ?? offer.resort} height={OFFER_MAP_STRIP_HEIGHT_PX} />
+            </Box>
+          )}
+
+          <Box sx={{ mt: 2.2 }}>
+            <Card>
+              <Stack direction="row" alignItems="baseline" justifyContent="space-between">
+                <Typography sx={{ fontSize: 12, fontWeight: 600, color: COLORS.ink }}>
+                  {t("historyTitle")}
+                </Typography>
+                <Typography sx={{ fontSize: 11, color: COLORS.inkMuted }}>
+                  {points.length ? t("nightsWatched", { count: points.length }) : t("nightsWatchedPending")}
+                </Typography>
+              </Stack>
+              <OfferPriceHistory points={points} isLoading={history.isLoading} />
+            </Card>
+          </Box>
 
           {others.length === 0 && (
             <Typography sx={{ px: 2, mt: 2.2, fontSize: 11.5, color: COLORS.inkFaint, lineHeight: 1.55 }}>
@@ -288,7 +323,7 @@ export const OfferPanel = ({
                         </Typography>
                         <Typography sx={{ fontSize: 11, color: COLORS.inkMuted }}>
                           {shortDate(other.departure)}
-                          {other.nights ? ` · ${t("nightsShort", { count: other.nights })}` : ""} · 👥{other.pax}
+                          {other.nights ? ` · ${t("nightsShort", { count: other.nights })}` : ""} · <OfferIcon name="people" size={12} /> {other.pax}
                         </Typography>
                       </Box>
                       <Box sx={{ textAlign: "right" }}>
@@ -325,12 +360,13 @@ export const OfferPanel = ({
         />
         </Box>
 
-        <Box sx={{ px: 2, pt: 1.3, pb: "calc(16px + env(safe-area-inset-bottom))", borderTop: `1px solid ${COLORS.border}`, bgcolor: COLORS.canvas }}>
+        <Stack direction="row" sx={{ px: 2, pt: 1.3, pb: "calc(16px + env(safe-area-inset-bottom))", borderTop: `1px solid ${COLORS.border}`, bgcolor: COLORS.canvas }}>
           <Box
             component={offer.url ? "a" : "button"}
             {...(offer.url ? { href: offer.url, target: "_blank", rel: "noopener noreferrer" } : { type: "button", disabled: true })}
             sx={{
-              width: "100%",
+              flex: 1,
+              minWidth: 0,
               minHeight: 50,
               display: "flex",
               alignItems: "center",
@@ -350,32 +386,7 @@ export const OfferPanel = ({
             {offer.url ? t("openOn", { brand: offer.brandName }) : t("noLink")}
             {offer.url && <OpenInNewRoundedIcon sx={{ fontSize: 17 }} />}
           </Box>
-          <Box
-            component="button"
-            type="button"
-            onClick={() => setSharing(offer.key)}
-            sx={{
-              width: "100%",
-              minHeight: 44,
-              mt: 1,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 0.75,
-              borderRadius: `${RADIUS.pill}px`,
-              border: `1px solid ${COLORS.borderStrong}`,
-              bgcolor: "transparent",
-              color: COLORS.ink,
-              fontSize: 14,
-              fontWeight: 600,
-              fontFamily: "inherit",
-              cursor: "pointer",
-            }}
-          >
-            <IosShareRoundedIcon sx={{ fontSize: 17 }} />
-            {t("share.button")}
-          </Box>
-        </Box>
+        </Stack>
         {sharing === offer.key && <ShareOfferDialog offer={offer} onClose={() => setSharing(null)} />}
       </Stack>
     </Shell>
@@ -464,7 +475,9 @@ const Card = ({ children }: { children: React.ReactNode }) => {
 const Fact = ({ children }: { children: React.ReactNode }) => {
   return (
     <Box sx={{ minHeight: 31, px: 1.4, display: "inline-flex", alignItems: "center", borderRadius: 999, bgcolor: COLORS.frost }}>
-      <Typography sx={{ fontSize: 12, color: COLORS.ink }}>{children}</Typography>
+      <Typography component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.6, fontSize: 12, color: COLORS.ink }}>
+        {children}
+      </Typography>
     </Box>
   );
 };

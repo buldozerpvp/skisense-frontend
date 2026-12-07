@@ -37,7 +37,8 @@
     "countOf": "{shown, number} из {total, number}",
     "empty": "Цены для {name} пока не собраны.",
     "noMatch": "У {name} {count, plural, one {# предложение} few {# предложения} many {# предложений} other {# предложения}}, но ни одно не подходит под поиск и фильтры.",
-    "showMore": "Показать ещё {count, number}"
+    "showMore": "Показать ещё {count, number}",
+    "noChange": "Без изменений"
   },
   "list": {
     "subtitle": "{count, plural, one {# оператор} few {# оператора} many {# операторов} other {# оператора}}, данные собираются каждую ночь в 02:00.",

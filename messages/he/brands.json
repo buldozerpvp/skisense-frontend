@@ -37,7 +37,8 @@
     "countOf": "{shown, number} מתוך {total, number}",
     "empty": "עדיין לא נאספו מחירים עבור {name}.",
     "noMatch": "ל־{name} יש {count, plural, one {הצעה אחת} other {# הצעות}}, אבל אף אחת לא מתאימה לחיפוש ולמסננים.",
-    "showMore": "הצג עוד {count, number}"
+    "showMore": "הצג עוד {count, number}",
+    "noChange": "ללא שינוי"
   },
   "list": {
     "subtitle": "{count, plural, one {חברה אחת} other {# חברות}}, נאספות מדי לילה ב־02:00.",

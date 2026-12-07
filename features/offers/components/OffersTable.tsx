@@ -40,12 +40,13 @@ import {
   type PartyChoice,
 } from "@/features/offers/lib/pricing";
 import { countryBadge } from "@/features/offers/lib/countryBadge";
+import { CountryFlag } from "@/shared/flags/components/CountryFlag";
+import { OfferIcon } from "@/features/offers/components/OfferIcon";
 import { useResortCard } from "@/features/resorts/hooks/useResortCard";
 import { FLIGHT_STATES, flightLabel, flightStatus, inclusionNote, type FlightStatus } from "@/features/offers/inclusions/lib/packageInclusions";
-import { BOARD_ICON, BOARD_ORDER, boardFor, boardLabel, type BoardBasis } from "@/features/offers/inclusions/lib/board";
+import { BOARD_ORDER, boardFor, boardLabel, type BoardBasis } from "@/features/offers/inclusions/lib/board";
 import {
   DEFAULT_PROPERTY_TYPES,
-  PROPERTY_TYPE_ICON,
   PROPERTY_TYPES,
   propertyTypeLabel,
   hotelLabelOf,
@@ -273,7 +274,7 @@ export const OffersTable = () => {
     () =>
       countryOptions.map((o) => {
         const badge = countryBadge(o.value);
-        return { ...o, label: `${badge.flag} ${badge.name}`.trim() };
+        return { ...o, label: badge.name };
       }),
     [countryOptions]
   );
@@ -286,7 +287,7 @@ export const OffersTable = () => {
     const present = new Set(brandRows.map((r) => propertyTypeOf(r)));
     return PROPERTY_TYPES
       .filter((type) => present.has(type))
-      .map((type) => ({ label: `${PROPERTY_TYPE_ICON[type]} ${propertyTypeLabel(t, type)}`, value: type }));
+      .map((type) => ({ label: propertyTypeLabel(t, type), value: type }));
   }, [brandRows, t]);
   const paxOptions = useMemo(
     () =>
@@ -404,10 +405,7 @@ export const OffersTable = () => {
               >
                 {row.original.resort}
               </button>
-              <span className={styles.countryBadge} title={badge.name} aria-label={badge.name}>
-                <span aria-hidden>{badge.flag}</span>
-                {badge.code}
-              </span>
+              <CountryFlag iso2={badge.iso2} title={badge.name} className={styles.countryFlag} />
             </span>
           );
         },
@@ -421,19 +419,14 @@ export const OffersTable = () => {
         filterFn: (row, id, value) => isOneOf(row.getValue<string>(id), value),
         Filter: ({ column }) => <MemoMultiSelectFilter column={column} value={column.getFilterValue()} options={hotelOptions} />,
         Cell: ({ row }) => {
-          const { url, board } = row.original;
+          const { url } = row.original;
           const label = hotelLabelOf(row.original, labels) ?? "—";
-          return (
-            <span className={styles.stack}>
-              {url ? (
-                <a href={url} target="_blank" rel="noopener noreferrer" className={`${styles.hotelLink} ${styles.oneLine}`} title={label}>
-                  {label}
-                </a>
-              ) : (
-                <span className={styles.oneLine} title={label}>{label}</span>
-              )}
-              {board && <span className={`${styles.caption} ${styles.oneLine}`}>{board}</span>}
-            </span>
+          return url ? (
+            <a href={url} target="_blank" rel="noopener noreferrer" className={`${styles.hotelLink} ${styles.oneLine}`} title={label}>
+              {label}
+            </a>
+          ) : (
+            <span className={styles.oneLine} title={label}>{label}</span>
           );
         },
       },
@@ -448,7 +441,12 @@ export const OffersTable = () => {
         ),
         Cell: ({ cell }) => {
           const badge = countryBadge(cell.getValue<string>());
-          return `${badge.flag} ${badge.name}`.trim();
+          return (
+            <span className={styles.inline}>
+              <CountryFlag iso2={badge.iso2} />
+              {badge.name}
+            </span>
+          );
         },
       },
       {
@@ -495,7 +493,7 @@ export const OffersTable = () => {
           const type = propertyTypeOf(row.original);
           return (
             <span className={styles.inline}>
-              <span aria-hidden>{PROPERTY_TYPE_ICON[type]}</span>
+              <OfferIcon name={type} />
               {propertyTypeLabel(t, type)}
             </span>
           );
@@ -513,7 +511,7 @@ export const OffersTable = () => {
           const pax = paxOf(row.original);
           return (
             <span className={styles.inline}>
-              <span aria-hidden>{pax === 1 ? "🧍" : "👥"}</span>
+              <OfferIcon name="people" />
               <span className="tabular">{pax}</span>
             </span>
           );
@@ -570,6 +568,13 @@ export const OffersTable = () => {
           const move = watched?.movePct ?? null;
           const settled = move !== null && Math.abs(move) < UNCHANGED_PCT;
           const quiet = move === null || settled;
+          if (settled) {
+            return (
+              <span className={`${styles.small} ${styles.faint}`} title={t("table.watched", { count: watched?.points.length ?? 0 })}>
+                {t("table.noChange")}
+              </span>
+            );
+          }
           return (
             <span
               className={styles.change}
@@ -584,7 +589,7 @@ export const OffersTable = () => {
                 className={`tabular ${styles.small} ${quiet ? styles.faint : styles.w600}`}
                 style={quiet ? undefined : { color: changeColor(move, chartColors) }}
               >
-                {move === null ? "—" : settled ? "0%" : formatPct(move)}
+                {move === null ? "—" : formatPct(move)}
               </span>
             </span>
           );
@@ -627,10 +632,11 @@ export const OffersTable = () => {
           const board = boardFor(row.original.brandSlug, row.original.board) as BoardBasis;
           return (
             <span
-              className={`${styles.small} ${board === "unknown" ? styles.faint : ""}`}
+              className={`${styles.inline} ${styles.small} ${board === "unknown" ? styles.faint : ""}`}
               title={row.original.board ?? t("board.notStated")}
             >
-              {BOARD_ICON[board]} {boardLabel(t, board)}
+              <OfferIcon name={board} />
+              {boardLabel(t, board)}
             </span>
           );
         },
@@ -654,7 +660,8 @@ export const OffersTable = () => {
               style={{ color: colour }}
               title={inclusionNote(t, row.original.brandSlug)}
             >
-              {state === "included" ? "✈" : state === "land-only" ? "🏨" : "?"} {flightLabel(t, state)}
+              <OfferIcon name={state === "included" ? "flight" : state === "land-only" ? "stay" : "unknown"} />
+              {flightLabel(t, state)}
             </span>
           );
         },

@@ -8,15 +8,6 @@ export type BoardBasis =
   | "all-inclusive"
   | "unknown";
 
-export const BOARD_ICON: Record<BoardBasis, string> = {
-  "room-only": "🛏",
-  breakfast: "🥐",
-  "half-board": "🍽",
-  "full-board": "🍽",
-  "all-inclusive": "🥂",
-  unknown: "–",
-};
-
 export const BOARD_ORDER: BoardBasis[] = [
   "room-only",
   "breakfast",

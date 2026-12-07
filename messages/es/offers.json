@@ -121,7 +121,8 @@
     "noPartySize": "Ningún operador vende ahora un paquete para {party, plural, one {# persona} other {# personas}}; prueba con otro número de viajeros.",
     "noMatches": "Ninguna oferta coincide con estos filtros; prueba a borrarlos o a ampliar las fechas.",
     "searchPlaceholder": "Buscar estación, hotel, país…",
-    "filters": "Filtros"
+    "filters": "Filtros",
+    "noChange": "Sin cambios"
   },
   "sparkline": {
     "label": "{count, plural, one {# noche de seguimiento} other {# noches de seguimiento}}, último {price}"

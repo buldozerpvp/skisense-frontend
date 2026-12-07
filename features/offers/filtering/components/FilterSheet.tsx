@@ -3,23 +3,22 @@
 import { useMemo, useState } from "react";
 import { Box, Drawer, Stack, Typography } from "@mui/material";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
+import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import { useLocale, useTranslations } from "next-intl";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
 import { countryName, eur } from "@/shared/format/formatters";
 import { BRANDS } from "@/features/brands/constants";
-import { PROPERTY_TYPE_ICON } from "@/features/offers/lib/hotelLabels";
 import { useOfferLabels } from "@/features/offers/hooks/useOfferLabels";
 import { SORT_ORDER } from "@/features/offers/constants";
 import { countBy, filterOffers, type OfferFilters, type Offer } from "@/features/offers/lib/offerModel";
 import { useOfferFilters } from "@/features/offers/hooks/useOfferFilters";
 import { type FlightStatus } from "@/features/offers/inclusions/lib/packageInclusions";
-import { BOARD_ICON, BOARD_ORDER, type BoardBasis } from "@/features/offers/inclusions/lib/board";
+import { BOARD_ORDER, type BoardBasis } from "@/features/offers/inclusions/lib/board";
+import { OfferIcon } from "@/features/offers/components/OfferIcon";
+import { CountryFlag } from "@/shared/flags/components/CountryFlag";
 import { ValuePicker } from "@/features/offers/filtering/components/ValuePicker";
 import { useSwipeToClose } from "@/features/offers/filtering/hooks/useSwipeToClose";
 import { FILTERABLE_PARTY_SIZES, FILTERABLE_PROPERTY_TYPES } from "@/features/offers/filtering/constants";
-
-const regionOfFlag = (flag: string): string =>
-  [...flag].map((symbol) => String.fromCharCode((symbol.codePointAt(0) ?? 0) - 0x1f1e6 + 65)).join("");
 
 export const FilterSheet = ({
   open,
@@ -41,7 +40,7 @@ export const FilterSheet = ({
   const { paperRef, dragProps } = useSwipeToClose(onClose);
 
   const resortOptions = useMemo(
-    () => countBy(offers, (offer) => offer.resortKey, (offer) => `${offer.resort} ${offer.flag}`),
+    () => countBy(offers, (offer) => offer.resortKey, (offer) => offer.resort),
     [offers]
   );
 
@@ -54,14 +53,19 @@ export const FilterSheet = ({
       countBy(
         hotelScope,
         (offer) => offer.hotelKey || undefined,
-        (offer) => `${PROPERTY_TYPE_ICON[offer.propertyType]} ${offer.hotel ?? t("unnamed")}`
+        (offer) => offer.hotel ?? t("unnamed")
       ),
     [hotelScope, t]
   );
   const countryOptions = useMemo(
-    () => countBy(offers, (offer) => offer.countryCode, (offer) => `${offer.flag} ${offer.flag ? countryName(regionOfFlag(offer.flag)) : offer.countryName}`),
+    () => countBy(offers, (offer) => offer.countryCode, (offer) => (offer.iso2 ? countryName(offer.iso2) : offer.countryName)),
     [offers]
   );
+  const isoByCountry = useMemo(() => {
+    const byCode = new Map<string, string>();
+    for (const offer of offers) if (offer.iso2) byCode.set(offer.countryCode, offer.iso2);
+    return byCode;
+  }, [offers]);
   const nightOptions = useMemo(() => {
     const seen = new Set<number>();
     for (const offer of offers) if (offer.nights) seen.add(offer.nights);
@@ -194,7 +198,8 @@ export const FilterSheet = ({
                 {BOARD_ORDER.map((board) => (
                   <Chip
                     key={board}
-                    label={`${BOARD_ICON[board]} ${labels.board(board)}`}
+                    label={labels.board(board)}
+                    icon={board === "unknown" ? undefined : <OfferIcon name={board} size={15} />}
                     on={filters.board?.includes(board) ?? false}
                     onClick={() => {
                       const base = filters.board ?? [];
@@ -214,6 +219,7 @@ export const FilterSheet = ({
                   <Chip
                     key={option.value}
                     label={option.label}
+                    icon={<CountryFlag iso2={isoByCountry.get(option.value)} />}
                     on={filters.countries?.includes(option.value) ?? false}
                     onClick={() => toggleIn("countries", option.value, countryValues)}
                   />
@@ -240,7 +246,8 @@ export const FilterSheet = ({
                 {FILTERABLE_PROPERTY_TYPES.map((type) => (
                   <Chip
                     key={type}
-                    label={`${PROPERTY_TYPE_ICON[type]} ${labels.propertyType(type)}`}
+                    label={labels.propertyType(type)}
+                    icon={<OfferIcon name={type} size={15} />}
                     on={filters.types.includes(type)}
                     onClick={() =>
                       set({
@@ -456,7 +463,7 @@ const ChipGroup = ({ children }: { children: React.ReactNode }) => {
   return <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.9 }}>{children}</Box>;
 };
 
-const Chip = ({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) => {
+const Chip = ({ label, icon, on, onClick }: { label: string; icon?: React.ReactNode; on: boolean; onClick: () => void }) => {
   return (
     <Box
       component="button"
@@ -466,18 +473,23 @@ const Chip = ({ label, on, onClick }: { label: string; on: boolean; onClick: () 
       sx={{
         minHeight: 40,
         px: 1.6,
-        borderRadius: 999,
-        border: on ? "none" : `1px solid ${COLORS.borderStrong}`,
-        bgcolor: on ? COLORS.frost : "transparent",
-        color: on ? COLORS.ink : COLORS.inkMuted,
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 0.75,
+        borderRadius: `${RADIUS.pill}px`,
+        border: `1px solid ${on ? COLORS.brand : COLORS.borderStrong}`,
+        bgcolor: on ? COLORS.brand : "transparent",
+        color: on ? COLORS.canvas : COLORS.ink,
         fontSize: 12.5,
-        fontWeight: 600,
+        fontWeight: on ? 700 : 600,
         fontFamily: "inherit",
         cursor: "pointer",
+        transition: "background-color 120ms ease, color 120ms ease",
       }}
     >
+      {on && <CheckRoundedIcon aria-hidden sx={{ fontSize: 16, mx: -0.25 }} />}
+      {icon}
       {label}
-      {on && " ✓"}
     </Box>
   );
 };
