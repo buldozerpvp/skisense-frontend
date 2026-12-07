@@ -48,7 +48,8 @@
     "copied": "Lien copié",
     "download": "Enregistrer l’image",
     "close": "Fermer",
-    "explain": "Le lien ouvre cette offre sur SkiSense. L’image montre le prix relevé ce soir."
+    "explain": "Le lien ouvre cette offre sur SkiSense. L’image montre le prix relevé ce soir.",
+    "short": "Partager"
   },
   "tags": {
     "title": "Vos étiquettes de recherche",

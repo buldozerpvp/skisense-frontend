@@ -15,12 +15,7 @@
   "hero": {
     "overline": "Inteligência de preços alpinos",
     "title": "Todas as semanas de esqui, <accent>uma só tabela de preços</accent>.",
-    "lead": "O {name} regista os preços dos operadores todas as noites, para que veja quanto custam realmente umas férias — e que semanas estão a ficar mais baratas.",
-    "offersTracked": "Ofertas seguidas",
-    "resorts": "Estações",
-    "operatorsLive": "Operadores ativos",
-    "operatorsValue": "{live, number} de {total, number}",
-    "cheapestWeek": "Semana mais barata"
+    "lead": "O {name} regista os preços dos operadores todas as noites, para que veja quanto custam realmente umas férias e saiba quando ficam mais baratas."
   },
   "home": {
     "brandsTitle": "Marcas",

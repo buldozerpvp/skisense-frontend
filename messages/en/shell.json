@@ -15,12 +15,7 @@
   "hero": {
     "overline": "Alpine price intelligence",
     "title": "Every ski week, <accent>one price list</accent>.",
-    "lead": "{name} snapshots operator pricing every night, so you can see what a holiday actually costs — and which weeks are getting cheaper.",
-    "offersTracked": "Offers tracked",
-    "resorts": "Resorts",
-    "operatorsLive": "Operators live",
-    "operatorsValue": "{live, number} of {total, number}",
-    "cheapestWeek": "Cheapest week"
+    "lead": "{name} snapshots operator pricing every night, so you can see what a vacation actually costs and know when it gets cheaper."
   },
   "home": {
     "brandsTitle": "Brands",

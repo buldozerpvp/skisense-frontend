@@ -48,7 +48,8 @@
     "copied": "Link copied",
     "download": "Save image",
     "close": "Close",
-    "explain": "The link opens this offer on SkiSense. The picture is the price as collected tonight."
+    "explain": "The link opens this offer on SkiSense. The picture is the price as collected tonight.",
+    "short": "Share"
   },
   "tags": {
     "title": "Your search tags",

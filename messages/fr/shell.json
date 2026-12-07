@@ -15,12 +15,7 @@
   "hero": {
     "overline": "Veille tarifaire alpine",
     "title": "Chaque semaine de ski, <accent>une seule grille de prix</accent>.",
-    "lead": "{name} relève chaque nuit les tarifs des voyagistes pour vous montrer le vrai coût d’un séjour — et les semaines qui baissent.",
-    "offersTracked": "Offres suivies",
-    "resorts": "Stations",
-    "operatorsLive": "Voyagistes actifs",
-    "operatorsValue": "{live, number} sur {total, number}",
-    "cheapestWeek": "Semaine la moins chère"
+    "lead": "{name} relève chaque nuit les tarifs des voyagistes pour vous montrer le vrai coût d’un séjour et vous dire quand il baisse."
   },
   "home": {
     "brandsTitle": "Voyagistes",

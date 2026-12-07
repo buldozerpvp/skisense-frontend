@@ -48,7 +48,8 @@
     "copied": "Enllaç copiat",
     "download": "Desa la imatge",
     "close": "Tanca",
-    "explain": "L’enllaç obre aquesta oferta a SkiSense. La imatge mostra el preu recollit aquesta nit."
+    "explain": "L’enllaç obre aquesta oferta a SkiSense. La imatge mostra el preu recollit aquesta nit.",
+    "short": "Comparteix"
   },
   "tags": {
     "title": "Les teves etiquetes de cerca",

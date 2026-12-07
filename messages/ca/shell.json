@@ -15,12 +15,7 @@
   "hero": {
     "overline": "Intel·ligència de preus alpina",
     "title": "Cada setmana d’esquí, <accent>una sola llista de preus</accent>.",
-    "lead": "{name} captura cada nit els preus dels operadors perquè vegis el que costen realment unes vacances i quines setmanes s’abarateixen.",
-    "offersTracked": "Ofertes seguides",
-    "resorts": "Estacions",
-    "operatorsLive": "Operadors actius",
-    "operatorsValue": "{live, number} de {total, number}",
-    "cheapestWeek": "Setmana més barata"
+    "lead": "{name} captura cada nit els preus dels operadors perquè vegis el que costen realment unes vacances i sàpigues quan s’abarateixen."
   },
   "home": {
     "brandsTitle": "Marques",

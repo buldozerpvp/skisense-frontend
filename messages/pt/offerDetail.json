@@ -48,7 +48,8 @@
     "copied": "Ligação copiada",
     "download": "Guardar imagem",
     "close": "Fechar",
-    "explain": "A ligação abre esta oferta no SkiSense. A imagem mostra o preço recolhido esta noite."
+    "explain": "A ligação abre esta oferta no SkiSense. A imagem mostra o preço recolhido esta noite.",
+    "short": "Partilhar"
   },
   "tags": {
     "title": "As suas etiquetas de pesquisa",
