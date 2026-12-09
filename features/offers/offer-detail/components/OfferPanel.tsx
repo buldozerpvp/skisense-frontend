@@ -23,6 +23,7 @@ import { HotelMap } from "@/features/resorts/hotels/components/HotelMap";
 import { changeColor, changeLabel, hasMoved } from "@/features/offers/components/OfferRow";
 import { OfferIcon } from "@/features/offers/components/OfferIcon";
 import { CountryFlag } from "@/shared/flags/components/CountryFlag";
+import { SaveButton } from "@/features/offers/saved/components/SaveButton";
 import { OfferPriceHistory } from "@/features/offers/offer-detail/components/OfferPriceHistory";
 import { OfferTags } from "@/features/offers/offer-detail/components/OfferTags";
 import { ShareOfferDialog } from "@/features/offers/offer-detail/components/ShareOfferDialog";
@@ -128,13 +129,14 @@ export const OfferPanel = ({
               <Box component="span" sx={{ whiteSpace: "nowrap" }}>{offer.brandName}</Box>
             </Stack>
           </Box>
+          <SaveButton offer={offer} outlined />
           <Box
             component="button"
             type="button"
             onClick={() => setSharing(offer.key)}
             sx={{
               flex: "none",
-              minHeight: 36,
+              minHeight: 40,
               px: 1.5,
               display: "flex",
               alignItems: "center",

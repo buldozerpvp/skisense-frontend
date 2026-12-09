@@ -157,5 +157,21 @@
   },
   "row": {
     "aboutResort": "Sobre {resort}"
+  },
+  "saved": {
+    "title": "Desats",
+    "subtitle": "Les ofertes que segueixes, desades en aquest dispositiu.",
+    "count": "{count, plural, one {# oferta en seguiment} other {# ofertes en seguiment}}, desades en aquest dispositiu.",
+    "empty": "Encara no has desat res",
+    "emptyHint": "Toca el cor de qualsevol oferta per desar-la aquí i seguir-ne el preu nit rere nit.",
+    "browse": "Veure ofertes",
+    "save": "Desa l’oferta",
+    "unsave": "Treu dels desats",
+    "cheaperSince": "{amount} menys que quan la vas desar",
+    "dearerSince": "{amount} més que quan la vas desar",
+    "sameSince": "Mateix preu que quan la vas desar",
+    "gone": "L’operador ja no l’ofereix",
+    "wasPrice": "era {price}",
+    "remove": "Treu"
   }
 }

@@ -7,18 +7,6 @@
     "table": "Tableau",
     "empty": "Pas encore assez de données"
   },
-  "section": {
-    "resort": "Station",
-    "allResorts": "Toutes les stations",
-    "summary": "{count, plural, one {# réservation} other {# réservations}} en vente · prix totaux du séjour, comparés par nuit"
-  },
-  "scrubber": {
-    "pause": "Mettre en pause",
-    "play": "Lire l’historique des prix",
-    "slider": "Jour du relevé",
-    "latest": "Dernier · {date}",
-    "checks": "{count, plural, one {# relevé de prix} other {# relevés de prix}}"
-  },
   "brand": {
     "title": "{operator} en chiffres",
     "subtitle": "Ce que coûte ce voyagiste, où il vend et comment ses prix ont évolué.",
@@ -60,28 +48,6 @@
     "axis": "Prix par personne et par nuit",
     "typicalMarker": "station type {price}"
   },
-  "cheapest": {
-    "title": "Où une semaine de ski est la moins chère actuellement",
-    "subtitle": "Chaque barre va de la réservation la moins chère d’une station à sa réservation type, prix par nuit sur l’ensemble du séjour, pour qu’un long week-end ne paraisse pas bon marché simplement parce qu’il est court.",
-    "empty": "Aucune offre ne correspond à ces filtres.",
-    "colResort": "Station",
-    "colCountry": "Pays",
-    "colOperator": "Voyagiste",
-    "colDeparts": "Départ",
-    "colNights": "Nuits",
-    "colTotal": "Total min.",
-    "colPerNight": "Par nuit",
-    "colTypical": "Type / nuit",
-    "colOffers": "Offres",
-    "best": "réservation la moins chère du tableau — {resort}, {nights, plural, one {# nuit} other {# nuits}} à partir du {date} avec {operator}",
-    "bestPax": "réservation la moins chère du tableau — {resort}, {nights, plural, one {# nuit} other {# nuits}} à partir du {date} avec {operator}, total pour {pax, plural, one {# personne} other {# personnes}}",
-    "aria": "Stations les moins chères actuellement, {count, plural, one {# station} other {# stations}}",
-    "tipCheapest": "Le moins cher : <b>{price}</b> au total pour {nights, plural, one {# nuit} other {# nuits}}",
-    "tipDeparts": "{operator} · départ le {date}",
-    "tipTypical": "{price}/nuit, ici en général {typical}/nuit · {count, plural, one {# offre} other {# offres}}",
-    "nights": "{count, plural, one {# nuit} other {# nuits}}",
-    "axis": "Coût total de la réservation, par nuit"
-  },
   "seasons": {
     "title": "Quand chaque voyagiste est le moins cher",
     "subtitle": "Une ligne par voyagiste, qui suit la nuit la moins chère qu’il vend pour chaque semaine de départ. Là où une ligne plonge, c’est sa semaine la plus avantageuse ; là où deux se croisent, le moins cher du marché change. Prix par nuit sur l’ensemble du séjour, pour qu’un long week-end ne paraisse pas bon marché simplement parce qu’il est court.",
@@ -90,21 +56,61 @@
     "weekOf": "Semaine du {date}",
     "from": "dès {price}"
   },
-  "swarm": {
-    "title": "Toutes les offres suivies, nuit après nuit",
-    "subtitle": "Un point par offre — en abscisse la semaine de départ, en ordonnée le prix par nuit et par personne. En turquoise, les offres en baisse depuis notre premier relevé ; en rouge, celles en hausse.",
-    "empty": "Il faut deux nuits de relevés pour voir les prix bouger.",
+  "pulse": {
+    "title": "Pouls du marché",
+    "subtitle": "Chaque nuit, nous revérifions chaque offre. Les barres comptent combien sont devenues moins chères ou plus chères depuis notre dernier passage ; la ligne est un indice des prix des mêmes offres, donc les offres qui apparaissent ou disparaissent ne la font pas bouger.",
+    "empty": "Les tendances apparaîtront quand les mêmes offres auront été vérifiées deux nuits.",
+    "aria": "Variations de prix nuit par nuit et indice des prix sur {count, plural, one {# nuit} other {# nuits}}",
+    "headlineUp": "Les prix ont <b>augmenté de {amount}</b> depuis le {date}",
+    "headlineDown": "Les prix ont <b>baissé de {amount}</b> depuis le {date}",
+    "headlineFlat": "Les prix sont au même niveau que le {date}",
+    "readout": "<b>{date}</b> · {cheaper, number} en baisse · {dearer, number} en hausse · indice {index}",
+    "dearer": "En hausse",
+    "cheaper": "En baisse",
+    "indexKey": "Indice des prix (100 = départ)",
     "colNight": "Nuit",
-    "colOffers": "Offres",
     "colCheaper": "En baisse",
     "colDearer": "En hausse",
-    "colMedian": "Médiane par nuit",
-    "caption": "{offers, plural, one {# offre} other {# offres}} le {date} : {cheaper, number} en baisse et {dearer, number} en hausse depuis la nuit où nous avons commencé à les suivre.",
-    "captionEmpty": "Pas encore assez de nuits relevées.",
-    "nightOf": "nuit {current, number} sur {total, number}",
-    "cheaper": "{count, number} en baisse",
-    "dearer": "{count, number} en hausse",
-    "reducedNote": "Les animations sont désactivées : la nuit la plus récente est affichée.",
-    "loopNote": "Rejoue en boucle toutes les nuits relevées. Survolez pour figer l’image."
+    "colRechecked": "Revérifiées",
+    "colIndex": "Indice"
+  },
+  "calendar": {
+    "title": "Calendrier de la saison",
+    "subtitle": "Le forfait avec vol le moins cher, par personne et par nuit, par station et semaine de départ. Plus foncé = plus cher ; la semaine la moins chère de chaque station est encadrée. Touchez une case pour la lire.",
+    "empty": "Aucun forfait avec vol en vente pour l’instant.",
+    "aria": "Calendrier des prix, {resorts} stations sur {weeks} semaines",
+    "readout": "<b>{resort}</b> · semaine du {date} · dès <b>{price}</b> la nuit par personne avec {operator}",
+    "readoutBest": "<b>{resort}</b> · semaine du {date} · dès <b>{price}</b> la nuit par personne avec {operator} · sa semaine la moins chère",
+    "readoutNone": "<b>{resort}</b> · semaine du {date} · rien en vente",
+    "cheaper": "Moins cher",
+    "dearer": "Plus cher",
+    "bestKey": "Semaine la moins chère de la station",
+    "noneKey": "Pas en vente",
+    "colResort": "Station",
+    "colBestWeek": "Semaine la moins chère",
+    "colFrom": "Dès / nuit",
+    "colOperator": "Opérateur",
+    "colWeeks": "Semaines en vente"
+  },
+  "budget": {
+    "title": "Selon votre budget",
+    "subtitle": "Forfaits avec vol vendus pour {pax}, dans votre budget, par station. Les prix sont le total de la réservation.",
+    "empty": "Aucun forfait avec vol pour deux en vente pour l’instant.",
+    "upTo": "Total pour {pax}, jusqu’à",
+    "sliderLabel": "Budget pour {pax} personnes",
+    "stayLabel": "Durée du séjour",
+    "stay": {
+      "any": "Toutes durées",
+      "short": "Courts séjours",
+      "week": "Une semaine ou plus"
+    },
+    "nothing": "Rien pour {pax} à ce prix pour l’instant. Montez un peu.",
+    "summary": "<b>{offers, plural, one {# forfait} other {# forfaits}}</b> dans {resorts, plural, one {# station} other {# stations}}",
+    "rowValue": "{count, plural, one {# forfait} other {# forfaits}} · dès {price}",
+    "colResort": "Station",
+    "colPackages": "Forfaits",
+    "colFrom": "Total le moins cher",
+    "colOperator": "Opérateur",
+    "colDeparts": "Départ"
   }
 }

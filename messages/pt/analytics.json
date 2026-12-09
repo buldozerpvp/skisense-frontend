@@ -7,18 +7,6 @@
     "table": "Tabela",
     "empty": "Ainda não há dados suficientes"
   },
-  "section": {
-    "resort": "Estação",
-    "allResorts": "Todas as estações",
-    "summary": "{count, plural, one {# reserva} other {# reservas}} à venda · os preços são totais da reserva, comparados por noite"
-  },
-  "scrubber": {
-    "pause": "Pausar reprodução",
-    "play": "Reproduzir histórico de preços",
-    "slider": "Dia do registo",
-    "latest": "Mais recente · {date}",
-    "checks": "{count, plural, one {# verificação de preços} other {# verificações de preços}}"
-  },
   "brand": {
     "title": "{operator} em números",
     "subtitle": "Quanto custa este operador, onde vende e como evoluíram os seus preços.",
@@ -60,28 +48,6 @@
     "axis": "Preço por pessoa e por noite",
     "typicalMarker": "estação típica {price}"
   },
-  "cheapest": {
-    "title": "Onde uma semana de esqui é mais barata agora",
-    "subtitle": "Cada barra vai da reserva mais barata de uma estação até à típica, com o preço por noite sobre a reserva completa, para que um fim de semana prolongado não pareça barato só por ser curto.",
-    "empty": "Nenhuma oferta corresponde a estes filtros.",
-    "colResort": "Estação",
-    "colCountry": "País",
-    "colOperator": "Operador",
-    "colDeparts": "Partida",
-    "colNights": "Noites",
-    "colTotal": "Total mín.",
-    "colPerNight": "Por noite",
-    "colTypical": "Típico / noite",
-    "colOffers": "Ofertas",
-    "best": "reserva mais barata do quadro — {resort}, {nights, plural, one {# noite} other {# noites}} a partir de {date} com a {operator}",
-    "bestPax": "reserva mais barata do quadro — {resort}, {nights, plural, one {# noite} other {# noites}} a partir de {date} com a {operator}, total para {pax, plural, one {# pessoa} other {# pessoas}}",
-    "aria": "Estações mais baratas neste momento, {count, plural, one {# estação} other {# estações}}",
-    "tipCheapest": "Mais barata: <b>{price}</b> no total por {nights, plural, one {# noite} other {# noites}}",
-    "tipDeparts": "{operator} · partida a {date}",
-    "tipTypical": "{price}/noite, aqui o típico é {typical}/noite · {count, plural, one {# oferta} other {# ofertas}}",
-    "nights": "{count, plural, one {# noite} other {# noites}}",
-    "axis": "Custo total da reserva, por noite"
-  },
   "seasons": {
     "title": "Quando cada operador é mais barato",
     "subtitle": "Uma linha por operador, seguindo a noite mais barata que vende em cada semana de partida. Onde uma linha desce é a semana de pechincha desse operador; onde duas se cruzam, muda o nome mais barato do mercado. Preço por noite sobre a reserva completa, para que um fim de semana prolongado não pareça barato só por ser curto.",
@@ -90,21 +56,61 @@
     "weekOf": "Semana de partida de {date}",
     "from": "desde {price}"
   },
-  "swarm": {
-    "title": "Todas as ofertas seguidas, noite a noite",
-    "subtitle": "Um ponto por oferta — na horizontal, a semana de partida; na vertical, o custo por noite e por pessoa. Azul-turquesa baixou desde que a vimos pela primeira vez, vermelho subiu.",
-    "empty": "São precisas duas noites de recolha para se poder ver os preços a mudar.",
+  "pulse": {
+    "title": "Pulso do mercado",
+    "subtitle": "Todas as noites voltamos a verificar cada oferta. As barras contam quantas ficaram mais baratas ou mais caras desde a última vez que as vimos; a linha é um índice de preços das mesmas ofertas, por isso ofertas que entram e saem não a movem.",
+    "empty": "As tendências começam quando as mesmas ofertas tiverem sido verificadas em duas noites.",
+    "aria": "Variações de preço noite a noite e índice de preços ao longo de {count, plural, one {# noite} other {# noites}}",
+    "headlineUp": "Os preços <b>subiram {amount}</b> desde {date}",
+    "headlineDown": "Os preços <b>desceram {amount}</b> desde {date}",
+    "headlineFlat": "Os preços estão como em {date}",
+    "readout": "<b>{date}</b> · {cheaper, number} mais baratas · {dearer, number} mais caras · índice {index}",
+    "dearer": "Mais caras",
+    "cheaper": "Mais baratas",
+    "indexKey": "Índice de preços (100 = início)",
     "colNight": "Noite",
-    "colOffers": "Ofertas",
     "colCheaper": "Mais baratas",
     "colDearer": "Mais caras",
-    "colMedian": "Mediana por noite",
-    "caption": "{offers, plural, one {# oferta} other {# ofertas}} a {date}: {cheaper, number} mais baratas e {dearer, number} mais caras do que na noite em que as começámos a seguir.",
-    "captionEmpty": "Ainda não há noites de recolha suficientes.",
-    "nightOf": "noite {current, number} de {total, number}",
-    "cheaper": "{count, number} mais baratas",
-    "dearer": "{count, number} mais caras",
-    "reducedNote": "O movimento está desativado, por isso é mostrada a noite mais recente.",
-    "loopNote": "Repete todas as noites recolhidas, em ciclo. Aponte para o gráfico para o parar."
+    "colRechecked": "Reverificadas",
+    "colIndex": "Índice"
+  },
+  "calendar": {
+    "title": "Calendário da temporada",
+    "subtitle": "O pacote com voo mais barato por pessoa por noite, por estância e semana de partida. Mais escuro = mais caro; a semana mais barata de cada estância está contornada. Toque num quadrado para o ler.",
+    "empty": "Ainda não há pacotes com voo à venda.",
+    "aria": "Calendário de preços, {resorts} estâncias por {weeks} semanas",
+    "readout": "<b>{resort}</b> · semana de {date} · desde <b>{price}</b> por noite por pessoa com {operator}",
+    "readoutBest": "<b>{resort}</b> · semana de {date} · desde <b>{price}</b> por noite por pessoa com {operator} · a sua semana mais barata",
+    "readoutNone": "<b>{resort}</b> · semana de {date} · nada à venda",
+    "cheaper": "Mais barato",
+    "dearer": "Mais caro",
+    "bestKey": "Semana mais barata da estância",
+    "noneKey": "Não está à venda",
+    "colResort": "Estância",
+    "colBestWeek": "Semana mais barata",
+    "colFrom": "Desde / noite",
+    "colOperator": "Operador",
+    "colWeeks": "Semanas à venda"
+  },
+  "budget": {
+    "title": "Pesquisa por orçamento",
+    "subtitle": "Pacotes com voo vendidos para {pax}, dentro do seu orçamento, por estância. Os preços são o total da reserva.",
+    "empty": "Ainda não há pacotes com voo para dois à venda.",
+    "upTo": "Total para {pax}, até",
+    "sliderLabel": "Orçamento para {pax} pessoas",
+    "stayLabel": "Duração da estadia",
+    "stay": {
+      "any": "Qualquer duração",
+      "short": "Escapadinhas",
+      "week": "Uma semana ou mais"
+    },
+    "nothing": "Ainda não há nada para {pax} a este preço. Suba um pouco.",
+    "summary": "<b>{offers, plural, one {# pacote} other {# pacotes}}</b> em {resorts, plural, one {# estância} other {# estâncias}}",
+    "rowValue": "{count, plural, one {# pacote} other {# pacotes}} · desde {price}",
+    "colResort": "Estância",
+    "colPackages": "Pacotes",
+    "colFrom": "Total mais barato",
+    "colOperator": "Operador",
+    "colDeparts": "Partida"
   }
 }

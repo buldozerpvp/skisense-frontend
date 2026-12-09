@@ -7,18 +7,6 @@
     "table": "Table",
     "empty": "Not enough data yet"
   },
-  "section": {
-    "resort": "Resort",
-    "allResorts": "All resorts",
-    "summary": "{count, plural, one {# booking} other {# bookings}} on sale · prices are booking totals, compared per night"
-  },
-  "scrubber": {
-    "pause": "Pause playback",
-    "play": "Play price history",
-    "slider": "Snapshot day",
-    "latest": "Latest · {date}",
-    "checks": "{count, plural, one {# price check} other {# price checks}}"
-  },
   "brand": {
     "title": "{operator} in numbers",
     "subtitle": "What this operator costs, where it sells, and how its prices have moved.",
@@ -60,28 +48,6 @@
     "axis": "Price per person per night",
     "typicalMarker": "typical resort {price}"
   },
-  "cheapest": {
-    "title": "Where a ski week is cheapest right now",
-    "subtitle": "Each bar runs from a resort's cheapest booking to its typical one, priced per night on the whole booking so a long weekend can't look cheap just for being short.",
-    "empty": "No offers match these filters.",
-    "colResort": "Resort",
-    "colCountry": "Country",
-    "colOperator": "Operator",
-    "colDeparts": "Departs",
-    "colNights": "Nights",
-    "colTotal": "Cheapest total",
-    "colPerNight": "Per night",
-    "colTypical": "Typical / night",
-    "colOffers": "Offers",
-    "best": "cheapest booking on the board — {resort}, {nights, plural, one {# night} other {# nights}} from {date} with {operator}",
-    "bestPax": "cheapest booking on the board — {resort}, {nights, plural, one {# night} other {# nights}} from {date} with {operator}, total for {pax, plural, one {# person} other {# people}}",
-    "aria": "Cheapest resorts right now, {count, plural, one {# resort} other {# resorts}}",
-    "tipCheapest": "Cheapest: <b>{price}</b> total for {nights, plural, one {# night} other {# nights}}",
-    "tipDeparts": "{operator} · departs {date}",
-    "tipTypical": "{price}/night, typical here {typical}/night · {count, plural, one {# offer} other {# offers}}",
-    "nights": "{count, plural, one {# night} other {# nights}}",
-    "axis": "Total booking cost, per night"
-  },
   "seasons": {
     "title": "When each operator is cheapest",
     "subtitle": "One line per operator, following the cheapest night it sells for each departure week. Where a line dives is that operator's bargain week; where two cross, the cheapest name in the market changes hands. Priced per night on the whole booking so a long weekend can't look cheap just for being short.",
@@ -90,21 +56,61 @@
     "weekOf": "Departing week of {date}",
     "from": "from {price}"
   },
-  "swarm": {
-    "title": "Every tracked offer, night by night",
-    "subtitle": "One dot per offer — across is the week it departs, up is what it costs a night per person. Aqua has come down since we first saw it, red has gone up.",
-    "empty": "Two nights of collection are needed before prices can be watched moving.",
+  "pulse": {
+    "title": "Market pulse",
+    "subtitle": "Every night we recheck each offer. Bars count how many got cheaper or dearer since we last saw them; the line is a price index of the same offers, so offers coming and going can't move it.",
+    "empty": "Trends start once the same offers have been checked on two nights.",
+    "aria": "Nightly price moves and price index over {count, plural, one {# night} other {# nights}}",
+    "headlineUp": "Prices are <b>up {amount}</b> since {date}",
+    "headlineDown": "Prices are <b>down {amount}</b> since {date}",
+    "headlineFlat": "Prices are where they were on {date}",
+    "readout": "<b>{date}</b> · {cheaper, number} cheaper · {dearer, number} dearer · index {index}",
+    "dearer": "Got dearer",
+    "cheaper": "Got cheaper",
+    "indexKey": "Price index (100 = start)",
     "colNight": "Night",
-    "colOffers": "Offers",
     "colCheaper": "Cheaper",
     "colDearer": "Dearer",
-    "colMedian": "Median a night",
-    "caption": "{offers, plural, one {# offer} other {# offers}} on {date}: {cheaper, number} cheaper and {dearer, number} dearer than the night we started watching them.",
-    "captionEmpty": "Not enough collected nights yet.",
-    "nightOf": "night {current, number} of {total, number}",
-    "cheaper": "{count, number} cheaper",
-    "dearer": "{count, number} dearer",
-    "reducedNote": "Motion is off, so this shows the most recent night.",
-    "loopNote": "Replays every collected night, on a loop. Point at it to hold it still."
+    "colRechecked": "Rechecked",
+    "colIndex": "Index"
+  },
+  "calendar": {
+    "title": "Season calendar",
+    "subtitle": "The cheapest flight package per person per night, by resort and departure week. Darker is dearer; each resort's cheapest week is outlined. Tap a square to read it.",
+    "empty": "No flight packages on sale yet.",
+    "aria": "Price calendar, {resorts} resorts by {weeks} weeks",
+    "readout": "<b>{resort}</b> · week of {date} · from <b>{price}</b> a night per person with {operator}",
+    "readoutBest": "<b>{resort}</b> · week of {date} · from <b>{price}</b> a night per person with {operator} · its cheapest week",
+    "readoutNone": "<b>{resort}</b> · week of {date} · nothing on sale",
+    "cheaper": "Cheaper",
+    "dearer": "Dearer",
+    "bestKey": "Resort's cheapest week",
+    "noneKey": "Not on sale",
+    "colResort": "Resort",
+    "colBestWeek": "Cheapest week",
+    "colFrom": "From / night",
+    "colOperator": "Operator",
+    "colWeeks": "Weeks on sale"
+  },
+  "budget": {
+    "title": "Budget finder",
+    "subtitle": "Flight packages sold for {pax}, at or under your budget, by resort. Prices are the total the booking costs.",
+    "empty": "No flight packages for two on sale yet.",
+    "upTo": "Total for {pax}, up to",
+    "sliderLabel": "Budget for {pax} people",
+    "stayLabel": "Stay length",
+    "stay": {
+      "any": "Any length",
+      "short": "Short breaks",
+      "week": "A week or more"
+    },
+    "nothing": "Nothing for {pax} at this price yet. Slide a little higher.",
+    "summary": "<b>{offers, plural, one {# package} other {# packages}}</b> in {resorts, plural, one {# resort} other {# resorts}}",
+    "rowValue": "{count, plural, one {# package} other {# packages}} · from {price}",
+    "colResort": "Resort",
+    "colPackages": "Packages",
+    "colFrom": "Cheapest total",
+    "colOperator": "Operator",
+    "colDeparts": "Departs"
   }
 }

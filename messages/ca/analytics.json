@@ -7,18 +7,6 @@
     "table": "Taula",
     "empty": "Encara no hi ha prou dades"
   },
-  "section": {
-    "resort": "Estació",
-    "allResorts": "Totes les estacions",
-    "summary": "{count, plural, one {# reserva} other {# reserves}} a la venda · els preus són totals de la reserva, comparats per nit"
-  },
-  "scrubber": {
-    "pause": "Posa en pausa la reproducció",
-    "play": "Reprodueix l’historial de preus",
-    "slider": "Dia de la captura",
-    "latest": "Darrera · {date}",
-    "checks": "{count, plural, one {# comprovació de preus} other {# comprovacions de preus}}"
-  },
   "brand": {
     "title": "{operator} en xifres",
     "subtitle": "Quant costa aquest operador, on ven i com han evolucionat els seus preus.",
@@ -60,28 +48,6 @@
     "axis": "Preu per persona i nit",
     "typicalMarker": "estació habitual {price}"
   },
-  "cheapest": {
-    "title": "On és més barata ara una setmana d’esquí",
-    "subtitle": "Cada barra va de la reserva més barata d’una estació a la seva reserva habitual, amb el preu per nit sobre tota la reserva, perquè un cap de setmana llarg no sembli barat només per ser curt.",
-    "empty": "Cap oferta coincideix amb aquests filtres.",
-    "colResort": "Estació",
-    "colCountry": "País",
-    "colOperator": "Operador",
-    "colDeparts": "Sortida",
-    "colNights": "Nits",
-    "colTotal": "Total mín.",
-    "colPerNight": "Per nit",
-    "colTypical": "Habitual / nit",
-    "colOffers": "Ofertes",
-    "best": "la reserva més barata del tauler: {resort}, {nights, plural, one {# nit} other {# nits}} des del {date} amb {operator}",
-    "bestPax": "la reserva més barata del tauler: {resort}, {nights, plural, one {# nit} other {# nits}} des del {date} amb {operator}, total per a {pax, plural, one {# persona} other {# persones}}",
-    "aria": "Estacions més barates ara mateix, {count, plural, one {# estació} other {# estacions}}",
-    "tipCheapest": "Més barata: <b>{price}</b> en total per {nights, plural, one {# nit} other {# nits}}",
-    "tipDeparts": "{operator} · sortida el {date}",
-    "tipTypical": "{price}/nit, habitual aquí {typical}/nit · {count, plural, one {# oferta} other {# ofertes}}",
-    "nights": "{count, plural, one {# nit} other {# nits}}",
-    "axis": "Cost total de la reserva, per nit"
-  },
   "seasons": {
     "title": "Quan és més barat cada operador",
     "subtitle": "Una línia per operador, que segueix la nit més barata que ven per a cada setmana de sortida. On una línia cau en picat hi ha la setmana ganga d’aquell operador; on se’n creuen dues, canvia el nom més barat del mercat. Preu per nit sobre tota la reserva, perquè un cap de setmana llarg no sembli barat només per ser curt.",
@@ -90,21 +56,61 @@
     "weekOf": "Setmana de sortida del {date}",
     "from": "des de {price}"
   },
-  "swarm": {
-    "title": "Totes les ofertes seguides, nit a nit",
-    "subtitle": "Un punt per oferta: en horitzontal, la setmana de sortida; en vertical, el que costa per persona i nit. Les aiguamarina han baixat des que les vam veure per primer cop; les vermelles han pujat.",
-    "empty": "Calen dues nits de recollida per poder veure com es mouen els preus.",
+  "pulse": {
+    "title": "Pols del mercat",
+    "subtitle": "Cada nit tornem a comprovar cada oferta. Les barres compten quantes s’han abaratit o encarit des de l’última vegada que les vam veure; la línia és un índex de preus de les mateixes ofertes, de manera que les ofertes que entren i surten no la mouen.",
+    "empty": "Les tendències comencen quan les mateixes ofertes s’han comprovat dues nits.",
+    "aria": "Canvis de preu nit a nit i índex de preus durant {count, plural, one {# nit} other {# nits}}",
+    "headlineUp": "Els preus han <b>pujat un {amount}</b> des del {date}",
+    "headlineDown": "Els preus han <b>baixat un {amount}</b> des del {date}",
+    "headlineFlat": "Els preus estan com el {date}",
+    "readout": "<b>{date}</b> · {cheaper, number} més barates · {dearer, number} més cares · índex {index}",
+    "dearer": "Més cares",
+    "cheaper": "Més barates",
+    "indexKey": "Índex de preus (100 = inici)",
     "colNight": "Nit",
-    "colOffers": "Ofertes",
     "colCheaper": "Més barates",
     "colDearer": "Més cares",
-    "colMedian": "Mediana per nit",
-    "caption": "{offers, plural, one {# oferta} other {# ofertes}} el {date}: {cheaper, number} més barates i {dearer, number} més cares que la nit en què vam començar a seguir-les.",
-    "captionEmpty": "Encara no hi ha prou nits recollides.",
-    "nightOf": "nit {current, number} de {total, number}",
-    "cheaper": "{count, number} més barates",
-    "dearer": "{count, number} més cares",
-    "reducedNote": "L’animació està desactivada, així que es mostra la nit més recent.",
-    "loopNote": "Reprodueix en bucle totes les nits recollides. Passa-hi el punter per aturar-lo."
+    "colRechecked": "Recomprovades",
+    "colIndex": "Índex"
+  },
+  "calendar": {
+    "title": "Calendari de temporada",
+    "subtitle": "El paquet amb vol més barat per persona i nit, per estació i setmana de sortida. Més fosc = més car; la setmana més barata de cada estació està emmarcada. Toca una casella per llegir-la.",
+    "empty": "Encara no hi ha paquets amb vol a la venda.",
+    "aria": "Calendari de preus, {resorts} estacions per {weeks} setmanes",
+    "readout": "<b>{resort}</b> · setmana del {date} · des de <b>{price}</b> per nit i persona amb {operator}",
+    "readoutBest": "<b>{resort}</b> · setmana del {date} · des de <b>{price}</b> per nit i persona amb {operator} · la seva setmana més barata",
+    "readoutNone": "<b>{resort}</b> · setmana del {date} · res a la venda",
+    "cheaper": "Més barat",
+    "dearer": "Més car",
+    "bestKey": "Setmana més barata de l’estació",
+    "noneKey": "No a la venda",
+    "colResort": "Estació",
+    "colBestWeek": "Setmana més barata",
+    "colFrom": "Des de / nit",
+    "colOperator": "Operador",
+    "colWeeks": "Setmanes a la venda"
+  },
+  "budget": {
+    "title": "Cercador per pressupost",
+    "subtitle": "Paquets amb vol venuts per a {pax}, dins del teu pressupost, per estació. Els preus són el total de la reserva.",
+    "empty": "Encara no hi ha paquets amb vol per a dos a la venda.",
+    "upTo": "Total per a {pax}, fins a",
+    "sliderLabel": "Pressupost per a {pax} persones",
+    "stayLabel": "Durada de l’estada",
+    "stay": {
+      "any": "Qualsevol durada",
+      "short": "Escapades curtes",
+      "week": "Una setmana o més"
+    },
+    "nothing": "Encara no hi ha res per a {pax} a aquest preu. Puja una mica.",
+    "summary": "<b>{offers, plural, one {# paquet} other {# paquets}}</b> en {resorts, plural, one {# estació} other {# estacions}}",
+    "rowValue": "{count, plural, one {# paquet} other {# paquets}} · des de {price}",
+    "colResort": "Estació",
+    "colPackages": "Paquets",
+    "colFrom": "Total més barat",
+    "colOperator": "Operador",
+    "colDeparts": "Sortida"
   }
 }

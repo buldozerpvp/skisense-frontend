@@ -28,9 +28,8 @@ features/
     hotels/              hotel photos and where a hotel stands
   brands/                operator pages, hero, tiles
     clubmed/             the one operator with page content of its own
-  analytics/             the fold, the scrubber, the cards
+  analytics/             the analytics page, its models and the brand fold
     charts/              the hand-rolled SVG charts themselves
-    swarm/               the home page's self-playing band of every offer
   prices/                the API, the database and the query hooks everything reads
   app-shell/             header, phone shell, theme, viewport
 shared/
@@ -125,17 +124,14 @@ collector machine being reachable from the internet.
 
 - `app/page.tsx` — hero, brand tiles, the combined offers table. **Analytics is
   not on the home page**; it is its own route.
-- `app/analytics` — the swarm and every price chart, one `AnalyticsPane` shared
-  by both surfaces. It used to be split: the band lived on the home page and
-  the phone got `AnalyticsScreen`, a separate three-tab screen of bars that
-  reimplemented cheapest-resorts, movers and a month band in miniature. Two
-  implementations of the same question drift, so the phone now gets the real
-  charts — they are all measured from their container and fit a 390px screen.
-  One thing was lost in the merge and is worth knowing: `AnalyticsScreen` read
-  the phone's `useOfferFilters`, so the charts followed the list's filters.
-  `AnalyticsSection` scopes by `selectedBrands` only, so on a phone the charts
-  now show everything. Wiring the phone filter store into `AnalyticsSection`
-  is the fix, not bringing the second screen back.
+- `app/analytics` — four charts, one `AnalyticsPane` shared by both
+  surfaces: the market pulse, the season calendar, the budget finder and when
+  each operator is cheapest. See "The analytics page" below. The phone gets
+  the same charts as the desktop — they are all measured from their container
+  and fit a 390px screen — because two implementations of the same question
+  drift. `AnalyticsPane` scopes by `selectedBrands` only, so on a phone the
+  charts show everything rather than following the list's filters; wiring the
+  phone filter store into it is the fix if that is ever wanted.
 - `app/brands/[slug]` — brand hero, **the offers table first**, then that
   brand's own analytics. A brand with no stored snapshot shows a plain
   "no prices collected yet" note instead of a page of zeroes.
@@ -387,9 +383,8 @@ brings its own header and bottom bar.
 - **A short result list explains itself.** When a search matches more than
   the filters allow through, the list says how many are hidden and offers one
   tap to clear. Silence there reads as a broken index.
-- Analytics reads the same filtered set as the list. Its month band uses one
-  hue at varying weight — the aqua/red pair means price *change*, and a dear
-  month is not a month that rose.
+- The season calendar uses one hue at varying weight — the aqua/red pair
+  means price *change*, and a dear week is not a week that rose.
 
 ## Opening an offer
 
@@ -464,6 +459,31 @@ drifted apart by the second change, so there is only one.
 - **A selected filter chip is filled** — `brand` ground, `canvas` text and
   a drawn check — the same treatment as the primary button. The old pale
   frost fill with a "✓" character read as unselected on most screens.
+
+## Saved offers
+
+- **A heart saves an offer to watch later**, on every phone row and beside
+  Share in the offer panel. The Saved tab (`/saved`, the third tab in the
+  phone bar, a pill in the desktop top bar) lists them newest first, with a
+  count badge on the tab. Like tags, saves live in `localStorage`
+  (`SAVED_OFFERS_STORAGE_KEY`) through the `useSavedOffers` store — per
+  device, because there is no account yet.
+- **Saved by booking identity, not by key**, for the same reason as tags: the
+  key ends in the price. `findOfferByKey` finds today's version of it.
+- **Each save keeps the price it was saved at** and the facts needed to name
+  it, so the Saved list can say "€120 less than when you saved it" — the
+  point of watching — and can still show an offer the operator has stopped
+  listing, as "no longer listed" with a Remove button, rather than letting it
+  vanish silently. Under `SAVED_PRICE_TOLERANCE_EUR` it says "same price".
+- **Saving is pink, a token of its own** (`saved` / `savedSoft`): the filled
+  heart, the count badge, the Saved pill in the top bar and the empty-state
+  heart. Not `brand`, so it reads as yours rather than as navigation, and
+  deliberately not `negative`: red is the "dearer" half of the change pair
+  and means a price went up. Text on a `saved` fill is `surface`, which is
+  white in light mode and navy in dark, where the pink is lifted too far for
+  white to read.
+- Every write loads the store first, so a save made before anything read
+  storage cannot overwrite what was already there.
 
 ## Tags and sharing an offer
 
@@ -859,43 +879,46 @@ operator; and Club Med's stored prices jumped ~40% between the 17 Oct snapshot
 and a live call, which is either an October sale or a collection fault and is
 worth a look.
 
-## The price band
+## The analytics page
 
-`features/analytics/swarm` opens the analytics page on both surfaces: every
-tracked offer as one dot — across is the week it departs, up is what it costs
-a night per person — replaying every collected night on a loop, with no
-control to press. It holds still while the pointer is on it, while the tab is
-hidden and while it is scrolled off screen, and under reduced motion it draws
-the latest night once and never animates.
+Four questions, one chart each, in this order on both surfaces. It replaced a
+self-playing swarm of every offer, a snapshot scrubber and a cheapest-resorts
+bar chart: they were striking, but none of them answered a question a
+traveller asks, and the swarm alone was a canvas, a playback loop and a page
+of rules to keep it honest.
 
-- **The dots are canvas, the frame is SVG.** Around 3,100 offers are drawn per
-  night, which is four times what the budget below contemplates: as SVG that
-  is 3,100 elements reconciled and re-laid-out every frame, and it janks. The
-  canvas sits under an SVG overlay that carries the axes, so the frame stays
-  crisp and the axes stay still. Dots are batched into 17 colour buckets and
-  painted as 17 paths, not 3,100 fills.
-- **Positions tween, colour snaps** — the same rule as the SVG charts, and the
-  reason colour is resolved from the night being moved *to* before the move
-  starts.
-- **Price is on a log axis.** The range is €46 to €1,823 a night; on a linear
-  axis nineteen offers in twenty sit in the bottom third and nothing can be
-  read. Ticks are an explicit ladder (`PRICE_TICK_LADDER`) because d3's log
-  ticks print every integer multiple and the labels collide.
-- **Dots carry a fixed, hashed jitter of under half a day.** Operators sell
-  Saturday departures, so without it a week's worth of offers is one vertical
-  line. Hashed from the offer key so it never shimmers between frames.
-- **Colour has a noise floor.** Under 2% an offer is drawn neutral; the ramp
-  saturates at the 75th percentile of the moves above that floor. Scaled to
-  the largest move instead, a typical 3% change is indistinguishable from no
-  change at all and the whole cloud reads as grey.
-- **An offer is drawn on a night only if its operator's latest collection on
-  or before that night actually listed it.** Carrying a price forward past a
-  collection that omitted the offer invents an offer that was not on sale;
-  dropping it on a night the operator simply did not run would blank a sixth
-  of the cloud. This is the same "still on sale is per operator" rule the rest
-  of the app follows.
-- **The band starts at the first night whose offers are still recognisable on
-  the next one.** See the identity note under Data.
+- **Market pulse** (`MarketPulse`, `lib/marketPulse.ts`) — is it getting
+  cheaper? Each collected night, every offer is compared with **its own
+  previous observation** (not with "yesterday", so a night an operator skipped
+  doesn't fabricate a move); bars count how many fell and rose by at least
+  `PULSE_MOVE_PCT`, and the line is the chained matched-basket index of the
+  same comparisons. A night on which fewer than `PULSE_MIN_IDENTITY_OVERLAP` of
+  the offers were seen before is skipped and the index carries forward — that
+  is how it survives the identity breaks described under Data. The headline
+  says the move in words ("up 5.4% since 15 Oct"); it is a magnitude beside a
+  word, so it carries no sign.
+- **Season calendar** (`SeasonCalendar`, `lib/seasonCalendar.ts`) — which
+  week, which resort? The twelve resorts with the most flight packages, by
+  Monday of the departure week, each cell the cheapest per person per night.
+  One hue on a log scale clipped at the 3rd and 97th percentile, floored at
+  `CALENDAR_RAMP_FLOOR` so the cheapest cells still read against a dark card.
+  Each row's cheapest week is outlined; a tap (or hover) reads a cell in the
+  line under the grid, which opens on the cheapest cell of all. The grid
+  scrolls sideways on a phone with the names pinned, and the whole grid is
+  `dir="ltr"` in Hebrew, like every chart, so time runs the same way as on the
+  axis of every other chart.
+- **Budget finder** (`BudgetFinder`, `lib/budgetFinder.ts`) — where can I go
+  for €X? Flight packages sold for exactly two (`BUDGET_PARTY`; party size
+  filters, it never divides), at or under the slider, grouped by resort with
+  the count and the cheapest total. The slider's range runs from the cheapest
+  package to the 90th percentile and opens on the median, so it starts on an
+  answer rather than on zero. Stay length is a toggle: short breaks are up to
+  `BUDGET_SHORT_MAX_NIGHTS`.
+- **When each operator is cheapest** — kept as it was; see the next section.
+- The calendar and the budget finder both count only **flight-inclusive**
+  packages (`flights === "included"`), the same default the offers list
+  opens on, so a land-only price never sits beside a package as if it were
+  the same thing. Resort names in both open the resort card.
 
 ## When each operator is cheapest
 
@@ -927,7 +950,7 @@ colour, over a log price axis.
 
 All charts are hand-rolled SVG: d3 does the maths, React renders. Before
 touching one, read `features/analytics/charts/components/OperatorSeasonLines.tsx` and
-`CheapestResorts.tsx`.
+`MarketPulse.tsx`.
 
 - Wrap every chart in `ChartCard` with a title, a how-to-read subtitle, and a
   **table view** (`tableRows`/`tableColumns`). The table is the accessibility
@@ -963,20 +986,16 @@ whenever mixing operators, or short breaks look like bargains.
 Rows carry `resort` (canonical English), `resortKey`, `hotel`, `board` and
 `url`. Display the hotel separately; don't concatenate it into the resort.
 
-The snapshot scrubber (`features/analytics/hooks/useSnapshotCursor.ts`) slices the index by
-day, so every chart below it rewinds together.
-
 **Offer identity is not stable across the whole stored history.** The resort
 and hotel backfills were run on different nights, and `nights` arrived
 mid-season, so on some boundary nights every key changed at once: Club Med
 shares 0% of its keys between 17 and 18 Oct and 36% between 19 and 20 Oct,
 Skideal 0% across three separate boundaries, Ofir Tours 0% between 19 and 20
 Oct. From 21 Oct every source holds above 90%. Anything that compares an offer
-with its own past has to cope: the market index already does, because no
-overlap carries it forward unchanged, and the swarm trims its leading nights
-until consecutive ones share at least half their offers (`MIN_IDENTITY_OVERLAP`),
-which is why it shows ten nights and not sixteen. Re-running a backfill over
-the whole of `data/` would heal it properly.
+with its own past has to cope: the market pulse skips any night on which
+fewer than half the offers had been seen before (`PULSE_MIN_IDENTITY_OVERLAP`)
+and carries its index forward unchanged. Re-running a backfill over the whole
+of `data/` would heal it properly.
 
 ## Languages
 
@@ -1019,7 +1038,7 @@ locale in the URL: the language lives in the `NEXT_LOCALE` cookie.
   modules and globals.css are not mirrored, so they use logical properties.
   Two exceptions on purpose: SVG charts and the Leaflet map stay
   left-to-right (`[dir="rtl"] svg` in globals.css), and anything positioned
-  from chart geometry (the chart tooltip, the swarm canvas) sets left/top in
+  from chart geometry (the chart tooltip) sets left/top in
   the inline `style`, which the plugin doesn't touch. Signed numbers (+3.2%,
   −€40) are wrapped in an LTR isolate (`ltr()`) or the sign jumps to the far
   end in Hebrew. Date ranges use ← in Hebrew.

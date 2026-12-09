@@ -157,5 +157,21 @@
   },
   "row": {
     "aboutResort": "About {resort}"
+  },
+  "saved": {
+    "title": "Saved",
+    "subtitle": "Offers you keep an eye on, saved on this device.",
+    "count": "{count, plural, one {# offer you're watching} other {# offers you're watching}}, saved on this device.",
+    "empty": "Nothing saved yet",
+    "emptyHint": "Tap the heart on any offer to keep it here and watch its price change night by night.",
+    "browse": "Browse offers",
+    "save": "Save offer",
+    "unsave": "Remove from saved",
+    "cheaperSince": "{amount} less than when you saved it",
+    "dearerSince": "{amount} more than when you saved it",
+    "sameSince": "Same price as when you saved it",
+    "gone": "No longer listed by the operator",
+    "wasPrice": "was {price}",
+    "remove": "Remove"
   }
 }

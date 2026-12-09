@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
@@ -10,6 +11,7 @@ import { UNCHANGED_PCT } from "@/features/offers/constants";
 import { OfferIcon } from "@/features/offers/components/OfferIcon";
 import { CountryFlag } from "@/shared/flags/components/CountryFlag";
 import { eur, ltr } from "@/shared/format/formatters";
+import { SaveButton } from "@/features/offers/saved/components/SaveButton";
 
 export const hasMoved = (pct: number | null): pct is number => pct !== null && Math.abs(pct) >= UNCHANGED_PCT;
 
@@ -26,11 +28,13 @@ export const OfferRow = ({
   alt,
   onOpen,
   showBrand = true,
+  note,
 }: {
   offer: Offer;
   alt: boolean;
   onOpen: (offer: Offer) => void;
   showBrand?: boolean;
+  note?: ReactNode;
 }) => {
   const t = useTranslations("offers");
   const locale = useLocale();
@@ -52,12 +56,13 @@ export const OfferRow = ({
       sx={{
         width: "100%",
         display: "grid",
-        gridTemplateColumns: "minmax(0, 1fr) auto",
+        gridTemplateColumns: "minmax(0, 1fr) auto auto",
         columnGap: "12px",
         rowGap: "3px",
         alignItems: "center",
         textAlign: "left",
-        px: 2,
+        pl: 2,
+        pr: 0.75,
         py: 1.4,
         border: "none",
         borderBottom: `1px solid ${COLORS.border}`,
@@ -66,11 +71,11 @@ export const OfferRow = ({
         cursor: "pointer",
       }}
     >
-      <Typography noWrap sx={{ fontSize: 14.5, fontWeight: 700, color: COLORS.ink, minWidth: 0, lineHeight: 1.3 }}>
+      <Typography noWrap sx={{ gridColumn: 1, fontSize: 14.5, fontWeight: 700, color: COLORS.ink, minWidth: 0, lineHeight: 1.3 }}>
         {title}
       </Typography>
 
-      <Box sx={{ gridRow: "span 3", textAlign: "right", alignSelf: "center" }}>
+      <Box sx={{ gridRow: "1 / span 3", gridColumn: 2, textAlign: "right", alignSelf: "center" }}>
         <Typography
           sx={{
             fontFamily: FONT_DISPLAY,
@@ -93,7 +98,11 @@ export const OfferRow = ({
         )}
       </Box>
 
-      <Stack direction="row" alignItems="center" spacing={0.6} sx={{ minWidth: 0, fontSize: 12.5, color: COLORS.inkMuted }}>
+      <Box sx={{ gridRow: "1 / span 3", gridColumn: 3, alignSelf: "center" }}>
+        <SaveButton offer={offer} />
+      </Box>
+
+      <Stack direction="row" alignItems="center" spacing={0.6} sx={{ gridColumn: 1, minWidth: 0, fontSize: 12.5, color: COLORS.inkMuted }}>
         <Box
           component="span"
           role="button"
@@ -123,7 +132,7 @@ export const OfferRow = ({
         )}
       </Stack>
 
-      <Typography noWrap sx={{ fontSize: 11.5, color: COLORS.inkMuted, minWidth: 0 }}>
+      <Typography noWrap sx={{ gridColumn: 1, fontSize: 11.5, color: COLORS.inkMuted, minWidth: 0 }}>
         {shortDeparture(offer.departure)}
         {nights && ` · ${nights}`}
         {" · "}
@@ -135,6 +144,8 @@ export const OfferRow = ({
           </>
         )}
       </Typography>
+
+      {note && <Box sx={{ gridColumn: "1 / -1", mt: 0.4 }}>{note}</Box>}
     </Box>
   );
 };

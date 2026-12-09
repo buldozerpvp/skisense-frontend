@@ -17,12 +17,14 @@ import {
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
 import LightModeRoundedIcon from "@mui/icons-material/LightModeRounded";
+import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
 import { APP_NAME } from "@/features/app-shell/constants";
 import { SkiSenseMark } from "@/features/app-shell/components/SkiSenseMark";
 import { COLORS, FONT_DISPLAY } from "@/shared/design/tokens";
 import { useThemeMode } from "@/features/app-shell/hooks/useThemeMode";
 import { AnalyticsPill } from "@/features/app-shell/components/AnalyticsPill";
 import { LanguageMenu } from "@/features/app-shell/components/LanguageMenu";
+import { useSavedCount } from "@/features/offers/saved/hooks/useSavedOffers";
 
 const LOGO_SIZE = 34;
 
@@ -33,6 +35,8 @@ export const TopBar = () => {
   const { mode, toggle } = useThemeMode();
 
   const isHome = pathname === "/";
+  const savedCount = useSavedCount();
+  const onSaved = pathname === "/saved";
 
   return (
     <AppBar
@@ -71,6 +75,26 @@ export const TopBar = () => {
               </Button>
             )}
             <LanguageMenu />
+            <Button
+              component={Link}
+              href="/saved"
+              size="small"
+              aria-current={onSaved ? "page" : undefined}
+              startIcon={<FavoriteRoundedIcon sx={{ fontSize: 17, color: onSaved ? "inherit" : COLORS.saved }} />}
+              sx={{
+                height: 34,
+                px: 1.4,
+                borderRadius: 999,
+                border: "1px solid",
+                borderColor: onSaved ? "transparent" : "divider",
+                bgcolor: onSaved ? COLORS.saved : "transparent",
+                color: onSaved ? COLORS.surface : COLORS.inkMuted,
+                fontWeight: 700,
+                "&:hover": { bgcolor: onSaved ? COLORS.saved : COLORS.savedSoft, color: onSaved ? COLORS.surface : COLORS.saved },
+              }}
+            >
+              {savedCount > 0 ? t("nav.savedWithCount", { count: savedCount }) : t("nav.saved")}
+            </Button>
             <AnalyticsPill />
             <Tooltip title={mode === "dark" ? t("themeToLight") : t("themeToDark")}>
               <IconButton

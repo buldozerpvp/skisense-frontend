@@ -157,5 +157,21 @@
   },
   "row": {
     "aboutResort": "Sobre {resort}"
+  },
+  "saved": {
+    "title": "Guardados",
+    "subtitle": "As ofertas que está a acompanhar, guardadas neste dispositivo.",
+    "count": "{count, plural, one {# oferta acompanhada} other {# ofertas acompanhadas}}, guardadas neste dispositivo.",
+    "empty": "Ainda não guardou nada",
+    "emptyHint": "Toque no coração de qualquer oferta para a guardar aqui e acompanhar o preço noite após noite.",
+    "browse": "Ver ofertas",
+    "save": "Guardar oferta",
+    "unsave": "Remover dos guardados",
+    "cheaperSince": "{amount} a menos do que quando a guardou",
+    "dearerSince": "{amount} a mais do que quando a guardou",
+    "sameSince": "Mesmo preço de quando a guardou",
+    "gone": "O operador já não a vende",
+    "wasPrice": "era {price}",
+    "remove": "Remover"
   }
 }

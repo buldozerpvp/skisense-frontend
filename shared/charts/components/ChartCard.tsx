@@ -44,16 +44,9 @@ export const ChartCard = <T,>({
     >
       <Paper sx={{ p: 2.5 }}>
         <Stack direction="row" alignItems="flex-start" justifyContent="space-between" spacing={2}>
-          <Box>
-            <Typography variant="subtitle1" fontWeight={600}>
-              {title}
-            </Typography>
-            {subtitle && (
-              <Typography variant="body2" color="text.secondary">
-                {subtitle}
-              </Typography>
-            )}
-          </Box>
+          <Typography variant="subtitle1" fontWeight={600} sx={{ pt: 0.25 }}>
+            {title}
+          </Typography>
           {hasTable && (
             <ToggleButtonGroup
               size="small"
@@ -71,6 +64,11 @@ export const ChartCard = <T,>({
             </ToggleButtonGroup>
           )}
         </Stack>
+        {subtitle && (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+            {subtitle}
+          </Typography>
+        )}
 
         <Box sx={{ mt: 2, opacity: isFetching ? 0.55 : 1, transition: "opacity 150ms linear" }}>
           {isEmpty ? (

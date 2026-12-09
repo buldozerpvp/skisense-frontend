@@ -26,6 +26,8 @@ export interface Palette {
   positiveSoft: string;
   negative: string;
   negativeSoft: string;
+  saved: string;
+  savedSoft: string;
   markFlake: string;
   markBars: string;
   tileHover: string;
@@ -63,6 +65,8 @@ export const LIGHT_COLORS: Palette = {
   positiveSoft: "#D9F2E8",
   negative: "#D03B3B",
   negativeSoft: "#FBE3E3",
+  saved: "#D6336C",
+  savedSoft: "#FCE4EC",
 
   markFlake: "#0D3B66",
   markBars: "#4FC3F7",
@@ -102,6 +106,8 @@ export const DARK_COLORS: Palette = {
   positiveSoft: "#12352A",
   negative: "#FF6B6B",
   negativeSoft: "#3B1D1D",
+  saved: "#FF7AA2",
+  savedSoft: "#3A1F2B",
 
   markFlake: "#F2F7FB",
   markBars: "#13457A",

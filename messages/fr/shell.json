@@ -10,7 +10,10 @@
   "nav": {
     "main": "Navigation principale",
     "offers": "Offres",
-    "brands": "Voyagistes"
+    "brands": "Voyagistes",
+    "saved": "Favoris",
+    "savedCount": "{count, plural, one {# offre enregistrée} other {# offres enregistrées}}",
+    "savedWithCount": "Favoris · {count}"
   },
   "hero": {
     "overline": "Veille tarifaire alpine",
@@ -25,7 +28,7 @@
   },
   "analyticsPage": {
     "title": "Analyse des prix",
-    "subtitle": "Chaque offre suivie rejouée sur les nuits de collecte, puis le prix actuel d’une semaine de ski et le moment où chaque voyagiste est le moins cher."
+    "subtitle": "Dans quel sens vont les prix, quelle semaine est la moins chère dans chaque station, jusqu’où va votre budget, et quand chaque opérateur est le moins cher."
   },
   "footer": {
     "about": "{name} — les prix des séjours au ski, comparés entre voyagistes.",

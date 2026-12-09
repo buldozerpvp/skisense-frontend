@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Box, IconButton, Stack, Typography } from "@mui/material";
 import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
 import TableRowsRoundedIcon from "@mui/icons-material/TableRowsRounded";
+import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
 import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
 import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
 import LightModeRoundedIcon from "@mui/icons-material/LightModeRounded";
@@ -15,6 +16,7 @@ import { SkiSenseMark } from "@/features/app-shell/components/SkiSenseMark";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
 import { useThemeMode } from "@/features/app-shell/hooks/useThemeMode";
 import { LanguageMenu } from "@/features/app-shell/components/LanguageMenu";
+import { useSavedCount } from "@/features/offers/saved/hooks/useSavedOffers";
 
 export const TAP = 44;
 
@@ -93,10 +95,12 @@ export const MobileShell = ({ children }: { children: ReactNode }) => {
 const TABS = [
   { href: "/", labelKey: "nav.offers", icon: TableRowsRoundedIcon },
   { href: "/brands", labelKey: "nav.brands", icon: StorefrontRoundedIcon },
+  { href: "/saved", labelKey: "nav.saved", icon: FavoriteRoundedIcon },
 ] as const;
 
 const BottomNav = ({ pathname }: { pathname: string }) => {
   const t = useTranslations("shell");
+  const savedCount = useSavedCount();
   return (
     <Box
       component="nav"
@@ -133,7 +137,32 @@ const BottomNav = ({ pathname }: { pathname: string }) => {
               color: active ? COLORS.ink : COLORS.inkMuted,
             }}
           >
-            <Icon sx={{ fontSize: 19 }} />
+            <Box sx={{ position: "relative", display: "flex" }}>
+              <Icon sx={{ fontSize: 19, color: href === "/saved" && (active || savedCount > 0) ? COLORS.saved : "inherit" }} />
+              {href === "/saved" && savedCount > 0 && (
+                <Box
+                  component="span"
+                  aria-label={t("nav.savedCount", { count: savedCount })}
+                  sx={{
+                    position: "absolute",
+                    top: -6,
+                    insetInlineStart: 13,
+                    minWidth: 17,
+                    height: 17,
+                    px: 0.5,
+                    borderRadius: `${RADIUS.pill}px`,
+                    bgcolor: COLORS.saved,
+                    color: COLORS.surface,
+                    fontSize: 10.5,
+                    fontWeight: 700,
+                    lineHeight: "17px",
+                    textAlign: "center",
+                  }}
+                >
+                  {savedCount}
+                </Box>
+              )}
+            </Box>
             <Typography sx={{ fontSize: 11, fontWeight: active ? 700 : 600 }}>{t(labelKey)}</Typography>
           </Stack>
         );

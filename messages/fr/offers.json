@@ -157,5 +157,21 @@
   },
   "row": {
     "aboutResort": "À propos de {resort}"
+  },
+  "saved": {
+    "title": "Favoris",
+    "subtitle": "Les offres que vous surveillez, enregistrées sur cet appareil.",
+    "count": "{count, plural, one {# offre suivie} other {# offres suivies}}, enregistrées sur cet appareil.",
+    "empty": "Aucun favori pour l’instant",
+    "emptyHint": "Touchez le cœur d’une offre pour la garder ici et suivre son prix nuit après nuit.",
+    "browse": "Voir les offres",
+    "save": "Enregistrer l’offre",
+    "unsave": "Retirer des favoris",
+    "cheaperSince": "{amount} de moins que lors de l’enregistrement",
+    "dearerSince": "{amount} de plus que lors de l’enregistrement",
+    "sameSince": "Même prix que lors de l’enregistrement",
+    "gone": "Le voyagiste ne la propose plus",
+    "wasPrice": "était {price}",
+    "remove": "Retirer"
   }
 }

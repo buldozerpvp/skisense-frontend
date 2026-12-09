@@ -10,7 +10,10 @@
   "nav": {
     "main": "Main",
     "offers": "Offers",
-    "brands": "Brands"
+    "brands": "Brands",
+    "saved": "Saved",
+    "savedCount": "{count, plural, one {# saved offer} other {# saved offers}}",
+    "savedWithCount": "Saved · {count}"
   },
   "hero": {
     "overline": "Alpine price intelligence",
@@ -25,7 +28,7 @@
   },
   "analyticsPage": {
     "title": "Price analytics",
-    "subtitle": "Every tracked offer replaying across the nights it was collected, then what a ski week costs right now and when each operator is cheapest."
+    "subtitle": "Which way prices are moving, which week is cheapest at each resort, where your budget goes, and when each operator is cheapest."
   },
   "footer": {
     "about": "{name} — ski holiday prices, compared across operators.",

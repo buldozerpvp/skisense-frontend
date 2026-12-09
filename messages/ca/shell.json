@@ -10,7 +10,10 @@
   "nav": {
     "main": "Principal",
     "offers": "Ofertes",
-    "brands": "Marques"
+    "brands": "Marques",
+    "saved": "Desats",
+    "savedCount": "{count, plural, one {# oferta desada} other {# ofertes desades}}",
+    "savedWithCount": "Desats · {count}"
   },
   "hero": {
     "overline": "Intel·ligència de preus alpina",
@@ -25,7 +28,7 @@
   },
   "analyticsPage": {
     "title": "Anàlisi de preus",
-    "subtitle": "Totes les ofertes seguides, reproduïdes al llarg de les nits en què es van recollir; després, quant costa ara una setmana d’esquí i quan és més barat cada operador."
+    "subtitle": "Cap on van els preus, quina setmana és la més barata a cada estació, fins on arriba el teu pressupost i quan és més barat cada operador."
   },
   "footer": {
     "about": "{name}: preus de vacances d’esquí comparats entre operadors.",

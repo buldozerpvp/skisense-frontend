@@ -10,7 +10,10 @@
   "nav": {
     "main": "Principal",
     "offers": "Ofertas",
-    "brands": "Marcas"
+    "brands": "Marcas",
+    "saved": "Guardados",
+    "savedCount": "{count, plural, one {# oferta guardada} other {# ofertas guardadas}}",
+    "savedWithCount": "Guardados · {count}"
   },
   "hero": {
     "overline": "Inteligência de preços alpinos",
@@ -25,7 +28,7 @@
   },
   "analyticsPage": {
     "title": "Análise de preços",
-    "subtitle": "Todas as ofertas seguidas, repetidas ao longo das noites em que foram recolhidas; depois, quanto custa agora uma semana de esqui e quando cada operador é mais barato."
+    "subtitle": "Para onde vão os preços, que semana é mais barata em cada estância, até onde chega o seu orçamento e quando cada operador é mais barato."
   },
   "footer": {
     "about": "{name} — preços de férias de esqui, comparados entre operadores.",
