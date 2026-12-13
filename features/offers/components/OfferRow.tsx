@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
 import { COLORS, FONT_DISPLAY, RADIUS } from "@/shared/design/tokens";
@@ -28,13 +27,11 @@ export const OfferRow = ({
   alt,
   onOpen,
   showBrand = true,
-  note,
 }: {
   offer: Offer;
   alt: boolean;
   onOpen: (offer: Offer) => void;
   showBrand?: boolean;
-  note?: ReactNode;
 }) => {
   const t = useTranslations("offers");
   const locale = useLocale();
@@ -145,7 +142,6 @@ export const OfferRow = ({
         )}
       </Typography>
 
-      {note && <Box sx={{ gridColumn: "1 / -1", mt: 0.4 }}>{note}</Box>}
     </Box>
   );
 };

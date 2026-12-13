@@ -163,7 +163,6 @@
     "subtitle": "Offers you keep an eye on, saved on this device.",
     "count": "{count, plural, one {# offer you're watching} other {# offers you're watching}}, saved on this device.",
     "empty": "Nothing saved yet",
-    "emptyHint": "Tap the heart on any offer to keep it here and watch its price change night by night.",
     "browse": "Browse offers",
     "save": "Save offer",
     "unsave": "Remove from saved",
@@ -172,6 +171,23 @@
     "sameSince": "Same price as when you saved it",
     "gone": "No longer listed by the operator",
     "wasPrice": "was {price}",
-    "remove": "Remove"
+    "remove": "Remove",
+    "statWatching": "Watching",
+    "statCheaper": "Cheaper",
+    "statDearer": "Dearer",
+    "netCheaper": "Together they're <b>{amount} cheaper</b> than when you saved them.",
+    "netDearer": "Together they're <b>{amount} dearer</b> than when you saved them.",
+    "netSame": "No price has moved since you saved it.",
+    "sortLabel": "Sort saved offers",
+    "sort": {
+      "newest": "Newest",
+      "drop": "Biggest drop",
+      "soonest": "Soonest"
+    },
+    "departsIn": "{days, plural, =0 {Departs today} one {Departs tomorrow} other {Departs in # days}}",
+    "departed": "Already departed",
+    "how1": "Tap the heart on any offer you like.",
+    "how2": "We recheck its price every night.",
+    "how3": "See here how much it moved since you saved it."
   }
 }

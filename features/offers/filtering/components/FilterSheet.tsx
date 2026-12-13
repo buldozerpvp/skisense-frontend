@@ -17,6 +17,7 @@ import { BOARD_ORDER, type BoardBasis } from "@/features/offers/inclusions/lib/b
 import { OfferIcon } from "@/features/offers/components/OfferIcon";
 import { CountryFlag } from "@/shared/flags/components/CountryFlag";
 import { ValuePicker } from "@/features/offers/filtering/components/ValuePicker";
+import { FilterPresets } from "@/features/offers/filtering/components/FilterPresets";
 import { useSwipeToClose } from "@/features/offers/filtering/hooks/useSwipeToClose";
 import { FILTERABLE_PARTY_SIZES, FILTERABLE_PROPERTY_TYPES } from "@/features/offers/filtering/constants";
 
@@ -150,6 +151,7 @@ export const FilterSheet = ({
           </Box>
 
           <Box sx={{ flex: 1, overflowY: "auto", px: 2.25, WebkitOverflowScrolling: "touch" }}>
+            <FilterPresets filters={filters} />
             <DrillRow
               label={t("resort")}
               sub={

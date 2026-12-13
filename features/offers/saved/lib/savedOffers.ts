@@ -1,5 +1,5 @@
 import { bookingIdentity, findOfferByKey } from "@/features/offers/offer-detail/lib/offerTags";
-import { SAVED_OFFERS_STORAGE_KEY, SAVED_PRICE_TOLERANCE_EUR } from "@/features/offers/saved/constants";
+import { DAY_MS, SAVED_OFFERS_STORAGE_KEY, SAVED_PRICE_TOLERANCE_EUR, SAVED_SORTS } from "@/features/offers/saved/constants";
 import type { Offer } from "@/features/offers/lib/offerModel";
 
 export interface SavedOffer {
@@ -74,4 +74,45 @@ export const storeSavedOffers = (saved: SavedOffers): void => {
     window.localStorage.setItem(SAVED_OFFERS_STORAGE_KEY, JSON.stringify(saved));
   } catch {
   }
+};
+
+export type SavedSort = (typeof SAVED_SORTS)[number];
+
+export interface SavedSummary {
+  watching: number;
+  cheaper: number;
+  dearer: number;
+  net: number;
+}
+
+export const summariseSaved = (entries: SavedEntry[]): SavedSummary => {
+  let cheaper = 0;
+  let dearer = 0;
+  let net = 0;
+  for (const entry of entries) {
+    if (entry.sinceSaved === null) continue;
+    net += entry.sinceSaved;
+    if (entry.sinceSaved < 0) cheaper += 1;
+    else dearer += 1;
+  }
+  return { watching: entries.length, cheaper, dearer, net };
+};
+
+const departureOf = (entry: SavedEntry): string => entry.offer?.departure ?? entry.saved.departure;
+
+export const sortSaved = (entries: SavedEntry[], sort: SavedSort): SavedEntry[] => {
+  if (sort === "newest") return entries;
+  const listed = entries.filter((entry) => entry.offer);
+  const gone = entries.filter((entry) => !entry.offer);
+  const ordered =
+    sort === "drop"
+      ? listed.slice().sort((a, b) => (a.sinceSaved ?? 0) - (b.sinceSaved ?? 0))
+      : listed.slice().sort((a, b) => departureOf(a).localeCompare(departureOf(b)));
+  return [...ordered, ...gone];
+};
+
+export const daysUntil = (iso: string, todayMs: number): number | null => {
+  const at = Date.parse(`${iso}T00:00:00Z`);
+  if (Number.isNaN(at)) return null;
+  return Math.round((at - todayMs) / DAY_MS);
 };

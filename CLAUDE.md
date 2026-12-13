@@ -376,6 +376,21 @@ brings its own header and bottom bar.
   about a second after every swipe-close. Cancelling the moves means no
   fling is ever started. Do not put the same on `touchstart`: that would
   cancel the click on "Reset all".
+- **Saved filters open the filter sheet** (`FilterPresets`): a sideways row
+  of the visitor's own saved sets (bookmark, with a × to delete) and a dashed
+  "Save these filters" button that names the current set inline — the phone's
+  version of the desktop's saved views. There are deliberately no built-in
+  presets: they were tried ("price drops", "a week for two") and taken out
+  so the row holds only what the visitor chose. Like saves and tags they live
+  in `localStorage` (`FILTER_PRESETS_STORAGE_KEY`) through
+  `useFilterPresets`, per device. A saved set is every field of the filter
+  state **except the search text**, so applying one keeps what is typed. A
+  chip is lit when the current filters equal it — compared with arrays
+  sorted, because chip order is tap order — and tapping a lit chip goes back
+  to the defaults. Stored sets are merged over `DEFAULT_FILTERS` on load, so
+  a filter field added later does not break one saved before it existed. The
+  desktop table keeps its own saved views (`FilterTemplateBar`), which are
+  MRT column filters and a different shape.
 - **Resort and Hotel are drill-in pickers** (`ValuePicker`), not chip rows:
   hundreds of values each. Select all / None live in the list *header*, never
   as list rows — inside the list is exactly what made the desktop All button
@@ -482,6 +497,18 @@ drifted apart by the second change, so there is only one.
   and means a price went up. Text on a `saved` fill is `surface`, which is
   white in light mode and navy in dark, where the pink is lifted too far for
   white to read.
+- **The Saved screen leads with the answer to "was it worth watching?"** A
+  pink summary card counts what is watched, what got cheaper and what got
+  dearer, and says the net move of all of them in one sentence. Each save is
+  its own card, not a list row: the offer row on top, then a footer with the
+  since-saved pill and how many days until departure. The card's leading edge
+  is coloured by that move — aqua, red, or pink when nothing has moved — so a
+  scroll down the list reads at a glance. Sort is Newest / Biggest drop /
+  Soonest; offers no longer listed always sort last. The day count is worked
+  out after mount, for the same reason as `TodayStamp`.
+- **An empty Saved screen teaches rather than apologises**: the heart beats
+  (still under reduced motion) above three numbered steps — tap the heart, we
+  recheck nightly, see the move here — and a Browse offers button.
 - Every write loads the store first, so a save made before anything read
   storage cannot overwrite what was already there.
 

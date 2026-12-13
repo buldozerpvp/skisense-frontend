@@ -163,7 +163,6 @@
     "subtitle": "As ofertas que está a acompanhar, guardadas neste dispositivo.",
     "count": "{count, plural, one {# oferta acompanhada} other {# ofertas acompanhadas}}, guardadas neste dispositivo.",
     "empty": "Ainda não guardou nada",
-    "emptyHint": "Toque no coração de qualquer oferta para a guardar aqui e acompanhar o preço noite após noite.",
     "browse": "Ver ofertas",
     "save": "Guardar oferta",
     "unsave": "Remover dos guardados",
@@ -172,6 +171,23 @@
     "sameSince": "Mesmo preço de quando a guardou",
     "gone": "O operador já não a vende",
     "wasPrice": "era {price}",
-    "remove": "Remover"
+    "remove": "Remover",
+    "statWatching": "A seguir",
+    "statCheaper": "Mais baratas",
+    "statDearer": "Mais caras",
+    "netCheaper": "No total estão <b>{amount} mais baratas</b> do que quando as guardou.",
+    "netDearer": "No total estão <b>{amount} mais caras</b> do que quando as guardou.",
+    "netSame": "Nenhum preço mudou desde que guardou.",
+    "sortLabel": "Ordenar ofertas guardadas",
+    "sort": {
+      "newest": "Recentes",
+      "drop": "Maior descida",
+      "soonest": "Mais próximas"
+    },
+    "departsIn": "{days, plural, =0 {Parte hoje} one {Parte amanhã} other {Parte daqui a # dias}}",
+    "departed": "Já partiu",
+    "how1": "Toque no coração de qualquer oferta de que goste.",
+    "how2": "Verificamos o preço de novo todas as noites.",
+    "how3": "Veja aqui quanto mudou desde que a guardou."
   }
 }

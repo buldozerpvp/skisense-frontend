@@ -76,5 +76,17 @@
   "newToday": "Nuevas hoy",
   "sortBy": "Ordenar por",
   "close": "Cerrar",
-  "showOffers": "{count, plural, one {Ver # oferta} other {Ver # ofertas}}"
+  "showOffers": "{count, plural, one {Ver # oferta} other {Ver # ofertas}}",
+  "presets": {
+    "title": "Filtros guardados",
+    "savedCount": "{count, plural, one {# guardado} other {# guardados}}",
+    "save": "Guardar estos filtros",
+    "saveAction": "Guardar",
+    "pickFirst": "Elige filtros para guardarlos",
+    "alreadySaved": "Estos filtros ya están guardados",
+    "name": "Nombre de estos filtros",
+    "namePlaceholder": "p. ej. Febrero en Francia",
+    "deleteAria": "Eliminar los filtros guardados {name}",
+    "empty": "Los filtros que guardes aparecen aquí; un toque y vuelven."
+  }
 }

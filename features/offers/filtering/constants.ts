@@ -9,3 +9,5 @@ export const SWIPE_CLOSE_VELOCITY = 0.4;
 export const SWIPE_VELOCITY_WINDOW_MS = 90;
 export const SWIPE_CLOSE_MIN_PX = 24;
 export const SWIPE_SETTLE_MS = 220;
+export const FILTER_PRESETS_STORAGE_KEY = "skisense.offers.filterPresets.v1";
+export const FILTER_PRESET_NAME_MAX = 32;

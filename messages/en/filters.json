@@ -76,5 +76,17 @@
   "newToday": "New today",
   "sortBy": "Sort by",
   "close": "Close",
-  "showOffers": "{count, plural, one {Show # offer} other {Show # offers}}"
+  "showOffers": "{count, plural, one {Show # offer} other {Show # offers}}",
+  "presets": {
+    "title": "Saved filters",
+    "savedCount": "{count, plural, one {# saved} other {# saved}}",
+    "save": "Save these filters",
+    "saveAction": "Save",
+    "pickFirst": "Pick some filters to save them",
+    "alreadySaved": "These filters are already saved",
+    "name": "Name for these filters",
+    "namePlaceholder": "e.g. February in France",
+    "deleteAria": "Delete saved filters {name}",
+    "empty": "Filters you save appear here, one tap to bring them back."
+  }
 }

@@ -163,7 +163,6 @@
     "subtitle": "Les offres que vous surveillez, enregistrées sur cet appareil.",
     "count": "{count, plural, one {# offre suivie} other {# offres suivies}}, enregistrées sur cet appareil.",
     "empty": "Aucun favori pour l’instant",
-    "emptyHint": "Touchez le cœur d’une offre pour la garder ici et suivre son prix nuit après nuit.",
     "browse": "Voir les offres",
     "save": "Enregistrer l’offre",
     "unsave": "Retirer des favoris",
@@ -172,6 +171,23 @@
     "sameSince": "Même prix que lors de l’enregistrement",
     "gone": "Le voyagiste ne la propose plus",
     "wasPrice": "était {price}",
-    "remove": "Retirer"
+    "remove": "Retirer",
+    "statWatching": "Suivies",
+    "statCheaper": "Moins chères",
+    "statDearer": "Plus chères",
+    "netCheaper": "Ensemble, elles sont <b>{amount} moins chères</b> qu’au moment où vous les avez enregistrées.",
+    "netDearer": "Ensemble, elles sont <b>{amount} plus chères</b> qu’au moment où vous les avez enregistrées.",
+    "netSame": "Aucun prix n’a bougé depuis l’enregistrement.",
+    "sortLabel": "Trier les offres enregistrées",
+    "sort": {
+      "newest": "Récentes",
+      "drop": "Plus forte baisse",
+      "soonest": "Plus proches"
+    },
+    "departsIn": "{days, plural, =0 {Départ aujourd’hui} one {Départ demain} other {Départ dans # jours}}",
+    "departed": "Déjà parti",
+    "how1": "Touchez le cœur d’une offre qui vous plaît.",
+    "how2": "Nous revérifions son prix chaque nuit.",
+    "how3": "Voyez ici de combien il a bougé depuis."
   }
 }

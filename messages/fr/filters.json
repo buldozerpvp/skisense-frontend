@@ -76,5 +76,17 @@
   "newToday": "Nouveau aujourd’hui",
   "sortBy": "Trier par",
   "close": "Fermer",
-  "showOffers": "{count, plural, one {Voir # offre} other {Voir # offres}}"
+  "showOffers": "{count, plural, one {Voir # offre} other {Voir # offres}}",
+  "presets": {
+    "title": "Filtres enregistrés",
+    "savedCount": "{count, plural, one {# enregistré} other {# enregistrés}}",
+    "save": "Enregistrer ces filtres",
+    "saveAction": "Enregistrer",
+    "pickFirst": "Choisissez des filtres pour les enregistrer",
+    "alreadySaved": "Ces filtres sont déjà enregistrés",
+    "name": "Nom de ces filtres",
+    "namePlaceholder": "ex. Février en France",
+    "deleteAria": "Supprimer les filtres enregistrés {name}",
+    "empty": "Les filtres que vous enregistrez apparaissent ici, à un geste de les retrouver."
+  }
 }

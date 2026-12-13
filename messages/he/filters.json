@@ -76,5 +76,17 @@
   "newToday": "חדש היום",
   "sortBy": "מיון לפי",
   "close": "סגירה",
-  "showOffers": "{count, plural, one {הצגת הצעה אחת} two {הצגת # הצעות} other {הצגת # הצעות}}"
+  "showOffers": "{count, plural, one {הצגת הצעה אחת} two {הצגת # הצעות} other {הצגת # הצעות}}",
+  "presets": {
+    "title": "סינונים שמורים",
+    "savedCount": "{count, plural, one {# שמור} other {# שמורים}}",
+    "save": "שמירת הסינון הזה",
+    "saveAction": "שמירה",
+    "pickFirst": "בחרו סינון כדי לשמור אותו",
+    "alreadySaved": "הסינון הזה כבר שמור",
+    "name": "שם לסינון",
+    "namePlaceholder": "למשל: פברואר בצרפת",
+    "deleteAria": "מחיקת הסינון השמור {name}",
+    "empty": "סינונים שתשמרו יופיעו כאן, והקשה אחת תחזיר אותם."
+  }
 }

@@ -76,5 +76,17 @@
   "newToday": "Nou avui",
   "sortBy": "Ordena per",
   "close": "Tanca",
-  "showOffers": "{count, plural, one {Mostra # oferta} other {Mostra # ofertes}}"
+  "showOffers": "{count, plural, one {Mostra # oferta} other {Mostra # ofertes}}",
+  "presets": {
+    "title": "Filtres desats",
+    "savedCount": "{count, plural, one {# desat} other {# desats}}",
+    "save": "Desa aquests filtres",
+    "saveAction": "Desa",
+    "pickFirst": "Tria filtres per desar-los",
+    "alreadySaved": "Aquests filtres ja estan desats",
+    "name": "Nom d’aquests filtres",
+    "namePlaceholder": "p. ex. Febrer a França",
+    "deleteAria": "Suprimeix els filtres desats {name}",
+    "empty": "Els filtres que desis apareixen aquí; un toc i tornen."
+  }
 }
